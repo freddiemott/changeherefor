@@ -5,7 +5,7 @@ import { findMode } from "../modes/registry.js";
 
 const root = document.getElementById("game");
 const title = document.getElementById("mode-title");
-const id = new URLSearchParams(location.search).get("mode") || "which-station";
+const id = new URLSearchParams(location.search).get("mode") || "daily";
 const mode = findMode(id);
 
 function fail(msg) {

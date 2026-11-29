@@ -18,7 +18,12 @@ const HINTS = [
 export default {
   mount(root, { data, store, mode }) {
     const { lineById, sortLines, byId, lookup, groups, stations, keysFor, fullName } = data;
-    const pool = Object.values(groups).filter(g => g.length === 1).map(g => g[0].id);
+    // Practice mode stays on zones 1–2 (inc. the 2/3 boundary): a station counts if its
+    // exact set of lines is unique among those stations.
+    const inner = stations.filter(s => ["1", "1/2", "2", "2/3"].includes(s.zone));
+    const innerGroups = {};
+    for (const s of inner) (innerGroups[sortLines(s.lines).join("+")] ||= []).push(s);
+    const pool = Object.values(innerGroups).filter(g => g.length === 1).map(g => g[0].id);
     const lines = s => sortLines(s.lines).map(id => lineById[id]);
 
     let run;      // { order, idx, results: [{id, pts, hints, ok}], current: {hints, done, ok} }
@@ -189,7 +194,7 @@ export default {
       if (matches) {
         fb.innerHTML = matches.map(s => `${esc(fullName(s))} has ${lines(s).map(chip).join("")}`).join("<br>");
       } else {
-        fb.textContent = "That's not a zone 1–2 station. Pick one from the list.";
+        fb.textContent = "That's not a station on the map. Pick one from the list.";
       }
       const input = $("guess");
       input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake"); input.select();

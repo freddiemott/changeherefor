@@ -14,9 +14,14 @@ export function chip(line) {
 }
 
 // Lines crossing through a single interchange circle.
-export function crossingLines(lines) {
+// opts.more: draw a dashed grey stub to say "this station may have other lines too".
+export function crossingLines(lines, opts = {}) {
   const cx = 200, cy = 130, R = 190, n = lines.length;
   let out = "";
+  if (opts.more) {
+    out += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 112}" stroke="#9AA3AC" stroke-width="10" stroke-dasharray="14 10" stroke-linecap="round"/>`;
+    out += `<text x="${cx + 14}" y="${cy - 92}" font-family="Overpass, Arial, sans-serif" font-weight="800" font-size="22" fill="#5A626B">+?</text>`;
+  }
   lines.forEach((l, i) => {
     const a = (n === 1 ? 0 : (i / n) * Math.PI) + Math.PI / 12;
     const dx = Math.cos(a) * R, dy = Math.sin(a) * R;

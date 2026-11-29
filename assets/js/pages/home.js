@@ -23,7 +23,7 @@ const SIGN = [
   ["the Suffragette line", "#39B97A", true],
   ["the Waterloo & City line", "#76D0BD", false],
   ["the Liberty line", "#61686B", true],
-  ["all stations in zones 1 and 2", "#F5F7F6", false],
+  ["every station on the map", "#F5F7F6", false],
 ];
 const band = document.getElementById("sign-band");
 const name = document.getElementById("sign-name");

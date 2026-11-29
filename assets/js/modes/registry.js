@@ -5,9 +5,16 @@
 
 export const MODES = [
   {
+    id: "daily",
+    title: "The Daily",
+    blurb: "Seven questions a day, the same for everyone. Name the quiet stations to go furthest.",
+    status: "live",
+    load: () => import("./daily.js"),
+  },
+  {
     id: "which-station",
-    title: "Which Station?",
-    blurb: "You see the lines. Name the only zone 1–2 station they all serve.",
+    title: "Which Station? (practice)",
+    blurb: "Practice mode: you see the lines, name the only zone 1–2 station they all serve.",
     status: "live",
     load: () => import("./which-station.js"),
   },

@@ -182,3 +182,38 @@ details.key summary { cursor: pointer; color: var(--muted); font-weight: 600; }
   .sign-name.swap, .shake { animation: none; }
   .progress i, .sign-band { transition: none; }
 }
+
+/* ---------- The Daily ---------- */
+.dhead { display: flex; justify-content: space-between; font-size: .9rem; color: var(--muted); margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
+.dhead b { color: var(--ink); }
+.journey { margin: 0 0 12px; }
+.journey svg { display: block; width: 100%; height: 34px; overflow: visible; }
+.journey .train { transform: translateX(var(--to)); animation: ride .9s cubic-bezier(.3,.7,.2,1); }
+@keyframes ride { from { transform: translateX(var(--from)); } to { transform: translateX(var(--to)); } }
+.jlabels { display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); }
+.jlabels b { color: var(--ink); font-size: .85rem; }
+.dq { padding: 0 0 16px; }
+.dq .guess, .dq .fb, .dq .row, .dq .dverdict, .dq .dreveal { margin-left: 16px; margin-right: 16px; }
+.dprompt { font-weight: 800; font-size: 1.25rem; text-align: center; margin: 16px 16px 6px; }
+.dtag { display: block; width: max-content; margin: 0 auto 10px; font-size: .8rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 3px 10px; border-radius: 4px; }
+.dtag.only { background: var(--ink); color: var(--tile); }
+.dtag.more { border: 2px dashed var(--muted); color: var(--muted); }
+.tbar { height: 6px; background: var(--rule); }
+.tbar i { display: block; height: 100%; background: var(--ink); transition: width .1s linear; }
+.tbar i.low { background: var(--bad); }
+.stamp { display: grid; justify-items: center; gap: 2px; padding: 22px 16px 6px; animation: stamp .35s cubic-bezier(.2,1.6,.4,1); }
+.stamp span { font-size: 2.4rem; line-height: 1; }
+.stamp b { font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; }
+.stamp em { font-style: normal; font-weight: 800; color: var(--good); font-size: 1.1rem; }
+.stamp.v-miss b { color: var(--bad); }
+@keyframes stamp { from { transform: scale(1.6) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.dverdict { text-align: center; font-weight: 600; margin: 6px 0; }
+.dreveal { text-align: center; margin: 0 0 14px; }
+.dq .row { display: flex; justify-content: center; }
+.howlist { margin: 0; padding-left: 18px; }
+.board { background: #111; color: #FFB000; border-radius: var(--radius); padding: 18px 20px; margin: 4px 0 14px; font-family: "Courier New", monospace; text-shadow: 0 0 6px rgba(255,176,0,.45); }
+.board p { margin: 0; }
+.board .b1 { font-size: .95rem; opacity: .85; }
+.board .b2 { font-size: clamp(1.6rem, 7vw, 2.4rem); font-weight: 700; letter-spacing: .02em; line-height: 1.15; margin: 4px 0; }
+.board .b3 { font-size: 1rem; }
+@media (prefers-reduced-motion: reduce) { .journey .train, .stamp { animation: none; } }

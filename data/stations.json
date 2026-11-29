@@ -880,10 +880,11 @@
     "dlr"
    ],
    "zone": "2/3",
-   "entries2025": null,
+   "entries2025": 2939020,
    "aliases": [
     "Cutty Sark"
-   ]
+   ],
+   "estimated": true
   },
   {
    "id": "cyprus",
@@ -1875,7 +1876,10 @@
     "elizabeth"
    ],
    "zone": "out",
-   "entries2025": 400265
+   "entries2025": 400265,
+   "limited": [
+    "elizabeth"
+   ]
   },
   {
    "id": "kennington",
@@ -1917,6 +1921,9 @@
    "aliases": [
     "Kensington Olympia",
     "Olympia"
+   ],
+   "limited": [
+    "district"
    ]
   },
   {
@@ -3490,7 +3497,10 @@
     "piccadilly"
    ],
    "zone": "2/3",
-   "entries2025": 4859981
+   "entries2025": 4859981,
+   "limited": [
+    "piccadilly"
+   ]
   },
   {
    "id": "turnpike-lane",
@@ -4013,5 +4023,6 @@
    "zone": "4",
    "entries2025": 5793948
   }
- ]
+ ],
+ "notes": "limited = lines that only stop here some of the time (a 'Harry Beck' answer). estimated = no 2025 count; average for its network used."
 }
