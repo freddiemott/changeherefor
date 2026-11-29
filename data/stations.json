@@ -1,6 +1,7 @@
 {
- "version": 1,
- "updated": "2026-11-07",
+ "version": 2,
+ "updated": "2026-11-29",
+ "source": "Lines and zones: TfL network map. Entries + exits: TfL annualised entry/exit counts 2025 (Powered by TfL Open Data).",
  "stations": [
   {
    "id": "abbey-road",
@@ -8,7 +9,45 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 1292368
+  },
+  {
+   "id": "abbey-wood",
+   "name": "Abbey Wood",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "4",
+   "entries2025": 17666279
+  },
+  {
+   "id": "acton-central",
+   "name": "Acton Central",
+   "lines": [
+    "mildmay"
+   ],
+   "zone": "3",
+   "entries2025": 1594247
+  },
+  {
+   "id": "acton-main-line",
+   "name": "Acton Main Line",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "3",
+   "entries2025": 3466686
+  },
+  {
+   "id": "acton-town",
+   "name": "Acton Town",
+   "lines": [
+    "district",
+    "piccadilly"
+   ],
+   "zone": "3",
+   "entries2025": 4613379
   },
   {
    "id": "aldgate",
@@ -17,7 +56,8 @@
     "circle",
     "metropolitan"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 6880588
   },
   {
    "id": "aldgate-east",
@@ -26,7 +66,8 @@
     "district",
     "hammersmith-city"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 11605126
   },
   {
    "id": "all-saints",
@@ -34,7 +75,35 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 1634567
+  },
+  {
+   "id": "alperton",
+   "name": "Alperton",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "4",
+   "entries2025": 2124893
+  },
+  {
+   "id": "amersham",
+   "name": "Amersham",
+   "lines": [
+    "metropolitan"
+   ],
+   "zone": "9",
+   "entries2025": 1973132
+  },
+  {
+   "id": "anerley",
+   "name": "Anerley",
+   "lines": [
+    "windrush"
+   ],
+   "zone": "4",
+   "entries2025": 1203540
   },
   {
    "id": "angel",
@@ -42,7 +111,8 @@
    "lines": [
     "northern"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 11689665
   },
   {
    "id": "archway",
@@ -50,7 +120,17 @@
    "lines": [
     "northern"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 6779918
+  },
+  {
+   "id": "arnos-grove",
+   "name": "Arnos Grove",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "4",
+   "entries2025": 3043872
   },
   {
    "id": "arsenal",
@@ -58,7 +138,8 @@
    "lines": [
     "piccadilly"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2094155
   },
   {
    "id": "baker-street",
@@ -70,7 +151,17 @@
     "jubilee",
     "metropolitan"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 22388823
+  },
+  {
+   "id": "balham",
+   "name": "Balham",
+   "lines": [
+    "northern"
+   ],
+   "zone": "3",
+   "entries2025": 9878418
   },
   {
    "id": "bank",
@@ -82,6 +173,7 @@
     "dlr"
    ],
    "zone": "1",
+   "entries2025": 41119362,
    "linked": [
     "monument"
    ]
@@ -94,7 +186,37 @@
     "hammersmith-city",
     "metropolitan"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 5339120
+  },
+  {
+   "id": "barking",
+   "name": "Barking",
+   "lines": [
+    "district",
+    "hammersmith-city",
+    "suffragette"
+   ],
+   "zone": "4",
+   "entries2025": 17411327
+  },
+  {
+   "id": "barking-riverside",
+   "name": "Barking Riverside",
+   "lines": [
+    "suffragette"
+   ],
+   "zone": "4",
+   "entries2025": 1103076
+  },
+  {
+   "id": "barkingside",
+   "name": "Barkingside",
+   "lines": [
+    "central"
+   ],
+   "zone": "4",
+   "entries2025": 1152026
   },
   {
    "id": "barons-court",
@@ -103,7 +225,8 @@
     "district",
     "piccadilly"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 5429364
   },
   {
    "id": "battersea-power-station",
@@ -111,7 +234,8 @@
    "lines": [
     "northern"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 8616922
   },
   {
    "id": "bayswater",
@@ -120,7 +244,35 @@
     "circle",
     "district"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 3703979
+  },
+  {
+   "id": "beckton",
+   "name": "Beckton",
+   "lines": [
+    "dlr"
+   ],
+   "zone": "3",
+   "entries2025": 1580265
+  },
+  {
+   "id": "beckton-park",
+   "name": "Beckton Park",
+   "lines": [
+    "dlr"
+   ],
+   "zone": "3",
+   "entries2025": 426102
+  },
+  {
+   "id": "becontree",
+   "name": "Becontree",
+   "lines": [
+    "district"
+   ],
+   "zone": "5",
+   "entries2025": 2897134
   },
   {
    "id": "belsize-park",
@@ -128,7 +280,8 @@
    "lines": [
     "northern"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 5085477
   },
   {
    "id": "bermondsey",
@@ -136,7 +289,8 @@
    "lines": [
     "jubilee"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 7038981
   },
   {
    "id": "bethnal-green-central",
@@ -146,6 +300,7 @@
     "central"
    ],
    "zone": "2",
+   "entries2025": 11027276,
    "linked": [
     "bethnal-green-weaver"
    ]
@@ -158,6 +313,7 @@
     "weaver"
    ],
    "zone": "2",
+   "entries2025": 11027276,
    "linked": [
     "bethnal-green-central"
    ]
@@ -169,7 +325,18 @@
     "circle",
     "district"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 10708345
+  },
+  {
+   "id": "blackhorse-road",
+   "name": "Blackhorse Road",
+   "lines": [
+    "victoria",
+    "suffragette"
+   ],
+   "zone": "3",
+   "entries2025": 9006744
   },
   {
    "id": "blackwall",
@@ -177,7 +344,8 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 1299338
   },
   {
    "id": "bond-street",
@@ -187,7 +355,8 @@
     "jubilee",
     "elizabeth"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 42304231
   },
   {
    "id": "borough",
@@ -195,7 +364,26 @@
    "lines": [
     "northern"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 3825428
+  },
+  {
+   "id": "boston-manor",
+   "name": "Boston Manor",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "4",
+   "entries2025": 1279016
+  },
+  {
+   "id": "bounds-green",
+   "name": "Bounds Green",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "3/4",
+   "entries2025": 3961835
   },
   {
    "id": "bow-church",
@@ -203,7 +391,8 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2794157
   },
   {
    "id": "bow-road",
@@ -212,7 +401,26 @@
     "district",
     "hammersmith-city"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 4040710
+  },
+  {
+   "id": "brent-cross",
+   "name": "Brent Cross",
+   "lines": [
+    "northern"
+   ],
+   "zone": "3",
+   "entries2025": 1825919
+  },
+  {
+   "id": "brentwood",
+   "name": "Brentwood",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "9",
+   "entries2025": 3557037
   },
   {
    "id": "brixton",
@@ -220,7 +428,8 @@
    "lines": [
     "victoria"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 20270562
   },
   {
    "id": "brockley",
@@ -228,7 +437,8 @@
    "lines": [
     "windrush"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 3875102
   },
   {
    "id": "bromley-by-bow",
@@ -237,7 +447,8 @@
     "district",
     "hammersmith-city"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 3807650
   },
   {
    "id": "brondesbury",
@@ -245,7 +456,8 @@
    "lines": [
     "mildmay"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2392420
   },
   {
    "id": "brondesbury-park",
@@ -253,7 +465,62 @@
    "lines": [
     "mildmay"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 1291263
+  },
+  {
+   "id": "bruce-grove",
+   "name": "Bruce Grove",
+   "lines": [
+    "weaver"
+   ],
+   "zone": "3",
+   "entries2025": 2009181
+  },
+  {
+   "id": "buckhurst-hill",
+   "name": "Buckhurst Hill",
+   "lines": [
+    "central"
+   ],
+   "zone": "5",
+   "entries2025": 2124309
+  },
+  {
+   "id": "burnham",
+   "name": "Burnham",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "out",
+   "entries2025": 1861344
+  },
+  {
+   "id": "burnt-oak",
+   "name": "Burnt Oak",
+   "lines": [
+    "northern"
+   ],
+   "zone": "4",
+   "entries2025": 3067022
+  },
+  {
+   "id": "bush-hill-park",
+   "name": "Bush Hill Park",
+   "lines": [
+    "weaver"
+   ],
+   "zone": "5",
+   "entries2025": 2249524
+  },
+  {
+   "id": "bushey",
+   "name": "Bushey",
+   "lines": [
+    "lioness"
+   ],
+   "zone": "8",
+   "entries2025": 2415066
   },
   {
    "id": "caledonian-road",
@@ -261,7 +528,8 @@
    "lines": [
     "piccadilly"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 4008167
   },
   {
    "id": "caledonian-road-and-barnsbury",
@@ -269,7 +537,8 @@
    "lines": [
     "mildmay"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 1909896
   },
   {
    "id": "cambridge-heath",
@@ -277,7 +546,8 @@
    "lines": [
     "weaver"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 1358816
   },
   {
    "id": "camden-road",
@@ -285,7 +555,8 @@
    "lines": [
     "mildmay"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 4174997
   },
   {
    "id": "camden-town",
@@ -293,7 +564,8 @@
    "lines": [
     "northern"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 17155755
   },
   {
    "id": "canada-water",
@@ -302,7 +574,8 @@
     "jubilee",
     "windrush"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 9643034
   },
   {
    "id": "canary-wharf",
@@ -312,7 +585,8 @@
     "elizabeth",
     "dlr"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 62025540
   },
   {
    "id": "canning-town",
@@ -321,7 +595,8 @@
     "jubilee",
     "dlr"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 11910420
   },
   {
    "id": "cannon-street",
@@ -330,7 +605,8 @@
     "circle",
     "district"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 4387491
   },
   {
    "id": "canonbury",
@@ -339,7 +615,44 @@
     "mildmay",
     "windrush"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2781505
+  },
+  {
+   "id": "canons-park",
+   "name": "Canons Park",
+   "lines": [
+    "jubilee"
+   ],
+   "zone": "5",
+   "entries2025": 2038036
+  },
+  {
+   "id": "carpenders-park",
+   "name": "Carpenders Park",
+   "lines": [
+    "lioness"
+   ],
+   "zone": "7",
+   "entries2025": 1413253
+  },
+  {
+   "id": "chadwell-heath",
+   "name": "Chadwell Heath",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "5",
+   "entries2025": 4765465
+  },
+  {
+   "id": "chalfont-and-latimer",
+   "name": "Chalfont & Latimer",
+   "lines": [
+    "metropolitan"
+   ],
+   "zone": "8",
+   "entries2025": 1492086
   },
   {
    "id": "chalk-farm",
@@ -347,7 +660,8 @@
    "lines": [
     "northern"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 4679794
   },
   {
    "id": "chancery-lane",
@@ -355,7 +669,8 @@
    "lines": [
     "central"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 8040786
   },
   {
    "id": "charing-cross",
@@ -364,7 +679,62 @@
     "bakerloo",
     "northern"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 14710615
+  },
+  {
+   "id": "chesham",
+   "name": "Chesham",
+   "lines": [
+    "metropolitan"
+   ],
+   "zone": "9",
+   "entries2025": 1013745
+  },
+  {
+   "id": "cheshunt",
+   "name": "Cheshunt",
+   "lines": [
+    "weaver"
+   ],
+   "zone": "8",
+   "entries2025": 831441
+  },
+  {
+   "id": "chigwell",
+   "name": "Chigwell",
+   "lines": [
+    "central"
+   ],
+   "zone": "4",
+   "entries2025": 308690
+  },
+  {
+   "id": "chingford",
+   "name": "Chingford",
+   "lines": [
+    "weaver"
+   ],
+   "zone": "5",
+   "entries2025": 2988120
+  },
+  {
+   "id": "chiswick-park",
+   "name": "Chiswick Park",
+   "lines": [
+    "district"
+   ],
+   "zone": "3",
+   "entries2025": 2056282
+  },
+  {
+   "id": "chorleywood",
+   "name": "Chorleywood",
+   "lines": [
+    "metropolitan"
+   ],
+   "zone": "7",
+   "entries2025": 1408489
   },
   {
    "id": "clapham-common",
@@ -372,7 +742,8 @@
    "lines": [
     "northern"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 7452584
   },
   {
    "id": "clapham-high-street",
@@ -380,7 +751,8 @@
    "lines": [
     "windrush"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 1786673
   },
   {
    "id": "clapham-junction",
@@ -389,7 +761,8 @@
     "mildmay",
     "windrush"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 12653580
   },
   {
    "id": "clapham-north",
@@ -397,7 +770,8 @@
    "lines": [
     "northern"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 4780229
   },
   {
    "id": "clapham-south",
@@ -405,7 +779,8 @@
    "lines": [
     "northern"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 6122053
   },
   {
    "id": "clapton",
@@ -413,7 +788,35 @@
    "lines": [
     "weaver"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2456119
+  },
+  {
+   "id": "cockfosters",
+   "name": "Cockfosters",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "5",
+   "entries2025": 1420222
+  },
+  {
+   "id": "colindale",
+   "name": "Colindale",
+   "lines": [
+    "northern"
+   ],
+   "zone": "4",
+   "entries2025": 5409247
+  },
+  {
+   "id": "colliers-wood",
+   "name": "Colliers Wood",
+   "lines": [
+    "northern"
+   ],
+   "zone": "3",
+   "entries2025": 5240671
   },
   {
    "id": "covent-garden",
@@ -421,7 +824,8 @@
    "lines": [
     "piccadilly"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 11513025
   },
   {
    "id": "crossharbour",
@@ -429,7 +833,45 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2960491
+  },
+  {
+   "id": "crouch-hill",
+   "name": "Crouch Hill",
+   "lines": [
+    "suffragette"
+   ],
+   "zone": "3",
+   "entries2025": 1146819
+  },
+  {
+   "id": "croxley",
+   "name": "Croxley",
+   "lines": [
+    "metropolitan"
+   ],
+   "zone": "7",
+   "entries2025": 877170
+  },
+  {
+   "id": "crystal-palace",
+   "name": "Crystal Palace",
+   "lines": [
+    "windrush"
+   ],
+   "zone": "3/4",
+   "entries2025": 2134451
+  },
+  {
+   "id": "custom-house",
+   "name": "Custom House",
+   "lines": [
+    "elizabeth",
+    "dlr"
+   ],
+   "zone": "3",
+   "entries2025": 13545195
   },
   {
    "id": "cutty-sark-for-maritime-greenwich",
@@ -438,9 +880,37 @@
     "dlr"
    ],
    "zone": "2/3",
+   "entries2025": null,
    "aliases": [
     "Cutty Sark"
    ]
+  },
+  {
+   "id": "cyprus",
+   "name": "Cyprus",
+   "lines": [
+    "dlr"
+   ],
+   "zone": "3",
+   "entries2025": 1950503
+  },
+  {
+   "id": "dagenham-east",
+   "name": "Dagenham East",
+   "lines": [
+    "district"
+   ],
+   "zone": "5",
+   "entries2025": 2731329
+  },
+  {
+   "id": "dagenham-heathway",
+   "name": "Dagenham Heathway",
+   "lines": [
+    "district"
+   ],
+   "zone": "5",
+   "entries2025": 4743139
   },
   {
    "id": "dalston-junction",
@@ -448,7 +918,8 @@
    "lines": [
     "windrush"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 5365805
   },
   {
    "id": "dalston-kingsland",
@@ -456,7 +927,17 @@
    "lines": [
     "mildmay"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 5259838
+  },
+  {
+   "id": "debden",
+   "name": "Debden",
+   "lines": [
+    "central"
+   ],
+   "zone": "6",
+   "entries2025": 1885766
   },
   {
    "id": "denmark-hill",
@@ -464,7 +945,8 @@
    "lines": [
     "windrush"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 5875027
   },
   {
    "id": "deptford-bridge",
@@ -472,7 +954,8 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 2734780
   },
   {
    "id": "devons-road",
@@ -480,7 +963,38 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2235584
+  },
+  {
+   "id": "dollis-hill",
+   "name": "Dollis Hill",
+   "lines": [
+    "jubilee"
+   ],
+   "zone": "3",
+   "entries2025": 2978324
+  },
+  {
+   "id": "ealing-broadway",
+   "name": "Ealing Broadway",
+   "lines": [
+    "central",
+    "district",
+    "elizabeth"
+   ],
+   "zone": "3",
+   "entries2025": 17234271
+  },
+  {
+   "id": "ealing-common",
+   "name": "Ealing Common",
+   "lines": [
+    "district",
+    "piccadilly"
+   ],
+   "zone": "3",
+   "entries2025": 1707534
   },
   {
    "id": "earls-court",
@@ -489,7 +1003,8 @@
     "district",
     "piccadilly"
    ],
-   "zone": "1/2"
+   "zone": "1/2",
+   "entries2025": 15536328
   },
   {
    "id": "east-acton",
@@ -497,7 +1012,27 @@
    "lines": [
     "central"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 3367168
+  },
+  {
+   "id": "east-finchley",
+   "name": "East Finchley",
+   "lines": [
+    "northern"
+   ],
+   "zone": "3",
+   "entries2025": 5313777
+  },
+  {
+   "id": "east-ham",
+   "name": "East Ham",
+   "lines": [
+    "district",
+    "hammersmith-city"
+   ],
+   "zone": "3/4",
+   "entries2025": 10692055
   },
   {
    "id": "east-india",
@@ -505,7 +1040,8 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 4015612
   },
   {
    "id": "east-putney",
@@ -513,7 +1049,27 @@
    "lines": [
     "district"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 5670063
+  },
+  {
+   "id": "eastcote",
+   "name": "Eastcote",
+   "lines": [
+    "metropolitan",
+    "piccadilly"
+   ],
+   "zone": "5",
+   "entries2025": 2082816
+  },
+  {
+   "id": "edgware",
+   "name": "Edgware",
+   "lines": [
+    "northern"
+   ],
+   "zone": "5",
+   "entries2025": 4148978
   },
   {
    "id": "edgware-road-bakerloo",
@@ -523,6 +1079,7 @@
     "bakerloo"
    ],
    "zone": "1",
+   "entries2025": 3562488,
    "linked": [
     "edgware-road-circle-district-hc"
    ]
@@ -537,9 +1094,19 @@
     "hammersmith-city"
    ],
    "zone": "1",
+   "entries2025": 6060664,
    "linked": [
     "edgware-road-bakerloo"
    ]
+  },
+  {
+   "id": "edmonton-green",
+   "name": "Edmonton Green",
+   "lines": [
+    "weaver"
+   ],
+   "zone": "4",
+   "entries2025": 4116704
   },
   {
    "id": "elephant-and-castle",
@@ -549,9 +1116,19 @@
     "northern"
    ],
    "zone": "1/2",
+   "entries2025": 12991846,
    "aliases": [
     "Elephant"
    ]
+  },
+  {
+   "id": "elm-park",
+   "name": "Elm Park",
+   "lines": [
+    "district"
+   ],
+   "zone": "6",
+   "entries2025": 2664173
   },
   {
    "id": "elverson-road",
@@ -559,7 +1136,8 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 1252134
   },
   {
    "id": "embankment",
@@ -570,7 +1148,35 @@
     "district",
     "northern"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 17937160
+  },
+  {
+   "id": "emerson-park",
+   "name": "Emerson Park",
+   "lines": [
+    "liberty"
+   ],
+   "zone": "6",
+   "entries2025": 299152
+  },
+  {
+   "id": "enfield-town",
+   "name": "Enfield Town",
+   "lines": [
+    "weaver"
+   ],
+   "zone": "5",
+   "entries2025": 2476651
+  },
+  {
+   "id": "epping",
+   "name": "Epping",
+   "lines": [
+    "central"
+   ],
+   "zone": "6",
+   "entries2025": 3282863
   },
   {
    "id": "euston",
@@ -580,7 +1186,8 @@
     "victoria",
     "lioness"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 37686944
   },
   {
    "id": "euston-square",
@@ -590,7 +1197,17 @@
     "hammersmith-city",
     "metropolitan"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 12192957
+  },
+  {
+   "id": "fairlop",
+   "name": "Fairlop",
+   "lines": [
+    "central"
+   ],
+   "zone": "4",
+   "entries2025": 899449
   },
   {
    "id": "farringdon",
@@ -601,7 +1218,17 @@
     "metropolitan",
     "elizabeth"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 42030426
+  },
+  {
+   "id": "finchley-central",
+   "name": "Finchley Central",
+   "lines": [
+    "northern"
+   ],
+   "zone": "4",
+   "entries2025": 4855864
   },
   {
    "id": "finchley-road",
@@ -610,7 +1237,8 @@
     "jubilee",
     "metropolitan"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 7284110
   },
   {
    "id": "finchley-road-and-frognal",
@@ -618,7 +1246,8 @@
    "lines": [
     "mildmay"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2262724
   },
   {
    "id": "finsbury-park",
@@ -627,7 +1256,26 @@
     "piccadilly",
     "victoria"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 20981881
+  },
+  {
+   "id": "forest-gate",
+   "name": "Forest Gate",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "3",
+   "entries2025": 6138355
+  },
+  {
+   "id": "forest-hill",
+   "name": "Forest Hill",
+   "lines": [
+    "windrush"
+   ],
+   "zone": "3",
+   "entries2025": 4190139
   },
   {
    "id": "fulham-broadway",
@@ -635,7 +1283,35 @@
    "lines": [
     "district"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 6754692
+  },
+  {
+   "id": "gallions-reach",
+   "name": "Gallions Reach",
+   "lines": [
+    "dlr"
+   ],
+   "zone": "3",
+   "entries2025": 1652784
+  },
+  {
+   "id": "gants-hill",
+   "name": "Gants Hill",
+   "lines": [
+    "central"
+   ],
+   "zone": "4",
+   "entries2025": 4588197
+  },
+  {
+   "id": "gidea-park",
+   "name": "Gidea Park",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "6",
+   "entries2025": 2960156
   },
   {
    "id": "gloucester-road",
@@ -645,7 +1321,17 @@
     "district",
     "piccadilly"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 11504721
+  },
+  {
+   "id": "golders-green",
+   "name": "Golders Green",
+   "lines": [
+    "northern"
+   ],
+   "zone": "3",
+   "entries2025": 5923699
   },
   {
    "id": "goldhawk-road",
@@ -654,7 +1340,8 @@
     "circle",
     "hammersmith-city"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 1853933
   },
   {
    "id": "goodge-street",
@@ -662,7 +1349,17 @@
    "lines": [
     "northern"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 5064404
+  },
+  {
+   "id": "goodmayes",
+   "name": "Goodmayes",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "4",
+   "entries2025": 4383575
   },
   {
    "id": "gospel-oak",
@@ -671,7 +1368,17 @@
     "mildmay",
     "suffragette"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2617543
+  },
+  {
+   "id": "grange-hill",
+   "name": "Grange Hill",
+   "lines": [
+    "central"
+   ],
+   "zone": "4",
+   "entries2025": 372479
   },
   {
    "id": "great-portland-street",
@@ -681,7 +1388,8 @@
     "hammersmith-city",
     "metropolitan"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 5681467
   },
   {
    "id": "green-park",
@@ -691,7 +1399,17 @@
     "piccadilly",
     "victoria"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 29612546
+  },
+  {
+   "id": "greenford",
+   "name": "Greenford",
+   "lines": [
+    "central"
+   ],
+   "zone": "4",
+   "entries2025": 3083835
   },
   {
    "id": "greenwich",
@@ -699,7 +1417,18 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 14873787
+  },
+  {
+   "id": "gunnersbury",
+   "name": "Gunnersbury",
+   "lines": [
+    "district",
+    "mildmay"
+   ],
+   "zone": "3",
+   "entries2025": 3934752
   },
   {
    "id": "hackney-central",
@@ -707,7 +1436,8 @@
    "lines": [
     "mildmay"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 7506822
   },
   {
    "id": "hackney-downs",
@@ -715,7 +1445,8 @@
    "lines": [
     "weaver"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2819631
   },
   {
    "id": "hackney-wick",
@@ -723,7 +1454,8 @@
    "lines": [
     "mildmay"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 4206184
   },
   {
    "id": "haggerston",
@@ -731,7 +1463,17 @@
    "lines": [
     "windrush"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 3167438
+  },
+  {
+   "id": "hainault",
+   "name": "Hainault",
+   "lines": [
+    "central"
+   ],
+   "zone": "4",
+   "entries2025": 2835413
   },
   {
    "id": "hammersmith-circle-hc",
@@ -742,6 +1484,7 @@
     "hammersmith-city"
    ],
    "zone": "2",
+   "entries2025": 9994125,
    "linked": [
     "hammersmith-district-piccadilly"
    ]
@@ -755,6 +1498,7 @@
     "piccadilly"
    ],
    "zone": "2",
+   "entries2025": 20684267,
    "linked": [
     "hammersmith-circle-hc"
    ]
@@ -765,7 +1509,8 @@
    "lines": [
     "northern"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 4157012
   },
   {
    "id": "hampstead-heath",
@@ -773,7 +1518,148 @@
    "lines": [
     "mildmay"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 3480963
+  },
+  {
+   "id": "hanger-lane",
+   "name": "Hanger Lane",
+   "lines": [
+    "central"
+   ],
+   "zone": "3",
+   "entries2025": 2655874
+  },
+  {
+   "id": "hanwell",
+   "name": "Hanwell",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "4",
+   "entries2025": 2237323
+  },
+  {
+   "id": "harlesden",
+   "name": "Harlesden",
+   "lines": [
+    "bakerloo",
+    "lioness"
+   ],
+   "zone": "3",
+   "entries2025": 2433824
+  },
+  {
+   "id": "harold-wood",
+   "name": "Harold Wood",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "6",
+   "entries2025": 3807794
+  },
+  {
+   "id": "harringay-green-lanes",
+   "name": "Harringay Green Lanes",
+   "lines": [
+    "suffragette"
+   ],
+   "zone": "3",
+   "entries2025": 1933886
+  },
+  {
+   "id": "harrow-and-wealdstone",
+   "name": "Harrow & Wealdstone",
+   "lines": [
+    "bakerloo",
+    "lioness"
+   ],
+   "zone": "5",
+   "entries2025": 5401282
+  },
+  {
+   "id": "harrow-on-the-hill",
+   "name": "Harrow-on-the-Hill",
+   "lines": [
+    "metropolitan"
+   ],
+   "zone": "5",
+   "entries2025": 8485773
+  },
+  {
+   "id": "hatch-end",
+   "name": "Hatch End",
+   "lines": [
+    "lioness"
+   ],
+   "zone": "6",
+   "entries2025": 804997
+  },
+  {
+   "id": "hatton-cross",
+   "name": "Hatton Cross",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "5/6",
+   "entries2025": 2909375
+  },
+  {
+   "id": "hayes-and-harlington",
+   "name": "Hayes & Harlington",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "5",
+   "entries2025": 8915584
+  },
+  {
+   "id": "headstone-lane",
+   "name": "Headstone Lane",
+   "lines": [
+    "lioness"
+   ],
+   "zone": "5",
+   "entries2025": 727319
+  },
+  {
+   "id": "heathrow-terminal-4",
+   "name": "Heathrow Terminal 4",
+   "lines": [
+    "piccadilly",
+    "elizabeth"
+   ],
+   "zone": "6",
+   "entries2025": 5988827
+  },
+  {
+   "id": "heathrow-terminal-5",
+   "name": "Heathrow Terminal 5",
+   "lines": [
+    "piccadilly",
+    "elizabeth"
+   ],
+   "zone": "6",
+   "entries2025": 13437096
+  },
+  {
+   "id": "heathrow-terminals-2-and-3",
+   "name": "Heathrow Terminals 2 & 3",
+   "lines": [
+    "piccadilly",
+    "elizabeth"
+   ],
+   "zone": "6",
+   "entries2025": 18294457
+  },
+  {
+   "id": "hendon-central",
+   "name": "Hendon Central",
+   "lines": [
+    "northern"
+   ],
+   "zone": "3/4",
+   "entries2025": 4968187
   },
   {
    "id": "heron-quays",
@@ -781,7 +1667,17 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 4698712
+  },
+  {
+   "id": "high-barnet",
+   "name": "High Barnet",
+   "lines": [
+    "northern"
+   ],
+   "zone": "5",
+   "entries2025": 3563071
   },
   {
    "id": "high-street-kensington",
@@ -790,7 +1686,17 @@
     "circle",
     "district"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 9606990
+  },
+  {
+   "id": "highams-park",
+   "name": "Highams Park",
+   "lines": [
+    "weaver"
+   ],
+   "zone": "4",
+   "entries2025": 2965566
   },
   {
    "id": "highbury-and-islington",
@@ -801,9 +1707,29 @@
     "windrush"
    ],
    "zone": "2",
+   "entries2025": 14768430,
    "aliases": [
     "Highbury"
    ]
+  },
+  {
+   "id": "highgate",
+   "name": "Highgate",
+   "lines": [
+    "northern"
+   ],
+   "zone": "3",
+   "entries2025": 4435997
+  },
+  {
+   "id": "hillingdon",
+   "name": "Hillingdon",
+   "lines": [
+    "metropolitan",
+    "piccadilly"
+   ],
+   "zone": "6",
+   "entries2025": 1319482
   },
   {
    "id": "holborn",
@@ -812,7 +1738,8 @@
     "central",
     "piccadilly"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 19089695
   },
   {
    "id": "holland-park",
@@ -820,7 +1747,8 @@
    "lines": [
     "central"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2890624
   },
   {
    "id": "holloway-road",
@@ -828,7 +1756,8 @@
    "lines": [
     "piccadilly"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 4634417
   },
   {
    "id": "homerton",
@@ -836,7 +1765,53 @@
    "lines": [
     "mildmay"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 4433825
+  },
+  {
+   "id": "honor-oak-park",
+   "name": "Honor Oak Park",
+   "lines": [
+    "windrush"
+   ],
+   "zone": "3",
+   "entries2025": 2590971
+  },
+  {
+   "id": "hornchurch",
+   "name": "Hornchurch",
+   "lines": [
+    "district"
+   ],
+   "zone": "6",
+   "entries2025": 1674750
+  },
+  {
+   "id": "hounslow-central",
+   "name": "Hounslow Central",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "4",
+   "entries2025": 3078431
+  },
+  {
+   "id": "hounslow-east",
+   "name": "Hounslow East",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "4",
+   "entries2025": 3145874
+  },
+  {
+   "id": "hounslow-west",
+   "name": "Hounslow West",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "5",
+   "entries2025": 2698566
   },
   {
    "id": "hoxton",
@@ -844,7 +1819,8 @@
    "lines": [
     "windrush"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 3725343
   },
   {
    "id": "hyde-park-corner",
@@ -852,7 +1828,27 @@
    "lines": [
     "piccadilly"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 3152357
+  },
+  {
+   "id": "ickenham",
+   "name": "Ickenham",
+   "lines": [
+    "metropolitan",
+    "piccadilly"
+   ],
+   "zone": "6",
+   "entries2025": 816974
+  },
+  {
+   "id": "ilford",
+   "name": "Ilford",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "4",
+   "entries2025": 11646888
   },
   {
    "id": "imperial-wharf",
@@ -860,7 +1856,8 @@
    "lines": [
     "mildmay"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2800476
   },
   {
    "id": "island-gardens",
@@ -868,7 +1865,17 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2378396
+  },
+  {
+   "id": "iver",
+   "name": "Iver",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "out",
+   "entries2025": 400265
   },
   {
    "id": "kennington",
@@ -876,7 +1883,8 @@
    "lines": [
     "northern"
    ],
-   "zone": "1/2"
+   "zone": "1/2",
+   "entries2025": 4579140
   },
   {
    "id": "kensal-green",
@@ -885,7 +1893,8 @@
     "bakerloo",
     "lioness"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 1875023
   },
   {
    "id": "kensal-rise",
@@ -893,7 +1902,8 @@
    "lines": [
     "mildmay"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 3348720
   },
   {
    "id": "kensington-olympia",
@@ -903,6 +1913,7 @@
     "mildmay"
    ],
    "zone": "2",
+   "entries2025": 2426096,
    "aliases": [
     "Kensington Olympia",
     "Olympia"
@@ -914,7 +1925,8 @@
    "lines": [
     "northern"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 6369381
   },
   {
    "id": "kentish-town-west",
@@ -922,7 +1934,28 @@
    "lines": [
     "mildmay"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2087865
+  },
+  {
+   "id": "kenton",
+   "name": "Kenton",
+   "lines": [
+    "bakerloo",
+    "lioness"
+   ],
+   "zone": "4",
+   "entries2025": 1683642
+  },
+  {
+   "id": "kew-gardens",
+   "name": "Kew Gardens",
+   "lines": [
+    "district",
+    "mildmay"
+   ],
+   "zone": "3/4",
+   "entries2025": 3472412
   },
   {
    "id": "kilburn",
@@ -930,7 +1963,8 @@
    "lines": [
     "jubilee"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 5146651
   },
   {
    "id": "kilburn-high-road",
@@ -938,7 +1972,8 @@
    "lines": [
     "lioness"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 835929
   },
   {
    "id": "kilburn-park",
@@ -946,7 +1981,17 @@
    "lines": [
     "bakerloo"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2533856
+  },
+  {
+   "id": "king-george-v",
+   "name": "King George V",
+   "lines": [
+    "dlr"
+   ],
+   "zone": "3",
+   "entries2025": 1527226
   },
   {
    "id": "kings-cross-st-pancras",
@@ -960,6 +2005,7 @@
     "victoria"
    ],
    "zone": "1",
+   "entries2025": 73571468,
    "aliases": [
     "Kings Cross",
     "King's Cross",
@@ -967,12 +2013,22 @@
    ]
   },
   {
+   "id": "kingsbury",
+   "name": "Kingsbury",
+   "lines": [
+    "jubilee"
+   ],
+   "zone": "4",
+   "entries2025": 3404421
+  },
+  {
    "id": "knightsbridge",
    "name": "Knightsbridge",
    "lines": [
     "piccadilly"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 13165342
   },
   {
    "id": "ladbroke-grove",
@@ -981,7 +2037,8 @@
     "circle",
     "hammersmith-city"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 6196836
   },
   {
    "id": "lambeth-north",
@@ -989,7 +2046,8 @@
    "lines": [
     "bakerloo"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 2583710
   },
   {
    "id": "lancaster-gate",
@@ -997,7 +2055,8 @@
    "lines": [
     "central"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 2839456
   },
   {
    "id": "langdon-park",
@@ -1005,7 +2064,17 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 3365660
+  },
+  {
+   "id": "langley",
+   "name": "Langley",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "out",
+   "entries2025": 1360033
   },
   {
    "id": "latimer-road",
@@ -1014,7 +2083,8 @@
     "circle",
     "hammersmith-city"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2103833
   },
   {
    "id": "leicester-square",
@@ -1023,7 +2093,8 @@
     "northern",
     "piccadilly"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 26338811
   },
   {
    "id": "lewisham",
@@ -1031,7 +2102,44 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 6282756
+  },
+  {
+   "id": "leyton",
+   "name": "Leyton",
+   "lines": [
+    "central"
+   ],
+   "zone": "3",
+   "entries2025": 8403580
+  },
+  {
+   "id": "leyton-midland-road",
+   "name": "Leyton Midland Road",
+   "lines": [
+    "suffragette"
+   ],
+   "zone": "3",
+   "entries2025": 1962343
+  },
+  {
+   "id": "leytonstone",
+   "name": "Leytonstone",
+   "lines": [
+    "central"
+   ],
+   "zone": "3",
+   "entries2025": 6652559
+  },
+  {
+   "id": "leytonstone-high-road",
+   "name": "Leytonstone High Road",
+   "lines": [
+    "suffragette"
+   ],
+   "zone": "3",
+   "entries2025": 1444733
   },
   {
    "id": "limehouse",
@@ -1039,7 +2147,8 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 7140812
   },
   {
    "id": "liverpool-street",
@@ -1052,7 +2161,8 @@
     "elizabeth",
     "weaver"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 91034311
   },
   {
    "id": "london-bridge",
@@ -1061,7 +2171,17 @@
     "jubilee",
     "northern"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 56194070
+  },
+  {
+   "id": "london-city-airport",
+   "name": "London City Airport",
+   "lines": [
+    "dlr"
+   ],
+   "zone": "3",
+   "entries2025": 3268740
   },
   {
    "id": "london-fields",
@@ -1069,7 +2189,17 @@
    "lines": [
     "weaver"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2240897
+  },
+  {
+   "id": "loughton",
+   "name": "Loughton",
+   "lines": [
+    "central"
+   ],
+   "zone": "6",
+   "entries2025": 2697032
   },
   {
    "id": "maida-vale",
@@ -1077,7 +2207,17 @@
    "lines": [
     "bakerloo"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2673577
+  },
+  {
+   "id": "maidenhead",
+   "name": "Maidenhead",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "out",
+   "entries2025": 4967557
   },
   {
    "id": "manor-house",
@@ -1085,7 +2225,17 @@
    "lines": [
     "piccadilly"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 5399738
+  },
+  {
+   "id": "manor-park",
+   "name": "Manor Park",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "3/4",
+   "entries2025": 4214525
   },
   {
    "id": "mansion-house",
@@ -1094,7 +2244,8 @@
     "circle",
     "district"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 4474300
   },
   {
    "id": "marble-arch",
@@ -1102,7 +2253,17 @@
    "lines": [
     "central"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 8379226
+  },
+  {
+   "id": "maryland",
+   "name": "Maryland",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "3",
+   "entries2025": 4157832
   },
   {
    "id": "marylebone",
@@ -1110,7 +2271,8 @@
    "lines": [
     "bakerloo"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 8332429
   },
   {
    "id": "mile-end",
@@ -1120,7 +2282,17 @@
     "district",
     "hammersmith-city"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 10743656
+  },
+  {
+   "id": "mill-hill-east",
+   "name": "Mill Hill East",
+   "lines": [
+    "northern"
+   ],
+   "zone": "4",
+   "entries2025": 1583118
   },
   {
    "id": "monument",
@@ -1130,9 +2302,19 @@
     "district"
    ],
    "zone": "1",
+   "entries2025": 41119362,
    "linked": [
     "bank"
    ]
+  },
+  {
+   "id": "moor-park",
+   "name": "Moor Park",
+   "lines": [
+    "metropolitan"
+   ],
+   "zone": "6/7",
+   "entries2025": 806282
   },
   {
    "id": "moorgate",
@@ -1143,7 +2325,17 @@
     "metropolitan",
     "northern"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 27148108
+  },
+  {
+   "id": "morden",
+   "name": "Morden",
+   "lines": [
+    "northern"
+   ],
+   "zone": "4",
+   "entries2025": 8297988
   },
   {
    "id": "mornington-crescent",
@@ -1151,7 +2343,8 @@
    "lines": [
     "northern"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2736255
   },
   {
    "id": "mudchute",
@@ -1159,7 +2352,17 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 1549170
+  },
+  {
+   "id": "neasden",
+   "name": "Neasden",
+   "lines": [
+    "jubilee"
+   ],
+   "zone": "3",
+   "entries2025": 2506726
   },
   {
    "id": "new-cross",
@@ -1167,7 +2370,8 @@
    "lines": [
     "windrush"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2605867
   },
   {
    "id": "new-cross-gate",
@@ -1175,7 +2379,17 @@
    "lines": [
     "windrush"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 4700061
+  },
+  {
+   "id": "newbury-park",
+   "name": "Newbury Park",
+   "lines": [
+    "central"
+   ],
+   "zone": "4",
+   "entries2025": 3013048
   },
   {
    "id": "nine-elms",
@@ -1183,7 +2397,8 @@
    "lines": [
     "northern"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 3988977
   },
   {
    "id": "north-acton",
@@ -1191,7 +2406,17 @@
    "lines": [
     "central"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 5739993
+  },
+  {
+   "id": "north-ealing",
+   "name": "North Ealing",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "3",
+   "entries2025": 517546
   },
   {
    "id": "north-greenwich",
@@ -1199,7 +2424,84 @@
    "lines": [
     "jubilee"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 23181041
+  },
+  {
+   "id": "north-harrow",
+   "name": "North Harrow",
+   "lines": [
+    "metropolitan"
+   ],
+   "zone": "5",
+   "entries2025": 1478822
+  },
+  {
+   "id": "north-wembley",
+   "name": "North Wembley",
+   "lines": [
+    "bakerloo",
+    "lioness"
+   ],
+   "zone": "4",
+   "entries2025": 1384166
+  },
+  {
+   "id": "northfields",
+   "name": "Northfields",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "3",
+   "entries2025": 2267987
+  },
+  {
+   "id": "northolt",
+   "name": "Northolt",
+   "lines": [
+    "central"
+   ],
+   "zone": "5",
+   "entries2025": 4051500
+  },
+  {
+   "id": "northwick-park",
+   "name": "Northwick Park",
+   "lines": [
+    "metropolitan"
+   ],
+   "zone": "4",
+   "entries2025": 3058177
+  },
+  {
+   "id": "northwood",
+   "name": "Northwood",
+   "lines": [
+    "metropolitan"
+   ],
+   "zone": "6",
+   "entries2025": 2109130
+  },
+  {
+   "id": "northwood-hills",
+   "name": "Northwood Hills",
+   "lines": [
+    "metropolitan"
+   ],
+   "zone": "6",
+   "entries2025": 1465915
+  },
+  {
+   "id": "norwood-junction",
+   "name": "Norwood Junction",
+   "lines": [
+    "windrush"
+   ],
+   "zone": "4",
+   "entries2025": 4263201,
+   "aliases": [
+    "Norwood Jn"
+   ]
   },
   {
    "id": "notting-hill-gate",
@@ -1209,7 +2511,17 @@
     "circle",
     "district"
    ],
-   "zone": "1/2"
+   "zone": "1/2",
+   "entries2025": 12499085
+  },
+  {
+   "id": "oakwood",
+   "name": "Oakwood",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "5",
+   "entries2025": 2229287
   },
   {
    "id": "old-street",
@@ -1217,7 +2529,17 @@
    "lines": [
     "northern"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 15259269
+  },
+  {
+   "id": "osterley",
+   "name": "Osterley",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "4",
+   "entries2025": 1556562
   },
   {
    "id": "oval",
@@ -1225,7 +2547,8 @@
    "lines": [
     "northern"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 4988300
   },
   {
    "id": "oxford-circus",
@@ -1235,7 +2558,8 @@
     "central",
     "victoria"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 52338421
   },
   {
    "id": "paddington",
@@ -1247,7 +2571,17 @@
     "hammersmith-city",
     "elizabeth"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 57967470
+  },
+  {
+   "id": "park-royal",
+   "name": "Park Royal",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "3",
+   "entries2025": 1325404
   },
   {
    "id": "parsons-green",
@@ -1255,7 +2589,8 @@
    "lines": [
     "district"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 5444247
   },
   {
    "id": "peckham-rye",
@@ -1263,7 +2598,26 @@
    "lines": [
     "windrush"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 6989720
+  },
+  {
+   "id": "penge-west",
+   "name": "Penge West",
+   "lines": [
+    "windrush"
+   ],
+   "zone": "4",
+   "entries2025": 810098
+  },
+  {
+   "id": "perivale",
+   "name": "Perivale",
+   "lines": [
+    "central"
+   ],
+   "zone": "4",
+   "entries2025": 1602021
   },
   {
    "id": "piccadilly-circus",
@@ -1272,7 +2626,8 @@
     "bakerloo",
     "piccadilly"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 24042006
   },
   {
    "id": "pimlico",
@@ -1280,7 +2635,36 @@
    "lines": [
     "victoria"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 7641420
+  },
+  {
+   "id": "pinner",
+   "name": "Pinner",
+   "lines": [
+    "metropolitan"
+   ],
+   "zone": "5",
+   "entries2025": 2471418
+  },
+  {
+   "id": "plaistow",
+   "name": "Plaistow",
+   "lines": [
+    "district",
+    "hammersmith-city"
+   ],
+   "zone": "3",
+   "entries2025": 4626058
+  },
+  {
+   "id": "pontoon-dock",
+   "name": "Pontoon Dock",
+   "lines": [
+    "dlr"
+   ],
+   "zone": "3",
+   "entries2025": 2478291
   },
   {
    "id": "poplar",
@@ -1288,7 +2672,26 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 1447612
+  },
+  {
+   "id": "preston-road",
+   "name": "Preston Road",
+   "lines": [
+    "metropolitan"
+   ],
+   "zone": "4",
+   "entries2025": 2309779
+  },
+  {
+   "id": "prince-regent",
+   "name": "Prince Regent",
+   "lines": [
+    "dlr"
+   ],
+   "zone": "3",
+   "entries2025": 1098304
   },
   {
    "id": "pudding-mill-lane",
@@ -1296,7 +2699,8 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 2514411
   },
   {
    "id": "putney-bridge",
@@ -1304,7 +2708,8 @@
    "lines": [
     "district"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 4551722
   },
   {
    "id": "queens-park",
@@ -1313,7 +2718,8 @@
     "bakerloo",
     "lioness"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 4703485
   },
   {
    "id": "queens-road-peckham",
@@ -1321,7 +2727,17 @@
    "lines": [
     "windrush"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 3473865
+  },
+  {
+   "id": "queensbury",
+   "name": "Queensbury",
+   "lines": [
+    "jubilee"
+   ],
+   "zone": "4",
+   "entries2025": 2880487
   },
   {
    "id": "queensway",
@@ -1329,7 +2745,8 @@
    "lines": [
     "central"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 5816732
   },
   {
    "id": "ravenscourt-park",
@@ -1337,7 +2754,27 @@
    "lines": [
     "district"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2671510
+  },
+  {
+   "id": "rayners-lane",
+   "name": "Rayners Lane",
+   "lines": [
+    "metropolitan",
+    "piccadilly"
+   ],
+   "zone": "5",
+   "entries2025": 3152406
+  },
+  {
+   "id": "reading",
+   "name": "Reading",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "out",
+   "entries2025": 3782353
   },
   {
    "id": "rectory-road",
@@ -1345,7 +2782,17 @@
    "lines": [
     "weaver"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 1683892
+  },
+  {
+   "id": "redbridge",
+   "name": "Redbridge",
+   "lines": [
+    "central"
+   ],
+   "zone": "4",
+   "entries2025": 1948619
   },
   {
    "id": "regents-park",
@@ -1353,7 +2800,46 @@
    "lines": [
     "bakerloo"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 2176048
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "lines": [
+    "district",
+    "mildmay"
+   ],
+   "zone": "4",
+   "entries2025": 12433653
+  },
+  {
+   "id": "rickmansworth",
+   "name": "Rickmansworth",
+   "lines": [
+    "metropolitan"
+   ],
+   "zone": "7",
+   "entries2025": 1864913
+  },
+  {
+   "id": "roding-valley",
+   "name": "Roding Valley",
+   "lines": [
+    "central"
+   ],
+   "zone": "4",
+   "entries2025": 204505
+  },
+  {
+   "id": "romford",
+   "name": "Romford",
+   "lines": [
+    "elizabeth",
+    "liberty"
+   ],
+   "zone": "6",
+   "entries2025": 10372801
   },
   {
    "id": "rotherhithe",
@@ -1361,7 +2847,17 @@
    "lines": [
     "windrush"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 1519098
+  },
+  {
+   "id": "royal-albert",
+   "name": "Royal Albert",
+   "lines": [
+    "dlr"
+   ],
+   "zone": "3",
+   "entries2025": 1227791
   },
   {
    "id": "royal-oak",
@@ -1370,7 +2866,46 @@
     "circle",
     "hammersmith-city"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2183636
+  },
+  {
+   "id": "royal-victoria",
+   "name": "Royal Victoria",
+   "lines": [
+    "dlr"
+   ],
+   "zone": "3",
+   "entries2025": 2098750
+  },
+  {
+   "id": "ruislip",
+   "name": "Ruislip",
+   "lines": [
+    "metropolitan",
+    "piccadilly"
+   ],
+   "zone": "6",
+   "entries2025": 1365346
+  },
+  {
+   "id": "ruislip-gardens",
+   "name": "Ruislip Gardens",
+   "lines": [
+    "central"
+   ],
+   "zone": "5",
+   "entries2025": 825357
+  },
+  {
+   "id": "ruislip-manor",
+   "name": "Ruislip Manor",
+   "lines": [
+    "metropolitan",
+    "piccadilly"
+   ],
+   "zone": "6",
+   "entries2025": 1349876
   },
   {
    "id": "russell-square",
@@ -1378,7 +2913,64 @@
    "lines": [
     "piccadilly"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 8289069
+  },
+  {
+   "id": "st-james-street",
+   "name": "St James Street",
+   "lines": [
+    "weaver"
+   ],
+   "zone": "3",
+   "entries2025": 1663120
+  },
+  {
+   "id": "st-jamess-park",
+   "name": "St James's Park",
+   "lines": [
+    "circle",
+    "district"
+   ],
+   "zone": "1",
+   "entries2025": 9838333
+  },
+  {
+   "id": "st-johns-wood",
+   "name": "St John's Wood",
+   "lines": [
+    "jubilee"
+   ],
+   "zone": "2",
+   "entries2025": 6188961
+  },
+  {
+   "id": "st-pauls",
+   "name": "St Paul's",
+   "lines": [
+    "central"
+   ],
+   "zone": "1",
+   "entries2025": 8850501
+  },
+  {
+   "id": "seven-kings",
+   "name": "Seven Kings",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "4",
+   "entries2025": 4072757
+  },
+  {
+   "id": "seven-sisters",
+   "name": "Seven Sisters",
+   "lines": [
+    "victoria",
+    "weaver"
+   ],
+   "zone": "3",
+   "entries2025": 11855316
   },
   {
    "id": "shadwell",
@@ -1387,7 +2979,17 @@
     "dlr",
     "windrush"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 8994779
+  },
+  {
+   "id": "shenfield",
+   "name": "Shenfield",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "out",
+   "entries2025": 9029467
   },
   {
    "id": "shepherds-bush",
@@ -1397,6 +2999,7 @@
     "mildmay"
    ],
    "zone": "2",
+   "entries2025": 20152966,
    "linked": [
     "shepherds-bush-market"
    ]
@@ -1409,6 +3012,7 @@
     "hammersmith-city"
    ],
    "zone": "2",
+   "entries2025": 3388109,
    "linked": [
     "shepherds-bush"
    ]
@@ -1419,7 +3023,17 @@
    "lines": [
     "windrush"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 6778989
+  },
+  {
+   "id": "silver-street",
+   "name": "Silver Street",
+   "lines": [
+    "weaver"
+   ],
+   "zone": "4",
+   "entries2025": 2908035
   },
   {
    "id": "sloane-square",
@@ -1428,7 +3042,44 @@
     "circle",
     "district"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 14686867
+  },
+  {
+   "id": "slough",
+   "name": "Slough",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "out",
+   "entries2025": 5918094
+  },
+  {
+   "id": "snaresbrook",
+   "name": "Snaresbrook",
+   "lines": [
+    "central"
+   ],
+   "zone": "4",
+   "entries2025": 1830236
+  },
+  {
+   "id": "south-acton",
+   "name": "South Acton",
+   "lines": [
+    "mildmay"
+   ],
+   "zone": "3",
+   "entries2025": 1025488
+  },
+  {
+   "id": "south-ealing",
+   "name": "South Ealing",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "3",
+   "entries2025": 2085840
   },
   {
    "id": "south-hampstead",
@@ -1436,7 +3087,17 @@
    "lines": [
     "lioness"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 639290
+  },
+  {
+   "id": "south-harrow",
+   "name": "South Harrow",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "5",
+   "entries2025": 1769086
   },
   {
    "id": "south-kensington",
@@ -1446,7 +3107,18 @@
     "district",
     "piccadilly"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 27834363
+  },
+  {
+   "id": "south-kenton",
+   "name": "South Kenton",
+   "lines": [
+    "bakerloo",
+    "lioness"
+   ],
+   "zone": "4",
+   "entries2025": 901280
   },
   {
    "id": "south-quay",
@@ -1454,7 +3126,80 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 3852456
+  },
+  {
+   "id": "south-ruislip",
+   "name": "South Ruislip",
+   "lines": [
+    "central"
+   ],
+   "zone": "5",
+   "entries2025": 1477610
+  },
+  {
+   "id": "south-tottenham",
+   "name": "South Tottenham",
+   "lines": [
+    "suffragette"
+   ],
+   "zone": "3",
+   "entries2025": 1726567
+  },
+  {
+   "id": "south-wimbledon",
+   "name": "South Wimbledon",
+   "lines": [
+    "northern"
+   ],
+   "zone": "3/4",
+   "entries2025": 3623567
+  },
+  {
+   "id": "south-woodford",
+   "name": "South Woodford",
+   "lines": [
+    "central"
+   ],
+   "zone": "4",
+   "entries2025": 3920204
+  },
+  {
+   "id": "southall",
+   "name": "Southall",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "4",
+   "entries2025": 8333276
+  },
+  {
+   "id": "southbury",
+   "name": "Southbury",
+   "lines": [
+    "weaver"
+   ],
+   "zone": "5",
+   "entries2025": 1121182
+  },
+  {
+   "id": "southfields",
+   "name": "Southfields",
+   "lines": [
+    "district"
+   ],
+   "zone": "3",
+   "entries2025": 4913181
+  },
+  {
+   "id": "southgate",
+   "name": "Southgate",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "4",
+   "entries2025": 3734711
   },
   {
    "id": "southwark",
@@ -1462,32 +3207,8 @@
    "lines": [
     "jubilee"
    ],
-   "zone": "1"
-  },
-  {
-   "id": "st-jamess-park",
-   "name": "St James's Park",
-   "lines": [
-    "circle",
-    "district"
-   ],
-   "zone": "1"
-  },
-  {
-   "id": "st-johns-wood",
-   "name": "St John's Wood",
-   "lines": [
-    "jubilee"
-   ],
-   "zone": "2"
-  },
-  {
-   "id": "st-pauls",
-   "name": "St Paul's",
-   "lines": [
-    "central"
-   ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 8581018
   },
   {
    "id": "stamford-brook",
@@ -1495,7 +3216,26 @@
    "lines": [
     "district"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2205796
+  },
+  {
+   "id": "stamford-hill",
+   "name": "Stamford Hill",
+   "lines": [
+    "weaver"
+   ],
+   "zone": "3",
+   "entries2025": 1073276
+  },
+  {
+   "id": "stanmore",
+   "name": "Stanmore",
+   "lines": [
+    "jubilee"
+   ],
+   "zone": "5",
+   "entries2025": 3156345
   },
   {
    "id": "star-lane",
@@ -1503,7 +3243,8 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 1302677
   },
   {
    "id": "stepney-green",
@@ -1512,7 +3253,8 @@
     "district",
     "hammersmith-city"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 5026703
   },
   {
    "id": "stockwell",
@@ -1521,7 +3263,8 @@
     "northern",
     "victoria"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 7288321
   },
   {
    "id": "stoke-newington",
@@ -1529,7 +3272,18 @@
    "lines": [
     "weaver"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 1952239
+  },
+  {
+   "id": "stonebridge-park",
+   "name": "Stonebridge Park",
+   "lines": [
+    "bakerloo",
+    "lioness"
+   ],
+   "zone": "3",
+   "entries2025": 2399183
   },
   {
    "id": "stratford",
@@ -1541,7 +3295,8 @@
     "dlr",
     "mildmay"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 53193118
   },
   {
    "id": "stratford-high-street",
@@ -1549,7 +3304,8 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 1063870
   },
   {
    "id": "stratford-international",
@@ -1557,7 +3313,26 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 3739316
+  },
+  {
+   "id": "sudbury-hill",
+   "name": "Sudbury Hill",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "4",
+   "entries2025": 1435238
+  },
+  {
+   "id": "sudbury-town",
+   "name": "Sudbury Town",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "4",
+   "entries2025": 1331845
   },
   {
    "id": "surrey-quays",
@@ -1565,7 +3340,8 @@
    "lines": [
     "windrush"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 4296755
   },
   {
    "id": "swiss-cottage",
@@ -1573,7 +3349,26 @@
    "lines": [
     "jubilee"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 5429725
+  },
+  {
+   "id": "sydenham",
+   "name": "Sydenham",
+   "lines": [
+    "windrush"
+   ],
+   "zone": "3",
+   "entries2025": 3607670
+  },
+  {
+   "id": "taplow",
+   "name": "Taplow",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "out",
+   "entries2025": 544180
   },
   {
    "id": "temple",
@@ -1582,7 +3377,44 @@
     "circle",
     "district"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 8383274
+  },
+  {
+   "id": "theobalds-grove",
+   "name": "Theobalds Grove",
+   "lines": [
+    "weaver"
+   ],
+   "zone": "7",
+   "entries2025": 768605
+  },
+  {
+   "id": "theydon-bois",
+   "name": "Theydon Bois",
+   "lines": [
+    "central"
+   ],
+   "zone": "6",
+   "entries2025": 709377
+  },
+  {
+   "id": "tooting-bec",
+   "name": "Tooting Bec",
+   "lines": [
+    "northern"
+   ],
+   "zone": "3",
+   "entries2025": 6305527
+  },
+  {
+   "id": "tooting-broadway",
+   "name": "Tooting Broadway",
+   "lines": [
+    "northern"
+   ],
+   "zone": "3",
+   "entries2025": 11894098
   },
   {
    "id": "tottenham-court-road",
@@ -1592,7 +3424,26 @@
     "northern",
     "elizabeth"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 60813501
+  },
+  {
+   "id": "tottenham-hale",
+   "name": "Tottenham Hale",
+   "lines": [
+    "victoria"
+   ],
+   "zone": "3",
+   "entries2025": 13979694
+  },
+  {
+   "id": "totteridge-and-whetstone",
+   "name": "Totteridge & Whetstone",
+   "lines": [
+    "northern"
+   ],
+   "zone": "4",
+   "entries2025": 2077372
   },
   {
    "id": "tower-gateway",
@@ -1600,7 +3451,8 @@
    "lines": [
     "dlr"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 2653147
   },
   {
    "id": "tower-hill",
@@ -1609,7 +3461,8 @@
     "circle",
     "district"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 16098135
   },
   {
    "id": "tufnell-park",
@@ -1617,7 +3470,17 @@
    "lines": [
     "northern"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 3155093
+  },
+  {
+   "id": "turkey-street",
+   "name": "Turkey Street",
+   "lines": [
+    "weaver"
+   ],
+   "zone": "6",
+   "entries2025": 1160545
   },
   {
    "id": "turnham-green",
@@ -1626,7 +3489,54 @@
     "district",
     "piccadilly"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 4859981
+  },
+  {
+   "id": "turnpike-lane",
+   "name": "Turnpike Lane",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "3",
+   "entries2025": 7483399
+  },
+  {
+   "id": "twyford",
+   "name": "Twyford",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "out",
+   "entries2025": 1527451
+  },
+  {
+   "id": "upminster",
+   "name": "Upminster",
+   "lines": [
+    "district",
+    "liberty"
+   ],
+   "zone": "6",
+   "entries2025": 4863313
+  },
+  {
+   "id": "upminster-bridge",
+   "name": "Upminster Bridge",
+   "lines": [
+    "district"
+   ],
+   "zone": "6",
+   "entries2025": 825358
+  },
+  {
+   "id": "upney",
+   "name": "Upney",
+   "lines": [
+    "district"
+   ],
+   "zone": "4",
+   "entries2025": 2140891
   },
   {
    "id": "upper-holloway",
@@ -1634,7 +3544,28 @@
    "lines": [
     "suffragette"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 1849022
+  },
+  {
+   "id": "upton-park",
+   "name": "Upton Park",
+   "lines": [
+    "district",
+    "hammersmith-city"
+   ],
+   "zone": "3",
+   "entries2025": 11287788
+  },
+  {
+   "id": "uxbridge",
+   "name": "Uxbridge",
+   "lines": [
+    "metropolitan",
+    "piccadilly"
+   ],
+   "zone": "6",
+   "entries2025": 4948514
   },
   {
    "id": "vauxhall",
@@ -1642,7 +3573,8 @@
    "lines": [
     "victoria"
    ],
-   "zone": "1/2"
+   "zone": "1/2",
+   "entries2025": 21954288
   },
   {
    "id": "victoria",
@@ -1652,7 +3584,27 @@
     "district",
     "victoria"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 60156525
+  },
+  {
+   "id": "walthamstow-central",
+   "name": "Walthamstow Central",
+   "lines": [
+    "victoria",
+    "weaver"
+   ],
+   "zone": "3",
+   "entries2025": 13019045
+  },
+  {
+   "id": "walthamstow-queens-road",
+   "name": "Walthamstow Queen's Road",
+   "lines": [
+    "suffragette"
+   ],
+   "zone": "3",
+   "entries2025": 1511728
   },
   {
    "id": "wandsworth-road",
@@ -1660,7 +3612,26 @@
    "lines": [
     "windrush"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 820565
+  },
+  {
+   "id": "wanstead",
+   "name": "Wanstead",
+   "lines": [
+    "central"
+   ],
+   "zone": "4",
+   "entries2025": 1874002
+  },
+  {
+   "id": "wanstead-park",
+   "name": "Wanstead Park",
+   "lines": [
+    "suffragette"
+   ],
+   "zone": "3",
+   "entries2025": 1733860
   },
   {
    "id": "wapping",
@@ -1668,7 +3639,8 @@
    "lines": [
     "windrush"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2105049
   },
   {
    "id": "warren-street",
@@ -1677,7 +3649,8 @@
     "northern",
     "victoria"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 13853666
   },
   {
    "id": "warwick-avenue",
@@ -1685,7 +3658,8 @@
    "lines": [
     "bakerloo"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 3001484
   },
   {
    "id": "waterloo",
@@ -1696,7 +3670,64 @@
     "northern",
     "waterloo-city"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 74483879
+  },
+  {
+   "id": "watford",
+   "name": "Watford",
+   "lines": [
+    "metropolitan"
+   ],
+   "zone": "7",
+   "entries2025": 1710540
+  },
+  {
+   "id": "watford-high-street",
+   "name": "Watford High Street",
+   "lines": [
+    "lioness"
+   ],
+   "zone": "8",
+   "entries2025": 1403678
+  },
+  {
+   "id": "watford-junction",
+   "name": "Watford Junction",
+   "lines": [
+    "lioness"
+   ],
+   "zone": "out",
+   "entries2025": 7368388
+  },
+  {
+   "id": "wembley-central",
+   "name": "Wembley Central",
+   "lines": [
+    "bakerloo",
+    "lioness"
+   ],
+   "zone": "4",
+   "entries2025": 4837967
+  },
+  {
+   "id": "wembley-park",
+   "name": "Wembley Park",
+   "lines": [
+    "jubilee",
+    "metropolitan"
+   ],
+   "zone": "4",
+   "entries2025": 15548493
+  },
+  {
+   "id": "west-acton",
+   "name": "West Acton",
+   "lines": [
+    "central"
+   ],
+   "zone": "3",
+   "entries2025": 1079495
   },
   {
    "id": "west-brompton",
@@ -1705,7 +3736,44 @@
     "district",
     "mildmay"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 5263230
+  },
+  {
+   "id": "west-croydon",
+   "name": "West Croydon",
+   "lines": [
+    "windrush"
+   ],
+   "zone": "5",
+   "entries2025": 3819480
+  },
+  {
+   "id": "west-drayton",
+   "name": "West Drayton",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "6",
+   "entries2025": 4157862
+  },
+  {
+   "id": "west-ealing",
+   "name": "West Ealing",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "3",
+   "entries2025": 2894021
+  },
+  {
+   "id": "west-finchley",
+   "name": "West Finchley",
+   "lines": [
+    "northern"
+   ],
+   "zone": "4",
+   "entries2025": 1336354
   },
   {
    "id": "west-ham",
@@ -1716,7 +3784,8 @@
     "jubilee",
     "dlr"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 5215465
   },
   {
    "id": "west-hampstead",
@@ -1725,7 +3794,17 @@
     "jubilee",
     "mildmay"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 12811669
+  },
+  {
+   "id": "west-harrow",
+   "name": "West Harrow",
+   "lines": [
+    "metropolitan"
+   ],
+   "zone": "5",
+   "entries2025": 1200932
   },
   {
    "id": "west-india-quay",
@@ -1733,7 +3812,8 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 2415879
   },
   {
    "id": "west-kensington",
@@ -1741,7 +3821,26 @@
    "lines": [
     "district"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 3708455
+  },
+  {
+   "id": "west-ruislip",
+   "name": "West Ruislip",
+   "lines": [
+    "central"
+   ],
+   "zone": "6",
+   "entries2025": 1407748
+  },
+  {
+   "id": "west-silvertown",
+   "name": "West Silvertown",
+   "lines": [
+    "dlr"
+   ],
+   "zone": "3",
+   "entries2025": 2158442
   },
   {
    "id": "westbourne-park",
@@ -1750,7 +3849,8 @@
     "circle",
     "hammersmith-city"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 3971537
   },
   {
    "id": "westferry",
@@ -1758,7 +3858,8 @@
    "lines": [
     "dlr"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 3984906
   },
   {
    "id": "westminster",
@@ -1768,7 +3869,8 @@
     "district",
     "jubilee"
    ],
-   "zone": "1"
+   "zone": "1",
+   "entries2025": 18559654
   },
   {
    "id": "white-city",
@@ -1776,7 +3878,17 @@
    "lines": [
     "central"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 7945761
+  },
+  {
+   "id": "white-hart-lane",
+   "name": "White Hart Lane",
+   "lines": [
+    "weaver"
+   ],
+   "zone": "3",
+   "entries2025": 1903464
   },
   {
    "id": "whitechapel",
@@ -1787,7 +3899,8 @@
     "elizabeth",
     "windrush"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 17889894
   },
   {
    "id": "willesden-green",
@@ -1795,7 +3908,8 @@
    "lines": [
     "jubilee"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 5444524
   },
   {
    "id": "willesden-junction",
@@ -1805,7 +3919,35 @@
     "lioness",
     "mildmay"
    ],
-   "zone": "2/3"
+   "zone": "2/3",
+   "entries2025": 4436730
+  },
+  {
+   "id": "wimbledon",
+   "name": "Wimbledon",
+   "lines": [
+    "district"
+   ],
+   "zone": "3",
+   "entries2025": 16898079
+  },
+  {
+   "id": "wimbledon-park",
+   "name": "Wimbledon Park",
+   "lines": [
+    "district"
+   ],
+   "zone": "3",
+   "entries2025": 1800817
+  },
+  {
+   "id": "wood-green",
+   "name": "Wood Green",
+   "lines": [
+    "piccadilly"
+   ],
+   "zone": "3",
+   "entries2025": 8033103
   },
   {
    "id": "wood-lane",
@@ -1814,7 +3956,62 @@
     "circle",
     "hammersmith-city"
    ],
-   "zone": "2"
+   "zone": "2",
+   "entries2025": 5245357
+  },
+  {
+   "id": "wood-street",
+   "name": "Wood Street",
+   "lines": [
+    "weaver"
+   ],
+   "zone": "4",
+   "entries2025": 2346336
+  },
+  {
+   "id": "woodford",
+   "name": "Woodford",
+   "lines": [
+    "central"
+   ],
+   "zone": "4",
+   "entries2025": 4383516
+  },
+  {
+   "id": "woodgrange-park",
+   "name": "Woodgrange Park",
+   "lines": [
+    "suffragette"
+   ],
+   "zone": "3/4",
+   "entries2025": 1114494
+  },
+  {
+   "id": "woodside-park",
+   "name": "Woodside Park",
+   "lines": [
+    "northern"
+   ],
+   "zone": "4",
+   "entries2025": 3150438
+  },
+  {
+   "id": "woolwich",
+   "name": "Woolwich",
+   "lines": [
+    "elizabeth"
+   ],
+   "zone": "4",
+   "entries2025": 14063818
+  },
+  {
+   "id": "woolwich-arsenal",
+   "name": "Woolwich Arsenal",
+   "lines": [
+    "dlr"
+   ],
+   "zone": "4",
+   "entries2025": 5793948
   }
  ]
 }
