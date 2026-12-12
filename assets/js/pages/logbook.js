@@ -1,6 +1,6 @@
 // Logbook: Commute stats from this device.
 import * as store from "../core/store.js";
-import { VERDICTS, MISS, BONUS, verdict, badge, ukDate, addDays, dayNumber, rankFor, JOURNEY, stopFor } from "../modes/commute.js";
+import { VERDICTS, MISS, BONUS, verdict, badge, ukDate, addDays, dayNumber, rankFor, destination } from "../modes/commute.js";
 
 const root = document.getElementById("logbook");
 const m = store.getMode("commute");
@@ -32,6 +32,6 @@ if (!done.length) {
     <h2 class="section-title">Recent Commutes</h2>
     <ol class="archive">${done.slice(0, 30).map(([d, g]) => `<li><a href="index.html?date=${d}"><span class="an">#${dayNumber(d)}</span>
       <span>${g.answers.map(a => verdict(a.verdict).emoji).join("")}</span>
-      <span class="as"><b>${tot(g)} pts</b> · ${JOURNEY[stopFor(tot(g))]}${g.archive ? " · archive" : ""}</span></a></li>`).join("")}</ol>
+      <span class="as"><b>${tot(g)} pts</b> · ${destination(tot(g), g.route)}${g.archive ? " · archive" : ""}</span></a></li>`).join("")}</ol>
     <p class="quiet">Ranks so far: ${[...new Set(totals.map(rankFor))].join(", ")}.</p>`;
 }

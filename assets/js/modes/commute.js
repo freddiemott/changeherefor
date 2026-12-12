@@ -47,12 +47,34 @@ export const RANKS = [
 ];
 export const rankFor = t => RANKS.find(([min]) => t >= min)[1];
 
-// The journey: Epping to Oxford Circus on the Central line. Your score moves the train.
-export const JOURNEY = ["Epping", "Theydon Bois", "Debden", "Loughton", "Buckhurst Hill", "Woodford", "South Woodford",
-  "Snaresbrook", "Leytonstone", "Leyton", "Stratford", "Mile End", "Bethnal Green", "Liverpool Street", "Bank",
-  "St Paul's", "Chancery Lane", "Holborn", "Tottenham Court Road", "Oxford Circus"];
-const FULL_JOURNEY = 560; // points needed to reach Oxford Circus
-export const stopFor = t => Math.min(JOURNEY.length - 1, Math.floor(t / FULL_JOURNEY * (JOURNEY.length - 1)));
+// The journey: your score moves the train along your chosen line (Settings). Lines without
+// branches only, each a straight run into central London. Central is the default.
+export const ROUTES = {
+  central: ["Epping", "Theydon Bois", "Debden", "Loughton", "Buckhurst Hill", "Woodford", "South Woodford",
+    "Snaresbrook", "Leytonstone", "Leyton", "Stratford", "Mile End", "Bethnal Green", "Liverpool Street", "Bank",
+    "St Paul's", "Chancery Lane", "Holborn", "Tottenham Court Road", "Oxford Circus"],
+  jubilee: ["Stanmore", "Canons Park", "Queensbury", "Kingsbury", "Wembley Park", "Neasden", "Dollis Hill",
+    "Willesden Green", "Kilburn", "West Hampstead", "Finchley Road", "Swiss Cottage", "St John's Wood", "Baker Street",
+    "Bond Street", "Green Park", "Westminster", "Waterloo", "Southwark", "London Bridge"],
+  piccadilly: ["Cockfosters", "Oakwood", "Southgate", "Arnos Grove", "Bounds Green", "Wood Green", "Turnpike Lane",
+    "Manor House", "Finsbury Park", "Arsenal", "Holloway Road", "Caledonian Road", "King's Cross St Pancras",
+    "Russell Square", "Holborn", "Covent Garden", "Leicester Square", "Piccadilly Circus", "Green Park", "Hyde Park Corner"],
+  victoria: ["Walthamstow Central", "Blackhorse Road", "Tottenham Hale", "Seven Sisters", "Finsbury Park",
+    "Highbury & Islington", "King's Cross St Pancras", "Euston", "Warren Street", "Oxford Circus", "Green Park",
+    "Victoria", "Pimlico", "Vauxhall", "Stockwell", "Brixton"],
+  bakerloo: ["Harrow & Wealdstone", "Kenton", "South Kenton", "North Wembley", "Wembley Central", "Stonebridge Park",
+    "Harlesden", "Willesden Junction", "Kensal Green", "Queen's Park", "Kilburn Park", "Maida Vale", "Warwick Avenue",
+    "Paddington", "Edgware Road", "Marylebone", "Baker Street", "Regent's Park", "Oxford Circus", "Piccadilly Circus"],
+  elizabeth: ["Shenfield", "Brentwood", "Harold Wood", "Gidea Park", "Romford", "Chadwell Heath", "Goodmayes",
+    "Seven Kings", "Ilford", "Manor Park", "Forest Gate", "Maryland", "Stratford", "Whitechapel", "Liverpool Street",
+    "Farringdon", "Tottenham Court Road", "Bond Street"],
+};
+const COLOURS = { central: "#DC241F", jubilee: "#A0A5A9", piccadilly: "#0019A8", victoria: "#039BE5", bakerloo: "#B26300", elizabeth: "#6950A1" };
+export const routeId = id => ROUTES[id] ? id : "central";
+export const route = id => ({ id: routeId(id), stops: ROUTES[routeId(id)], colour: COLOURS[routeId(id)], hollow: routeId(id) === "elizabeth" });
+const FULL_JOURNEY = 560; // points needed to reach the end of the line
+export const stopFor = (t, stops = ROUTES.central) => Math.min(stops.length - 1, Math.floor(t / FULL_JOURNEY * (stops.length - 1)));
+export const destination = (t, id) => { const s = ROUTES[routeId(id)]; return s[stopFor(t, s)]; };
 
 export const ukDate = (d = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(d);
 export const dayNumber = date => Math.round((Date.parse(date) - Date.parse(LAUNCH)) / 864e5) + 1;
@@ -79,6 +101,7 @@ export default {
     const save = fn => store.updateMode(mode.id, m => fn(m));
     const $ = id => root.querySelector("#" + id);
     let timer;
+    const R = () => route(day().route || getSetting("route"));
 
     // ---------- question logic ----------
     const busiestFirst = list => list.sort((a, b) => (b.entries2025 ?? 0) - (a.entries2025 ?? 0));
@@ -123,15 +146,17 @@ export default {
     }
 
     function journeyStrip(total, animateFrom) {
-      const at = stopFor(total), n = JOURNEY.length;
+      const { stops, colour, hollow } = R(), n = stops.length;
+      const at = stopFor(total, stops);
       const x = i => 16 + i * (668 / (n - 1));
       const pc = i => (x(i) / 700 * 100).toFixed(2) + "%";
-      const dots = JOURNEY.map((s, i) => `<circle cx="${x(i)}" cy="30" r="${i === n - 1 ? 7 : 4.5}" fill="${i <= at ? "#DC241F" : "#fff"}" stroke="#DC241F" stroke-width="2.5"/>`).join("");
-      const from = animateFrom == null ? at : stopFor(animateFrom);
-      return `<div class="journey" aria-label="Your train is at ${esc(JOURNEY[at])}">
-        <div class="jtrack"><svg viewBox="0 0 700 40" preserveAspectRatio="none"><line x1="16" y1="30" x2="684" y2="30" stroke="#DC241F" stroke-width="5"/>${dots}</svg>
+      const track = `<line x1="16" y1="30" x2="684" y2="30" stroke="${colour}" stroke-width="${hollow ? 7 : 5}"/>` + (hollow ? `<line x1="16" y1="30" x2="684" y2="30" stroke="#fff" stroke-width="2.5"/>` : "");
+      const dots = stops.map((s, i) => `<circle cx="${x(i)}" cy="30" r="${i === n - 1 ? 7 : 4.5}" fill="${i <= at ? colour : "#fff"}" stroke="${colour}" stroke-width="2.5"/>`).join("");
+      const from = animateFrom == null ? at : stopFor(animateFrom, stops);
+      return `<div class="journey" aria-label="Your train is at ${esc(stops[at])}">
+        <div class="jtrack"><svg viewBox="0 0 700 40" preserveAspectRatio="none">${track}${dots}</svg>
         <img class="train" src="assets/img/train.png" alt="" width="300" height="82" style="--from:${pc(from)};--to:${pc(at)};--kf:${from / (n - 1)};--kt:${at / (n - 1)}"></div>
-        <div class="jlabels"><span>${esc(JOURNEY[0])}</span><b>${esc(JOURNEY[at])}</b><span>${esc(JOURNEY[n - 1])}</span></div></div>`;
+        <div class="jlabels"><span>${esc(stops[0])}</span><b>${esc(stops[at])}</b><span>${esc(stops[n - 1])}</span></div></div>`;
     }
     const total = () => day().answers.reduce((s, a) => s + a.pts, 0);
 
@@ -139,13 +164,13 @@ export default {
       const m = saved();
       root.innerHTML = `<section class="panel start">
         <h2>${label}${isArchive ? ` <span class="quiet">· from the archive</span>` : ""}</h2>
-        <p style="margin:0">Seven questions, 30 seconds each. The quieter the station you name, the more it scores, and the further your train gets from Epping towards Oxford Circus.</p>
+        <p style="margin:0">Seven questions, 30 seconds each. The quieter the station you name, the more it scores, and the further your train gets from ${esc(R().stops[0])} towards ${esc(R().stops.at(-1))}. <a href="settings.html">Change line</a></p>
         <ul class="howlist"><li><b>1–4</b> Name a station on the line</li><li><b>5–6</b> Name a station where the lines meet</li><li><b>7</b> Bonus: the one station with exactly these lines. One guess.</li></ul>
         <p class="quiet" style="margin:0">Wrong station? Try again, but it costs ${WRONG_COST} seconds. Hints cost time too.</p>
         ${!isArchive && m.streak && m.lastDone >= addDays(today, -1) ? `<p class="quiet" style="margin:0">Streak: ${m.streak} day${m.streak > 1 ? "s" : ""}</p>` : ""}
         ${isArchive ? `<p class="quiet" style="margin:0">Archive games don't count towards your streak.</p>` : ""}
         <div class="row"><button class="primary" id="go">Start</button></div></section>`;
-      $("go").onclick = () => { save(() => { Object.assign(day(), { qStart: Date.now(), penalty: 0, guesses: [], hints: [] }); }); render(); };
+      $("go").onclick = () => { save(() => { Object.assign(day(), { qStart: Date.now(), penalty: 0, guesses: [], hints: [], route: routeId(getSetting("route")) }); }); render(); };
       $("go").focus();
     }
 
@@ -277,7 +302,7 @@ export default {
     function shareText() {
       const d = day(), t = total();
       const marks = d.answers.map(a => verdict(a.verdict).emoji).join("");
-      return `Change Here For… ${label}\n${marks}\n${rankFor(t)} · ${t} pts · reached ${JOURNEY[stopFor(t)]}\nchangeherefor.com`;
+      return `Change Here For… ${label}\n${marks}\n${rankFor(t)} · ${t} pts · reached ${destination(t, R().id)}\nchangeherefor.com`;
     }
 
     // ---------- the commute log: one column per question, quieter answers sit lower ----------
@@ -314,7 +339,7 @@ export default {
 
     function showEnd() {
       const d = day(), t = total(), m = saved();
-      const dest = JOURNEY[stopFor(t)];
+      const dest = destination(t, R().id);
       const rows = d.answers.map((a, i) => {
         const q = qs[i], v = verdict(a.verdict), st = a.station && byId[a.station];
         const valid = validFor(q);

@@ -317,3 +317,5 @@ dialog.menu[open] { animation: drop .2s ease-out; }
 .tierkey li { align-items: center; grid-template-columns: 36px 1fr auto; }
 .bars .bn { display: flex; align-items: center; gap: 8px; }
 .bars .badge { width: 24px; height: 24px; }
+.settings .routeopt { align-items: center; }
+.settings .routeopt .sw { width: 30px; height: 10px; }
