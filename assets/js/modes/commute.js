@@ -302,6 +302,13 @@ export default {
         const d = m.days[today]; d.done = true; d.finished = new Date().toISOString();
         d.total = d.answers.reduce((s, a) => s + a.pts, 0);
         if (isArchive) { d.archive = true; return; }
+        // Anonymous result for the daily stats: the day, score and stations named. Nothing about the player.
+        if (!d.sent) {
+          d.sent = true;
+          fetch("/api/result", { method: "POST", headers: { "content-type": "application/json" }, keepalive: true,
+            body: JSON.stringify({ day: today, total: d.total, answers: d.answers.map(a => a.station), verdicts: d.answers.map(a => a.verdict) }) })
+            .catch(() => {});
+        }
         if (m.lastDone !== today) {
           m.streak = m.lastDone === addDays(today, -1) ? (m.streak || 0) + 1 : 1;
           m.bestStreak = Math.max(m.bestStreak || 0, m.streak);

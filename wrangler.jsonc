@@ -1,11 +1,18 @@
 // Cloudflare Worker settings for changeherefor.com
-// The whole repo is served as static files. "name" must match the Worker's name in Cloudflare.
+// Static files are served from the repo; src/worker.js only handles /api/* (anonymous Commute results).
+// "name" must match the Worker's name in Cloudflare.
 {
   "name": "changeherefor",
+  "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
-  }
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "changeherefor", "database_id": "3074834b-40aa-4245-af78-e1dd98e7aa13" }
+  ]
 }

@@ -1,4 +1,11 @@
-.git
 .assetsignore
-wrangler.jsonc
+.dev.vars
+.git
+.wrangler
 README.md
+node_modules
+package-lock.json
+package.json
+src
+tools
+wrangler.jsonc
