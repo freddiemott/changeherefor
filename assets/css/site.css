@@ -319,3 +319,5 @@ dialog.menu[open] { animation: drop .2s ease-out; }
 .bars .badge { width: 24px; height: 24px; }
 .settings .routeopt { align-items: center; }
 .settings .routeopt .sw { width: 30px; height: 10px; }
+.settings .routeopt.locked { opacity: .55; }
+.unlock { background: var(--surface); border: 1.5px solid var(--ink); border-radius: var(--radius); padding: 12px 14px; margin: 14px 0 0; }

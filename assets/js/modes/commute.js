@@ -59,22 +59,33 @@ export const ROUTES = {
   piccadilly: ["Cockfosters", "Oakwood", "Southgate", "Arnos Grove", "Bounds Green", "Wood Green", "Turnpike Lane",
     "Manor House", "Finsbury Park", "Arsenal", "Holloway Road", "Caledonian Road", "King's Cross St Pancras",
     "Russell Square", "Holborn", "Covent Garden", "Leicester Square", "Piccadilly Circus", "Green Park", "Hyde Park Corner"],
-  victoria: ["Walthamstow Central", "Blackhorse Road", "Tottenham Hale", "Seven Sisters", "Finsbury Park",
-    "Highbury & Islington", "King's Cross St Pancras", "Euston", "Warren Street", "Oxford Circus", "Green Park",
-    "Victoria", "Pimlico", "Vauxhall", "Stockwell", "Brixton"],
   bakerloo: ["Harrow & Wealdstone", "Kenton", "South Kenton", "North Wembley", "Wembley Central", "Stonebridge Park",
     "Harlesden", "Willesden Junction", "Kensal Green", "Queen's Park", "Kilburn Park", "Maida Vale", "Warwick Avenue",
     "Paddington", "Edgware Road", "Marylebone", "Baker Street", "Regent's Park", "Oxford Circus", "Piccadilly Circus"],
   elizabeth: ["Shenfield", "Brentwood", "Harold Wood", "Gidea Park", "Romford", "Chadwell Heath", "Goodmayes",
     "Seven Kings", "Ilford", "Manor Park", "Forest Gate", "Maryland", "Stratford", "Whitechapel", "Liverpool Street",
-    "Farringdon", "Tottenham Court Road", "Bond Street"],
+    "Farringdon", "Tottenham Court Road", "Bond Street", "Paddington", "Acton Main Line"],
+  "hammersmith-city": ["Hammersmith", "Goldhawk Road", "Shepherd's Bush Market", "Wood Lane", "Latimer Road",
+    "Ladbroke Grove", "Westbourne Park", "Royal Oak", "Paddington", "Edgware Road", "Baker Street",
+    "Great Portland Street", "Euston Square", "King's Cross St Pancras", "Farringdon", "Barbican", "Moorgate",
+    "Liverpool Street", "Aldgate East", "Whitechapel"],
 };
-const COLOURS = { central: "#DC241F", jubilee: "#A0A5A9", piccadilly: "#0019A8", victoria: "#039BE5", bakerloo: "#B26300", elizabeth: "#6950A1" };
+// Every route is 20 stops, so "stop 15 of 20" means the same on every line.
+// Lines unlock with your streak: Central at day 1, one more each day, all six at a 6-day streak.
+// Lose the streak and you're back to Central only.
+export const UNLOCK_ORDER = ["central", "jubilee", "piccadilly", "bakerloo", "hammersmith-city", "elizabeth"];
+export const LINE_NAMES = { central: "Central", jubilee: "Jubilee", piccadilly: "Piccadilly", bakerloo: "Bakerloo", "hammersmith-city": "Hammersmith & City", elizabeth: "Elizabeth line" };
+export const fullLine = id => id === "elizabeth" ? "Elizabeth line" : `${LINE_NAMES[id]} line`;
+export const unlockedLines = streak => UNLOCK_ORDER.slice(0, Math.max(1, Math.min(UNLOCK_ORDER.length, streak)));
+export const liveStreak = (m, today = ukDate()) => m.lastDone && m.lastDone >= addDays(today, -1) ? m.streak || 0 : 0;
+export const lineFor = (m, chosen) => unlockedLines(liveStreak(m)).includes(chosen) ? chosen : "central";
+const COLOURS = { central: "#DC241F", jubilee: "#A0A5A9", piccadilly: "#0019A8", bakerloo: "#B26300", "hammersmith-city": "#F4A9BE", elizabeth: "#6950A1" };
 export const routeId = id => ROUTES[id] ? id : "central";
 export const route = id => ({ id: routeId(id), stops: ROUTES[routeId(id)], colour: COLOURS[routeId(id)], hollow: routeId(id) === "elizabeth" });
 const FULL_JOURNEY = 560; // points needed to reach the end of the line
 export const stopFor = (t, stops = ROUTES.central) => Math.min(stops.length - 1, Math.floor(t / FULL_JOURNEY * (stops.length - 1)));
 export const destination = (t, id) => { const s = ROUTES[routeId(id)]; return s[stopFor(t, s)]; };
+export const stopLabel = (t, id) => { const s = ROUTES[routeId(id)]; return `stop ${stopFor(t, s) + 1} of ${s.length}`; };
 
 export const ukDate = (d = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(d);
 export const dayNumber = date => Math.round((Date.parse(date) - Date.parse(LAUNCH)) / 864e5) + 1;
@@ -101,7 +112,7 @@ export default {
     const save = fn => store.updateMode(mode.id, m => fn(m));
     const $ = id => root.querySelector("#" + id);
     let timer;
-    const R = () => route(day().route || getSetting("route"));
+    const R = () => route(day().route || lineFor(saved(), getSetting("route")));
 
     // ---------- question logic ----------
     const busiestFirst = list => list.sort((a, b) => (b.entries2025 ?? 0) - (a.entries2025 ?? 0));
@@ -168,9 +179,10 @@ export default {
         <ul class="howlist"><li><b>1–4</b> Name a station on the line</li><li><b>5–6</b> Name a station where the lines meet</li><li><b>7</b> Bonus: the one station with exactly these lines. One guess.</li></ul>
         <p class="quiet" style="margin:0">Wrong station? Try again, but it costs ${WRONG_COST} seconds. Hints cost time too.</p>
         ${!isArchive && m.streak && m.lastDone >= addDays(today, -1) ? `<p class="quiet" style="margin:0">Streak: ${m.streak} day${m.streak > 1 ? "s" : ""}</p>` : ""}
+        ${getSetting("route") && getSetting("route") !== "central" && lineFor(m, getSetting("route")) === "central" ? `<p class="quiet" style="margin:0">Your streak ended, so you're back on the Central line. Build it up again to unlock the others.</p>` : ""}
         ${isArchive ? `<p class="quiet" style="margin:0">Archive games don't count towards your streak.</p>` : ""}
         <div class="row"><button class="primary" id="go">Start</button></div></section>`;
-      $("go").onclick = () => { save(() => { Object.assign(day(), { qStart: Date.now(), penalty: 0, guesses: [], hints: [], route: routeId(getSetting("route")) }); }); render(); };
+      $("go").onclick = () => { save(() => { Object.assign(day(), { qStart: Date.now(), penalty: 0, guesses: [], hints: [], route: lineFor(saved(), getSetting("route")) }); }); render(); };
       $("go").focus();
     }
 
@@ -302,7 +314,7 @@ export default {
     function shareText() {
       const d = day(), t = total();
       const marks = d.answers.map(a => verdict(a.verdict).emoji).join("");
-      return `Change Here For… ${label}\n${marks}\n${rankFor(t)} · ${t} pts · reached ${destination(t, R().id)}\nchangeherefor.com`;
+      return `Change Here For… ${label}\n${marks}\n${rankFor(t)} · ${t} pts\nReached ${destination(t, R().id)} (${stopLabel(t, R().id)}) on the ${fullLine(R().id)}\nchangeherefor.com`;
     }
 
     // ---------- the commute log: one column per question, quieter answers sit lower ----------
@@ -337,6 +349,14 @@ export default {
       return `<svg class="clog" viewBox="0 0 ${W} ${H}" role="img" aria-label="Commute log: how rare each answer was">${out}</svg>`;
     }
 
+    function unlockNote(m) {
+      if (isArchive || m.lastDone !== today) return "";
+      const s = m.streak || 1, n = UNLOCK_ORDER.length;
+      if (s >= 2 && s <= n) return `<p class="unlock"><b>${s}-day streak: the ${esc(fullLine(UNLOCK_ORDER[s - 1]))} is unlocked.</b> ${s === n ? "That's every line." : `Come back tomorrow for the ${esc(fullLine(UNLOCK_ORDER[s]))}.`} <a href="settings.html">Choose your line</a></p>`;
+      if (s === 1) return `<p class="unlock">Play again tomorrow to unlock the ${esc(fullLine(UNLOCK_ORDER[1]))}. A new line unlocks every day you keep your streak.</p>`;
+      return "";
+    }
+
     function showEnd() {
       const d = day(), t = total(), m = saved();
       const dest = destination(t, R().id);
@@ -360,7 +380,7 @@ export default {
         <section class="board" aria-label="Departure board">
           <p class="b1">${esc(label)} · This train terminates at</p>
           <p class="b2">${esc(dest)}</p>
-          <p class="b3">${esc(rankFor(t))} · ${t} pts</p>
+          <p class="b3">${esc(rankFor(t))} · ${t} pts · ${stopLabel(t, R().id)}</p>
         </section>
         ${journeyStrip(t)}
         <h2 class="section-title">Commute log <span class="quiet">quieter = lower</span></h2>
@@ -372,6 +392,7 @@ export default {
           <button id="copy">Copy result</button>
         </div>
         <p class="fb" id="sharefb"></p>
+        ${unlockNote(m)}
         <p class="quiet">${isArchive ? "Archive game: doesn't count towards your streak." : `Streak: ${m.streak || 1} · Best streak: ${m.bestStreak || 1} · Next Commute at midnight`}</p>
         <div class="endbtns three"><a class="btn" href="archive.html">Archive</a><a class="btn" href="logbook.html">Logbook</a><a class="btn" href="play.html?mode=which-station">Practice</a></div>
         <h2 class="section-title">How answers score</h2>

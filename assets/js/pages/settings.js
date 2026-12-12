@@ -1,10 +1,11 @@
 import { getSetting, setSetting } from "../core/settings.js";
 import * as store from "../core/store.js";
-import { ROUTES, route } from "../modes/commute.js";
+import { UNLOCK_ORDER, LINE_NAMES, route, unlockedLines, liveStreak, lineFor } from "../modes/commute.js";
 
-const NAMES = { central: "Central", jubilee: "Jubilee", piccadilly: "Piccadilly", victoria: "Victoria", bakerloo: "Bakerloo", elizabeth: "Elizabeth line" };
-const current = route(getSetting("route")).id;
-
+const m = store.getMode("commute");
+const streak = liveStreak(m);
+const open = unlockedLines(streak);
+const current = lineFor(m, getSetting("route"));
 const f = document.getElementById("settings");
 f.innerHTML = `
   <fieldset><legend>Appearance</legend>
@@ -12,11 +13,11 @@ f.innerHTML = `
       `<label><input type="radio" name="theme" value="${v}" ${getSetting("theme") === v ? "checked" : ""}> ${l}</label>`).join("")}
   </fieldset>
   <fieldset><legend>Your line</legend>
-    <p class="quiet">The line your train runs along in The Commute. Takes effect from your next game.</p>
-    ${Object.keys(ROUTES).map(id => { const r = route(id);
-      return `<label class="routeopt"><input type="radio" name="route" value="${id}" ${id === current ? "checked" : ""}>
+    <p class="quiet">The line your train runs along in The Commute. A new line unlocks each day you keep your streak; miss a day and you're back to Central. You're on a ${streak}-day streak.</p>
+    ${UNLOCK_ORDER.map((id, i) => { const r = route(id), ok = open.includes(id);
+      return `<label class="routeopt${ok ? "" : " locked"}"><input type="radio" name="route" value="${id}" ${id === current ? "checked" : ""} ${ok ? "" : "disabled"}>
         <span class="sw${r.hollow ? " hollow" : ""}" style="--c:${r.colour};background:${r.colour}"></span>
-        <span><b>${NAMES[id]}</b><br><span class="quiet">${r.stops[0]} → ${r.stops.at(-1)}</span></span></label>`; }).join("")}
+        <span><b>${LINE_NAMES[id]}</b><br><span class="quiet">${ok ? `${r.stops[0]} → ${r.stops.at(-1)}` : `🔒 Unlocks at a ${i + 1}-day streak`}</span></span></label>`; }).join("")}
   </fieldset>
   <fieldset><legend>Feedback</legend>
     <label><input type="checkbox" name="vibrate" ${getSetting("vibrate") ? "checked" : ""}> Vibrate on great answers and wrong guesses (Android only)</label>
