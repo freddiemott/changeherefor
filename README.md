@@ -9,7 +9,7 @@ A quiz game about London's stations and lines. Plain HTML, CSS and JavaScript, w
 | `index.html` | Home page: the platform sign, list of games, saved stats |
 | `play.html` | Runs any game: `play.html?mode=which-station` |
 | `how-to-play.html`, `about.html`, `privacy.html`, `404.html` | Static pages |
-| `data/stations.json` | Every station in zones 1–2: name, lines, zone, linked stations |
+| `data/stations.json` | Every station on the map: name, lines, zone, linked stations |
 | `data/lines.json` | Line names, colours and type (underground / rail / overground) |
 | `assets/js/core/` | Shared code: data loading, saved progress, drawing |
 | `assets/js/modes/` | One file per game, plus `registry.js` listing them all |

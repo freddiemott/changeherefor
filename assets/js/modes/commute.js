@@ -1,0 +1,358 @@
+// The Commute — seven questions a day, the same for everyone, reset at midnight UK time.
+//
+// Q1–4  "Name a station on this line"            rarer (quieter) answers score more
+// Q5–6  "Name a station where these lines meet"   rarer answers score more
+// Q7    "Name the one station with exactly these lines"   bonus, one guess, right or wrong
+//
+// Rarity: valid answers are ranked by 2025 entries + exits (TfL). Quieter = rarer.
+// 30 seconds a question. On Q1–6 a wrong station costs 5 seconds and you try again.
+// Typing something that isn't a station costs nothing. Hints cost time too.
+// Answers are only revealed on the end screen.
+
+import { crossingLines, esc } from "../core/ui.js";
+import { norm } from "../core/data.js";
+import { getSetting } from "../core/settings.js";
+
+const SECONDS = 30;
+const WRONG_COST = 5;
+export const LAUNCH = "2026-12-12"; // Commute #1
+
+// Hints point at a mid-ranked station (never the quietest), so they can't hand out a Harry Beck.
+const HINTS = [
+  { id: "zone", label: "Zone", cost: 5 },
+  { id: "first", label: "First letter", cost: 10 },
+];
+
+// Per-answer verdicts, busiest to quietest. "p" = how far down the busiest-to-quietest list the answer sits.
+export const VERDICTS = [
+  { id: "tourist", name: "Tourist", pts: 10, emoji: "🟥", line: "Everyone says that one." },
+  { id: "daytripper", name: "Day Tripper", pts: 30, emoji: "🟧", line: "Off the beaten track. Just." },
+  { id: "commuter", name: "Commuter", pts: 55, emoji: "🟨", line: "You've done this journey before." },
+  { id: "operator", name: "Train Operator", pts: 80, emoji: "🟩", line: "You know every tunnel." },
+  { id: "beck", name: "Harry Beck", pts: 100, emoji: "⭐", line: "The man who drew the map would be proud." },
+];
+export const MISS = { id: "miss", name: "Missed it", pts: 0, emoji: "⬛", line: "" };
+export const BONUS = { id: "bonus", name: "Bonus", pts: 100, emoji: "✅", line: "The only station with exactly these lines." };
+const V = Object.fromEntries([...VERDICTS, MISS, BONUS].map(v => [v.id, v]));
+export const verdict = id => V[id] || MISS;
+
+// Final ranks by total (max 700). Tune once there's real play data.
+export const RANKS = [
+  [600, "Harry Beck"], [450, "Train Operator"], [300, "Commuter"], [150, "Day Tripper"], [0, "Tourist with a Tote Bag"],
+];
+export const rankFor = t => RANKS.find(([min]) => t >= min)[1];
+
+// The journey: Epping to Oxford Circus on the Central line. Your score moves the train.
+export const JOURNEY = ["Epping", "Theydon Bois", "Debden", "Loughton", "Buckhurst Hill", "Woodford", "South Woodford",
+  "Snaresbrook", "Leytonstone", "Leyton", "Stratford", "Mile End", "Bethnal Green", "Liverpool Street", "Bank",
+  "St Paul's", "Chancery Lane", "Holborn", "Tottenham Court Road", "Oxford Circus"];
+const FULL_JOURNEY = 560; // points needed to reach Oxford Circus
+export const stopFor = t => Math.min(JOURNEY.length - 1, Math.floor(t / FULL_JOURNEY * (JOURNEY.length - 1)));
+
+export const ukDate = (d = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(d);
+export const dayNumber = date => Math.round((Date.parse(date) - Date.parse(LAUNCH)) / 864e5) + 1;
+export const addDays = (date, n) => new Date(Date.parse(date) + n * 864e5).toISOString().slice(0, 10);
+const zoneText = z => z === "out" ? "outside the zones" : `zone ${z}`;
+
+export default {
+  async mount(root, { data, store, mode }) {
+    const { lineById, sortLines, stations, byId, lookup, fullName } = data;
+    const res = await fetch("data/daily.json");
+    const schedule = (await res.json()).days;
+    const real = ukDate();
+    const asked = new URLSearchParams(location.search).get("date");
+    // Archive: any past Commute. No peeking at future days.
+    const today = asked && asked >= LAUNCH && asked <= real ? asked : real;
+    const isArchive = today !== real;
+    const qs = schedule[today];
+    const num = dayNumber(today);
+    const label = `Commute #${num}`;
+    if (!qs) { root.innerHTML = `<section class="panel start"><h2>No Commute for ${esc(today)}.</h2></section>`; return; }
+
+    const saved = () => store.getMode(mode.id);
+    const day = () => (saved().days ||= {})[today] ||= { answers: [], qStart: null, done: false };
+    const save = fn => store.updateMode(mode.id, m => fn(m));
+    const $ = id => root.querySelector("#" + id);
+    let timer;
+
+    // ---------- question logic ----------
+    const busiestFirst = list => list.sort((a, b) => (b.entries2025 ?? 0) - (a.entries2025 ?? 0));
+    function validFor(q) {
+      const L = q.lines;
+      let out;
+      if (q.type === "line") out = stations.filter(s => s.lines.includes(L[0]));
+      else {
+        const has = s => L.every(l => s.lines.includes(l));
+        out = q.type === "cross" && q.match === "atleast" ? stations.filter(has)
+          : stations.filter(s => has(s) && s.lines.length === L.length);
+      }
+      return busiestFirst(out);
+    }
+    function score(q, st) {
+      if (q.type === "unique") return { v: BONUS, p: 1 };
+      const valid = validFor(q), n = valid.length;
+      const i = valid.findIndex(s => s.id === st.id);
+      const p = n > 1 ? i / (n - 1) : 1;
+      if ((st.limited || []).some(l => q.lines.includes(l)) || i === n - 1) return { v: V.beck, p: 1 };
+      return { v: p >= .8 ? V.operator : p >= .5 ? V.commuter : p >= .2 ? V.daytripper : V.tourist, p };
+    }
+    const hintTarget = q => { const v = validFor(q); return v[Math.floor((v.length - 1) / 2)]; };
+    const hintText = (q, id) => {
+      const s = hintTarget(q), who = q.type === "unique" ? "The station" : "One station that counts";
+      return id === "zone" ? `${who} is in ${zoneText(s.zone)}.` : `${who} starts with “${s.name[0]}”.`;
+    };
+    const prompt = q => q.type === "line" ? "Name a station on this line"
+      : q.type === "cross" ? "Name a station where these lines meet"
+      : "Name the one station with exactly these lines";
+    const tag = q => q.type === "line" ? "" : (q.type === "cross" && q.match === "atleast")
+      ? `<span class="dtag more">These lines and maybe more</span>` : `<span class="dtag only">These lines only</span>`;
+    const timeLeft = d => SECONDS - (Date.now() - d.qStart) / 1000 - (d.penalty || 0);
+
+    // ---------- screens ----------
+    function render() {
+      clearInterval(timer);
+      const d = day();
+      if (d.done) return showEnd();
+      if (!d.answers.length && !d.qStart) return showStart();
+      showQuestion();
+    }
+
+    function journeyStrip(total, animateFrom) {
+      const at = stopFor(total), n = JOURNEY.length;
+      const x = i => 16 + i * (668 / (n - 1));
+      const dots = JOURNEY.map((s, i) => `<circle cx="${x(i)}" cy="22" r="${i === n - 1 ? 7 : 4.5}" fill="${i <= at ? "#DC241F" : "#fff"}" stroke="#DC241F" stroke-width="2.5"/>`).join("");
+      const from = animateFrom == null ? at : stopFor(animateFrom);
+      return `<div class="journey" aria-label="Your train is at ${esc(JOURNEY[at])}">
+        <svg viewBox="0 0 700 40" preserveAspectRatio="none"><line x1="16" y1="22" x2="684" y2="22" stroke="#DC241F" stroke-width="5"/>${dots}
+        <g class="train" style="--from:${x(from)}px;--to:${x(at)}px"><rect x="-13" y="9" width="26" height="12" rx="4" fill="#15181D"/></g></svg>
+        <div class="jlabels"><span>${esc(JOURNEY[0])}</span><b>${esc(JOURNEY[at])}</b><span>${esc(JOURNEY[n - 1])}</span></div></div>`;
+    }
+    const total = () => day().answers.reduce((s, a) => s + a.pts, 0);
+
+    function showStart() {
+      const m = saved();
+      root.innerHTML = `<section class="panel start">
+        <h2>${label}${isArchive ? ` <span class="quiet">· from the archive</span>` : ""}</h2>
+        <p style="margin:0">Seven questions, 30 seconds each. The quieter the station you name, the more it scores, and the further your train gets from Epping towards Oxford Circus.</p>
+        <ul class="howlist"><li><b>1–4</b> Name a station on the line</li><li><b>5–6</b> Name a station where the lines meet</li><li><b>7</b> Bonus: the one station with exactly these lines. One guess.</li></ul>
+        <p class="quiet" style="margin:0">Wrong station? Try again, but it costs ${WRONG_COST} seconds. Hints cost time too.</p>
+        ${!isArchive && m.streak && m.lastDone >= addDays(today, -1) ? `<p class="quiet" style="margin:0">Streak: ${m.streak} day${m.streak > 1 ? "s" : ""}</p>` : ""}
+        ${isArchive ? `<p class="quiet" style="margin:0">Archive games don't count towards your streak.</p>` : ""}
+        <div class="row"><button class="primary" id="go">Start</button></div></section>`;
+      $("go").onclick = () => { save(() => { Object.assign(day(), { qStart: Date.now(), penalty: 0, guesses: [], hints: [] }); }); render(); };
+      $("go").focus();
+    }
+
+    function showQuestion() {
+      const d = day(), qi = d.answers.length, q = qs[qi];
+      if (!d.qStart) save(() => Object.assign(d, { qStart: Date.now(), penalty: 0, guesses: [], hints: [] }));
+      const lines = sortLines(q.lines).map(id => lineById[id]);
+      const hintBtns = HINTS.map(h => `<button type="button" data-hint="${h.id}" ${(d.hints || []).includes(h.id) ? "disabled" : ""}>${h.label} <span class="cost">−${h.cost}s</span></button>`).join("");
+      root.innerHTML = `
+        <div class="dhead"><span>${label}</span><span>Question <b>${qi + 1}</b> of 7</span><span><b id="tot">${total()}</b> pts</span></div>
+        ${journeyStrip(total())}
+        <section class="panel dq">
+          <p class="dprompt">${prompt(q)}</p>${tag(q)}
+          <div class="tile">${crossingLines(lines, { more: q.type === "cross" && q.match === "atleast" })}</div>
+          <div class="tbar"><i id="tbar"></i></div>
+          <form class="guess" id="form" autocomplete="off">
+            <input type="text" id="guess" list="station-list" placeholder="Type a station" aria-label="Your answer" enterkeyhint="go">
+            <button class="primary" type="submit">Go</button>
+          </form>
+          <div class="fb" id="fb" aria-live="polite"></div>
+          <div class="hintrow"><span class="quiet">Hints</span>${hintBtns}</div>
+          <p class="hinttext" id="hinttext">${(d.hints || []).map(h => esc(hintText(q, h))).join(" ")}</p>
+          <p class="tried" id="tried">${triedList(d)}</p>
+        </section>
+        <datalist id="station-list">${[...new Set(stations.map(s => s.name))].sort().map(n => `<option value="${esc(n)}">`).join("")}</datalist>`;
+      $("form").onsubmit = e => { e.preventDefault(); guess($("guess").value); };
+      root.querySelectorAll("[data-hint]").forEach(b => b.onclick = () => useHint(b.dataset.hint));
+      $("guess").focus({ preventScroll: true });
+      const tick = () => {
+        const left = timeLeft(d);
+        $("tbar").style.width = Math.max(0, left / SECONDS * 100) + "%";
+        $("tbar").classList.toggle("low", left < 8);
+        if (left <= 0) answer(null);
+      };
+      tick(); timer = setInterval(tick, 100);
+    }
+
+    const triedList = d => (d.guesses || []).length
+      ? "Not these: " + d.guesses.map(id => `<s>${esc(fullName(byId[id]))}</s>`).join(", ") : "";
+
+    function useHint(id) {
+      const d = day(), q = qs[d.answers.length], h = HINTS.find(x => x.id === id);
+      if ((d.hints || []).includes(id)) return;
+      save(() => { d.hints = [...(d.hints || []), id]; d.penalty = (d.penalty || 0) + h.cost; });
+      root.querySelector(`[data-hint="${id}"]`).disabled = true;
+      $("hinttext").textContent = d.hints.map(x => hintText(q, x)).join(" ");
+      flashCost(h.cost);
+    }
+
+    function flashCost(s) {
+      const bar = root.querySelector(".tbar");
+      bar.classList.remove("hit"); void bar.offsetWidth; bar.classList.add("hit");
+      bar.dataset.cost = `−${s}s`;
+    }
+
+    function guess(text) {
+      const g = norm(text);
+      if (!g) return;
+      const matches = lookup[g];
+      const shake = () => { const i = $("guess"); i.classList.remove("shake"); void i.offsetWidth; i.classList.add("shake"); i.select(); };
+      if (!matches) {
+        $("fb").className = "fb bad"; $("fb").textContent = "That's not a station on the map. Pick one from the list.";
+        return shake();
+      }
+      const d = day(), q = qs[d.answers.length];
+      const valid = new Set(validFor(q).map(s => s.id));
+      const hit = matches.find(s => valid.has(s.id));
+      if (hit) return answer(hit);
+      const st = matches[0];
+      if (q.type === "unique") { save(() => { d.guesses = [...(d.guesses || []), st.id]; }); return answer(null, "wrong"); }
+      if ((d.guesses || []).includes(st.id)) {
+        $("fb").className = "fb bad"; $("fb").textContent = `You've already tried ${fullName(st)}.`;
+        return shake();
+      }
+      save(() => { d.guesses = [...(d.guesses || []), st.id]; d.penalty = (d.penalty || 0) + WRONG_COST; });
+      $("fb").className = "fb bad"; $("fb").textContent = `${fullName(st)} doesn't count. −${WRONG_COST}s, try again.`;
+      $("tried").innerHTML = triedList(d);
+      $("guess").value = "";
+      flashCost(WRONG_COST);
+      shake();
+      if (getSetting("vibrate") && navigator.vibrate) navigator.vibrate(15);
+    }
+
+    function answer(st, why = st ? "" : "time") {
+      clearInterval(timer);
+      const d = day(), qi = d.answers.length, q = qs[qi];
+      const { v, p } = st ? score(q, st) : { v: MISS, p: null };
+      const before = total();
+      save(() => {
+        d.answers.push({ station: st?.id ?? null, ok: !!st, verdict: v.id, pts: v.pts, p, guesses: d.guesses || [], hints: d.hints || [] });
+        Object.assign(d, { qStart: null, penalty: 0, guesses: [], hints: [] });
+      });
+      const msg = st ? `${esc(fullName(st))}. ${v.line}` : why === "wrong" ? "Not that one. The answer's on the end screen." : "Out of time.";
+      root.querySelector(".dq").innerHTML = `
+        <div class="stamp v-${v.id}"><span>${v.emoji}</span><b>${v.name}</b>${v.pts ? `<em>+${v.pts}</em>` : ""}</div>
+        <p class="dverdict">${msg}</p>
+        <div class="row"><button class="primary" id="next">${qi === 6 ? "See where you got to" : "Next question"}</button></div>`;
+      root.querySelector(".journey").outerHTML = journeyStrip(total(), before);
+      countUp($("tot"), before, total());
+      if (getSetting("vibrate") && v.pts >= 80 && navigator.vibrate) navigator.vibrate(v.pts === 100 ? [30, 40, 60] : 30);
+      $("next").onclick = () => {
+        if (qi === 6) finishDay(); else save(() => Object.assign(day(), { qStart: Date.now(), penalty: 0, guesses: [], hints: [] }));
+        render();
+      };
+      $("next").focus();
+    }
+
+    function countUp(el, from, to) {
+      if (!el || from === to || matchMedia("(prefers-reduced-motion: reduce)").matches) { if (el) el.textContent = to; return; }
+      const t0 = performance.now();
+      const step = t => { const k = Math.min(1, (t - t0) / 600); el.textContent = Math.round(from + (to - from) * k); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
+
+    function finishDay() {
+      save(m => {
+        const d = m.days[today]; d.done = true; d.finished = new Date().toISOString();
+        d.total = d.answers.reduce((s, a) => s + a.pts, 0);
+        if (isArchive) { d.archive = true; return; }
+        if (m.lastDone !== today) {
+          m.streak = m.lastDone === addDays(today, -1) ? (m.streak || 0) + 1 : 1;
+          m.bestStreak = Math.max(m.bestStreak || 0, m.streak);
+          m.lastDone = today; m.runs = (m.runs || 0) + 1;
+          if (m.best == null || d.total > m.best) m.best = d.total;
+        }
+      });
+    }
+
+    function shareText() {
+      const d = day(), t = total();
+      const marks = d.answers.map(a => verdict(a.verdict).emoji).join("");
+      return `Change Here For… ${label}\n${marks}\n${rankFor(t)} · ${t} pts · reached ${JOURNEY[stopFor(t)]}\nchangeherefor.com`;
+    }
+
+    // ---------- the commute log: one column per question, quieter answers sit lower ----------
+    function commuteLog(answers) {
+      // Five equal bands, Tourist at the top to Harry Beck at the bottom. Within a band, quieter sits lower.
+      const W = 700, G = 170, top = 34, BH = 62, H = top + BH * 5 + 44;
+      const cuts = [0, .2, .5, .8, 1, 1.0001];
+      const names = ["Tourist", "Day Tripper", "Commuter", "Train Operator", "Harry Beck"];
+      const colX = i => G + 26 + i * ((W - G - 46) / 6);
+      const y = (p, v) => {
+        let b = v === "beck" || v === "bonus" ? 4 : Math.min(3, cuts.findIndex((c, k) => p < cuts[k + 1]));
+        const f = b === 4 ? .5 : (p - cuts[b]) / (cuts[b + 1] - cuts[b]);
+        return top + BH * b + 14 + f * (BH - 28);
+      };
+      let out = names.map((n, i) => `<rect x="0" y="${top + BH * i}" width="${W}" height="${BH}" fill="var(--band${i % 2 + 1})"/>
+        <text x="12" y="${top + BH * i + BH / 2 + 7}" class="lb">${n}</text>`).join("");
+      out += `<line x1="0" x2="${W}" y1="${top}" y2="${top}" stroke="var(--ink)" stroke-width="3"/>`;
+      answers.forEach((a, i) => {
+        const q = qs[i], x = colX(i), cols = sortLines(q.lines).map(id => lineById[id]);
+        const yy = a.ok ? y(a.p ?? 1, a.verdict) : top;
+        const wide = cols.length > 1, off = (cols.length - 1) * 4.5;
+        cols.forEach((l, k) => {
+          const lx = x - off + k * 9;
+          out += `<line x1="${lx}" x2="${lx}" y1="${top - 22}" y2="${yy}" stroke="${l.colour}" stroke-width="${wide ? 7 : 10}"/>`;
+          if (l.type !== "underground") out += `<line x1="${lx}" x2="${lx}" y1="${top - 22}" y2="${yy}" stroke="#fff" stroke-width="${wide ? 2.5 : 3.5}"/>`;
+        });
+        out += a.ok
+          ? `<circle cx="${x}" cy="${yy}" r="${a.verdict === "beck" || a.verdict === "bonus" ? 15 : 12}" fill="#fff" stroke="#15181D" stroke-width="5"/>${a.verdict === "beck" ? `<text x="${x}" y="${yy + 7}" text-anchor="middle" class="star">★</text>` : ""}`
+          : `<text x="${x}" y="${top + 34}" text-anchor="middle" class="miss">✕</text>`;
+        out += `<text x="${x}" y="${H - 12}" text-anchor="middle" class="qn">${i + 1}</text>`;
+      });
+      return `<svg class="clog" viewBox="0 0 ${W} ${H}" role="img" aria-label="Commute log: how rare each answer was">${out}</svg>`;
+    }
+
+    function showEnd() {
+      const d = day(), t = total(), m = saved();
+      const dest = JOURNEY[stopFor(t)];
+      const rows = d.answers.map((a, i) => {
+        const q = qs[i], v = verdict(a.verdict), st = a.station && byId[a.station];
+        const valid = validFor(q);
+        const chips = sortLines(q.lines).map(id => `<span class="sw${lineById[id].type !== "underground" ? " hollow" : ""}" style="--c:${lineById[id].colour};background:${lineById[id].colour}"></span>`).join("");
+        const tried = (a.guesses || []).map(id => `<s>${esc(fullName(byId[id]))}</s>`).join(" ");
+        const reveal = q.type === "unique"
+          ? `The answer: <b>${esc(fullName(valid[0]))}</b>`
+          : `${valid.length} stations counted. Busiest: <b>${esc(fullName(valid[0]))}</b>. Quietest: <b>${esc(fullName(valid[valid.length - 1]))}</b>.`;
+        return `<li><details><summary>
+            <span class="qi">${i + 1}</span>
+            <span class="qa"><span class="qp">${chips} ${prompt(q)}</span>
+              <b>${st ? esc(fullName(st)) : "—"}</b>${tried ? `<span class="qt">${tried}</span>` : ""}</span>
+            <span class="qv v-${v.id}">${v.emoji} ${v.name}<em>${a.pts ? `+${a.pts}` : "0"}</em></span>
+          </summary><p class="quiet">${reveal}${a.hints?.length ? ` You used ${a.hints.length} hint${a.hints.length > 1 ? "s" : ""}.` : ""}</p></details></li>`;
+      }).join("");
+      const key = VERDICTS.slice().reverse().map(v => `<li><span>${v.emoji}</span><b>${v.name}</b><em>${v.pts}</em></li>`).join("");
+      root.innerHTML = `
+        <section class="board" aria-label="Departure board">
+          <p class="b1">${esc(label)} · This train terminates at</p>
+          <p class="b2">${esc(dest)}</p>
+          <p class="b3">${esc(rankFor(t))} · ${t} pts</p>
+        </section>
+        ${journeyStrip(t)}
+        <h2 class="section-title">Commute log <span class="quiet">quieter = lower</span></h2>
+        <div class="panel">${commuteLog(d.answers)}</div>
+        <h2 class="section-title">Your answers <span class="quiet">tap one for the answers</span></h2>
+        <ol class="catch">${rows}</ol>
+        <div class="endbtns">
+          <button class="primary" id="share">Share</button>
+          <button id="copy">Copy result</button>
+        </div>
+        <p class="fb" id="sharefb"></p>
+        <p class="quiet">${isArchive ? "Archive game: doesn't count towards your streak." : `Streak: ${m.streak || 1} · Best streak: ${m.bestStreak || 1} · Next Commute at midnight`}</p>
+        <div class="endbtns three"><a class="btn" href="archive.html">Archive</a><a class="btn" href="logbook.html">Logbook</a><a class="btn" href="play.html?mode=which-station">Practice</a></div>
+        <h2 class="section-title">How answers score</h2>
+        <ul class="tierkey">${key}<li><span>✅</span><b>Bonus (Q7)</b><em>100</em></li></ul>
+        <p class="quiet">Rarity is based on how many people used each station in 2025 (TfL entry and exit counts). Powered by TfL Open Data.</p>`;
+      const copy = async () => { await navigator.clipboard.writeText(shareText()); $("sharefb").textContent = "Copied. Paste it anywhere."; };
+      $("share").onclick = async () => {
+        try { if (navigator.share) await navigator.share({ text: shareText() }); else await copy(); } catch { /* cancelled */ }
+      };
+      $("copy").onclick = () => copy().catch(() => { $("sharefb").textContent = "Couldn't copy on this browser."; });
+    }
+
+    render();
+  },
+};
