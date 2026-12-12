@@ -35,6 +35,11 @@ export const MISS = { id: "miss", name: "Missed it", pts: 0, emoji: "⬛", line:
 export const BONUS = { id: "bonus", name: "Bonus", pts: 100, emoji: "✅", line: "The only station with exactly these lines." };
 const V = Object.fromEntries([...VERDICTS, MISS, BONUS].map(v => [v.id, v]));
 export const verdict = id => V[id] || MISS;
+// Badge image for a verdict (falls back to the emoji for the Q7 bonus).
+const BADGES = { tourist: 1, daytripper: 1, commuter: 1, operator: 1, beck: 1, miss: 1 };
+export const badge = (v, cls = "") => BADGES[v.id]
+  ? `<img class="badge ${cls}" src="assets/img/badge-${v.id}.png" alt="" width="192" height="192">`
+  : `<span class="badge emoji ${cls}" aria-hidden="true">${v.emoji}</span>`;
 
 // Final ranks by total (max 700). Tune once there's real play data.
 export const RANKS = [
@@ -120,11 +125,12 @@ export default {
     function journeyStrip(total, animateFrom) {
       const at = stopFor(total), n = JOURNEY.length;
       const x = i => 16 + i * (668 / (n - 1));
-      const dots = JOURNEY.map((s, i) => `<circle cx="${x(i)}" cy="22" r="${i === n - 1 ? 7 : 4.5}" fill="${i <= at ? "#DC241F" : "#fff"}" stroke="#DC241F" stroke-width="2.5"/>`).join("");
+      const pc = i => (x(i) / 700 * 100).toFixed(2) + "%";
+      const dots = JOURNEY.map((s, i) => `<circle cx="${x(i)}" cy="30" r="${i === n - 1 ? 7 : 4.5}" fill="${i <= at ? "#DC241F" : "#fff"}" stroke="#DC241F" stroke-width="2.5"/>`).join("");
       const from = animateFrom == null ? at : stopFor(animateFrom);
       return `<div class="journey" aria-label="Your train is at ${esc(JOURNEY[at])}">
-        <svg viewBox="0 0 700 40" preserveAspectRatio="none"><line x1="16" y1="22" x2="684" y2="22" stroke="#DC241F" stroke-width="5"/>${dots}
-        <g class="train" style="--from:${x(from)}px;--to:${x(at)}px"><rect x="-13" y="9" width="26" height="12" rx="4" fill="#15181D"/></g></svg>
+        <div class="jtrack"><svg viewBox="0 0 700 40" preserveAspectRatio="none"><line x1="16" y1="30" x2="684" y2="30" stroke="#DC241F" stroke-width="5"/>${dots}</svg>
+        <img class="train" src="assets/img/train.png" alt="" width="300" height="82" style="--from:${pc(from)};--to:${pc(at)};--kf:${from / (n - 1)};--kt:${at / (n - 1)}"></div>
         <div class="jlabels"><span>${esc(JOURNEY[0])}</span><b>${esc(JOURNEY[at])}</b><span>${esc(JOURNEY[n - 1])}</span></div></div>`;
     }
     const total = () => day().answers.reduce((s, a) => s + a.pts, 0);
@@ -234,7 +240,7 @@ export default {
       });
       const msg = st ? `${esc(fullName(st))}. ${v.line}` : why === "wrong" ? "Not that one. The answer's on the end screen." : "Out of time.";
       root.querySelector(".dq").innerHTML = `
-        <div class="stamp v-${v.id}"><span>${v.emoji}</span><b>${v.name}</b>${v.pts ? `<em>+${v.pts}</em>` : ""}</div>
+        <div class="stamp v-${v.id}">${badge(v, "big")}<b>${v.name}</b>${v.pts ? `<em>+${v.pts}</em>` : ""}</div>
         <p class="dverdict">${msg}</p>
         <div class="row"><button class="primary" id="next">${qi === 6 ? "See where you got to" : "Next question"}</button></div>`;
       root.querySelector(".journey").outerHTML = journeyStrip(total(), before);
@@ -321,10 +327,10 @@ export default {
             <span class="qi">${i + 1}</span>
             <span class="qa"><span class="qp">${chips} ${prompt(q)}</span>
               <b>${st ? esc(fullName(st)) : "—"}</b>${tried ? `<span class="qt">${tried}</span>` : ""}</span>
-            <span class="qv v-${v.id}">${v.emoji} ${v.name}<em>${a.pts ? `+${a.pts}` : "0"}</em></span>
+            <span class="qv v-${v.id}">${badge(v)}<span>${v.name}</span><em>${a.pts ? `+${a.pts}` : "0"}</em></span>
           </summary><p class="quiet">${reveal}${a.hints?.length ? ` You used ${a.hints.length} hint${a.hints.length > 1 ? "s" : ""}.` : ""}</p></details></li>`;
       }).join("");
-      const key = VERDICTS.slice().reverse().map(v => `<li><span>${v.emoji}</span><b>${v.name}</b><em>${v.pts}</em></li>`).join("");
+      const key = VERDICTS.slice().reverse().map(v => `<li>${badge(v)}<b>${v.name}</b><em>${v.pts}</em></li>`).join("");
       root.innerHTML = `
         <section class="board" aria-label="Departure board">
           <p class="b1">${esc(label)} · This train terminates at</p>
@@ -344,7 +350,7 @@ export default {
         <p class="quiet">${isArchive ? "Archive game: doesn't count towards your streak." : `Streak: ${m.streak || 1} · Best streak: ${m.bestStreak || 1} · Next Commute at midnight`}</p>
         <div class="endbtns three"><a class="btn" href="archive.html">Archive</a><a class="btn" href="logbook.html">Logbook</a><a class="btn" href="play.html?mode=which-station">Practice</a></div>
         <h2 class="section-title">How answers score</h2>
-        <ul class="tierkey">${key}<li><span>✅</span><b>Bonus (Q7)</b><em>100</em></li></ul>
+        <ul class="tierkey">${key}<li>${badge(BONUS)}<b>Bonus (Q7)</b><em>100</em></li><li>${badge(MISS)}<b>Missed it</b><em>0</em></li></ul>
         <p class="quiet">Rarity is based on how many people used each station in 2025 (TfL entry and exit counts). Powered by TfL Open Data.</p>`;
       const copy = async () => { await navigator.clipboard.writeText(shareText()); $("sharefb").textContent = "Copied. Paste it anywhere."; };
       $("share").onclick = async () => {

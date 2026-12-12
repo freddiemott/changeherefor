@@ -1,6 +1,6 @@
 // Logbook: Commute stats from this device.
 import * as store from "../core/store.js";
-import { VERDICTS, MISS, BONUS, verdict, ukDate, addDays, dayNumber, rankFor, JOURNEY, stopFor } from "../modes/commute.js";
+import { VERDICTS, MISS, BONUS, verdict, badge, ukDate, addDays, dayNumber, rankFor, JOURNEY, stopFor } from "../modes/commute.js";
 
 const root = document.getElementById("logbook");
 const m = store.getMode("commute");
@@ -28,7 +28,7 @@ if (!done.length) {
       <div><dt>Harry Becks</dt><dd>${counts.beck || 0}</dd></div>
     </dl>
     <h2 class="section-title">Your answers by tier</h2>
-    <ul class="bars">${tiers.map(v => `<li><span>${v.emoji} ${v.name}</span><i style="--w:${(counts[v.id] || 0) / max * 100}%"></i><b>${counts[v.id] || 0}</b></li>`).join("")}</ul>
+    <ul class="bars">${tiers.map(v => `<li><span class="bn">${badge(v)}${v.name}</span><i style="--w:${(counts[v.id] || 0) / max * 100}%"></i><b>${counts[v.id] || 0}</b></li>`).join("")}</ul>
     <h2 class="section-title">Recent Commutes</h2>
     <ol class="archive">${done.slice(0, 30).map(([d, g]) => `<li><a href="index.html?date=${d}"><span class="an">#${dayNumber(d)}</span>
       <span>${g.answers.map(a => verdict(a.verdict).emoji).join("")}</span>
