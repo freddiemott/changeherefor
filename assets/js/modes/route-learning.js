@@ -221,6 +221,9 @@ export default {
       $("#again").focus();
     }
 
-    showStart();
+    // play.html?mode=route-learning&line=windrush opens straight on that line.
+    const direct = new URLSearchParams(location.search).get("line");
+    if (LINES.includes(direct)) { run = { queue: [direct], learnt: [] }; nextCard(); }
+    else showStart();
   },
 };

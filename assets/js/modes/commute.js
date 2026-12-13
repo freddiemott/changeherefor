@@ -364,6 +364,18 @@ export default {
       return "";
     }
 
+    // Link to Route Learning. If today had an Overground line, point at that line,
+    // preferring one the player scored nothing on.
+    const OVERGROUND = ["liberty", "lioness", "mildmay", "suffragette", "weaver", "windrush"];
+    function routeNudge(answers) {
+      const og = qs.map((q, i) => ({ i, ids: q.lines.filter(id => OVERGROUND.includes(id)) })).filter(x => x.ids.length);
+      const pick = (og.find(x => !answers[x.i]?.pts) || og[0])?.ids[0];
+      const l = pick && lineById[pick];
+      const href = "play.html?mode=route-learning" + (l ? `&line=${pick}` : "");
+      const text = l ? `Today had the <b>${esc(l.name)}</b>. Learn where it goes in Route Learning.` : "Shaky on the Overground? Learn the lines in Route Learning.";
+      return `<a class="panel nudge" href="${href}"><span class="sw hollow" style="--c:${l ? l.colour : "#9AA3AC"}"></span><span>${text}</span><span aria-hidden="true">→</span></a>`;
+    }
+
     function showEnd() {
       const d = day(), t = total(), m = saved();
       const dest = destination(t, R().id);
@@ -402,6 +414,7 @@ export default {
         ${unlockNote(m)}
         <p class="quiet">${isArchive ? "Archive game: doesn't count towards your streak." : `Streak: ${m.streak || 1} · Best streak: ${m.bestStreak || 1} · Next Commute at midnight`}</p>
         <div class="endbtns three"><a class="btn" href="archive.html">Archive</a><a class="btn" href="logbook.html">Logbook</a><a class="btn" href="play.html?mode=which-station">Practice</a></div>
+        ${routeNudge(d.answers)}
         <h2 class="section-title">How answers score</h2>
         <ul class="tierkey">${key}<li>${badge(BONUS)}<b>Bonus (Q7)</b><em>100</em></li><li>${badge(MISS)}<b>Missed it</b><em>0</em></li></ul>
         <p class="quiet">Rarity is based on how many people used each station in 2025 (TfL entry and exit counts). Powered by TfL Open Data.</p>`;
