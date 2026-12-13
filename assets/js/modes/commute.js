@@ -162,10 +162,11 @@ export default {
       const x = i => 16 + i * (668 / (n - 1));
       const pc = i => (x(i) / 700 * 100).toFixed(2) + "%";
       const track = `<line x1="16" y1="30" x2="684" y2="30" stroke="${colour}" stroke-width="${hollow ? 7 : 5}"/>` + (hollow ? `<line x1="16" y1="30" x2="684" y2="30" stroke="#fff" stroke-width="2.5"/>` : "");
-      const dots = stops.map((s, i) => `<circle cx="${x(i)}" cy="30" r="${i === n - 1 ? 7 : 4.5}" fill="${i <= at ? colour : "#fff"}" stroke="${colour}" stroke-width="2.5"/>`).join("");
+      // Stops are HTML dots, not SVG circles: the SVG stretches to fit the width, which turned circles into ovals on phones.
+      const dots = stops.map((s, i) => `<i class="jstop${i === n - 1 ? " jend" : ""}" style="left:${pc(i)};background:${i <= at ? colour : "#fff"};border-color:${colour}"></i>`).join("");
       const from = animateFrom == null ? at : stopFor(animateFrom, stops);
       return `<div class="journey" aria-label="Your train is at ${esc(stops[at])}">
-        <div class="jtrack"><svg viewBox="0 0 700 40" preserveAspectRatio="none">${track}${dots}</svg>
+        <div class="jtrack"><svg viewBox="0 0 700 40" preserveAspectRatio="none">${track}</svg>${dots}
         <img class="train" src="assets/img/train.png" alt="" width="300" height="82" style="--from:${pc(from)};--to:${pc(at)};--kf:${from / (n - 1)};--kt:${at / (n - 1)}"></div>
         <div class="jlabels"><span>${esc(stops[0])}</span><b>${esc(stops[at])}</b><span>${esc(stops[n - 1])}</span></div></div>`;
     }
