@@ -162,6 +162,29 @@ input[type="text"]:focus { outline: none; border-color: var(--ink); }
 .tag { font-size: .78rem; font-weight: 700; padding: 1px 8px; border-radius: 4px; border: 1.5px solid currentColor; flex: none; }
 .tag.g { color: var(--good); } .tag.h { color: var(--hint); } .tag.r { color: var(--bad); }
 
+/* Route Learning */
+.rl-band { height: 34px; margin: 18px 16px 0; border-radius: 4px; background: linear-gradient(var(--c) 0 32%, #fff 32% 68%, var(--c) 68%); }
+.rl-meta { padding: 10px 16px 0; justify-content: flex-start; }
+.rl-steps { margin: 0; padding: 12px 16px 16px 38px; display: grid; gap: 12px; }
+.rl-steps li.done { color: var(--muted); }
+.rl-steps li.done b { font-weight: 600; }
+.rl-out { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pill.mine { border-color: var(--good); color: var(--good); }
+.rl-line { margin-top: 8px; }
+.rl-route { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 6px solid var(--c); }
+.rl-route li { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; font-size: .95rem; color: var(--ink); }
+.rl-route li.end { font-weight: 800; }
+.rl-route li.mine { color: var(--good); font-weight: 700; }
+.rl-sw { display: inline-flex; gap: 3px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.rl-sw .sw { width: 16px; height: 7px; }
+.rl-split { margin: 6px 0 4px; font-size: .85rem; font-weight: 700; color: var(--muted); }
+.rl-branch { margin: 0 0 8px 14px; }
+.rl-towards { margin: 4px 0; font-size: .85rem; font-weight: 700; }
+.rl-actions { margin-top: 14px; }
+.rl-pick { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.rl-pick button { width: 100%; justify-content: flex-start; gap: 10px; font-weight: 600; }
+.rl-pick button span:nth-child(2) { flex: 1; text-align: left; }
+
 details.key { margin-top: 18px; font-size: .92rem; }
 details.key summary { cursor: pointer; color: var(--muted); font-weight: 600; }
 .keygrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px 12px; margin-top: 10px; }

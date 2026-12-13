@@ -18,6 +18,13 @@ export const MODES = [
     status: "live",
     load: () => import("./which-station.js"),
   },
+  {
+    id: "route-learning",
+    title: "Route Learning",
+    blurb: "Flash cards for the Overground: name the line, its ends and some stops, then see the whole route.",
+    status: "live",
+    load: () => import("./route-learning.js"),
+  },
 ];
 
 const ALIASES = { daily: "commute" };

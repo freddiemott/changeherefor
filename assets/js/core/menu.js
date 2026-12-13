@@ -5,6 +5,7 @@ applyTheme();
 const I = {
   commute: `<path d="M6 26h20M9 26l-2 4M23 26l2 4"/><rect x="8" y="5" width="16" height="17" rx="4"/><path d="M8 14h16"/><circle cx="12" cy="18.5" r="1.3"/><circle cx="20" cy="18.5" r="1.3"/>`,
   practice: `<circle cx="16" cy="16" r="5"/><path d="M3 9l26 14M3 23L29 9"/>`,
+  routes: `<circle cx="7" cy="8" r="3"/><circle cx="25" cy="24" r="3"/><path d="M10 8h8a5 5 0 0 1 0 10h-4a5 5 0 0 0 0 10h8"/>`,
   archive: `<path d="M6 16a10 10 0 1 0 3-7.1"/><path d="M5 4v6h6"/><path d="M16 10v6l4 3"/>`,
   logbook: `<rect x="7" y="4" width="18" height="24" rx="2"/><path d="M11 11h10M11 16h10M11 21h6"/>`,
   how: `<circle cx="16" cy="16" r="12"/><path d="M12.5 12.5a3.5 3.5 0 1 1 5 3.2c-1 .5-1.5 1.3-1.5 2.3v1"/><circle cx="16" cy="23" r=".6"/>`,
@@ -14,6 +15,7 @@ const I = {
 const ITEMS = [
   ["commute", "The Commute", "index.html", true],
   ["practice", "Practice", "play.html?mode=which-station"],
+  ["routes", "Route Learning", "play.html?mode=route-learning"],
   ["archive", "Archive", "archive.html"],
   ["logbook", "Logbook", "logbook.html"],
   ["how", "How to play", "how-to-play.html"],

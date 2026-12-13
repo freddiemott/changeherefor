@@ -19,7 +19,7 @@ function fail(msg) {
   if (mode.status !== "live") return fail(`${mode.title} is coming soon.`);
   try {
     const [data, mod] = await Promise.all([loadData(), mode.load()]);
-    mod.default.mount(root, { data, store, mode });
+    await mod.default.mount(root, { data, store, mode });
   } catch (e) {
     console.error(e);
     fail("The game couldn't load. Refresh the page to try again.");
