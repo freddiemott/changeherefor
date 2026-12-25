@@ -401,8 +401,15 @@ body.px .dhead { height: 58px; margin: 0; padding: 0 16px 0 74px; align-items: c
 .scene .ptrain { position: absolute; left: -10.25%; top: 57.24%; width: 100%; height: auto; }
 .scene.under .ptrain { top: 77.63%; }
 .scene.arrive .ptrain { top: 81.58%; }
-.scene .ptrain.ride { animation: pull-in 1.3s cubic-bezier(.15,.75,.3,1); }
+.scene .ptrain { transform: translateX(var(--x, 0)); }
+.scene .ptrain.ride { animation: pull-in 1.5s cubic-bezier(.15,.75,.3,1); }
+.scene .ptrain.creep { animation: creep 1.6s .25s cubic-bezier(.5,0,.25,1) backwards; }
+.scene .ptrain.held { animation: held .5s .25s linear; }
 @keyframes pull-in { from { transform: translateX(-100%); } }
+@keyframes creep { from { transform: translateX(var(--from)); } }
+@keyframes held { 20%, 60% { transform: translateX(calc(var(--x) + .8%)); } 40%, 80% { transform: translateX(calc(var(--x) - .5%)); } }
+.moved { text-align: center; margin: 0 16px 14px; font-size: .95rem; color: var(--muted); }
+.moved b { color: var(--hint); }
 .scene .now { position: absolute; left: 12px; top: 10px; margin: 0; padding: 5px 10px 2px; background: var(--night); font-size: .9rem; line-height: 1.3; }
 body.px .panel { border: 3px solid var(--rule); }
 body.px .dq { border: 0; background: var(--tile); }
@@ -448,7 +455,7 @@ body.px .section-title .quiet { font-family: var(--font); font-size: .88rem; }
 body.px .endbtns.three { margin-top: 14px; }
 body.px .site-foot { background: var(--night); padding-left: 0; }
 @media (min-width: 520px) { body.px #main { box-shadow: 0 0 0 4px var(--night); } }
-@media (prefers-reduced-motion: reduce) { .scene .ptrain.ride { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .scene .ptrain { animation: none !important; } }
 
 /* Mouse badges: 32px pixel art, shown at whole multiples where there's room */
 .badge { image-rendering: pixelated; }

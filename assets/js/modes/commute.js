@@ -107,6 +107,11 @@ export const sceneFor = (t, id) => {
 };
 const FULL_JOURNEY = 560; // points needed to reach the end of the line
 export const stopFor = (t, stops = ROUTES.central) => Math.min(stops.length - 1, Math.floor(t / FULL_JOURNEY * (stops.length - 1)));
+// Part-way progress: how far towards the next stop (0 to 1), its name, and the points still needed. Null at the end of the line.
+export const nextStop = (t, id) => {
+  const s = ROUTES[routeId(id)], i = stopFor(t, s), at = k => Math.ceil(k * FULL_JOURNEY / (s.length - 1));
+  return i >= s.length - 1 ? null : { name: s[i + 1], pts: at(i + 1) - t, frac: (t - at(i)) / (at(i + 1) - at(i)) };
+};
 export const destination = (t, id) => { const s = ROUTES[routeId(id)]; return s[stopFor(t, s)]; };
 export const stopLabel = (t, id) => { const s = ROUTES[routeId(id)]; return `stop ${stopFor(t, s) + 1} of ${s.length}`; };
 
@@ -218,13 +223,18 @@ export default {
         <div class="jlabels"><span>${esc(stops[0])}</span><b>${esc(stops[at])}</b><span>${esc(stops[n - 1])}</span></div></div>`;
     }
     // The picture at the top: where your train has got to. arrive = the end-screen version.
-    function scene(t, { ride = false, arrive = false, typing = false } = {}) {
+    function scene(t, { from = null, arrive = false, typing = false } = {}) {
       const sc = sceneFor(t, R().id), big = arrive && ["city", "west"].includes(sc.area) && sc.under;
-      const i = stopFor(t, R().stops);
+      const i = stopFor(t, R().stops), next = nextStop(t, R().id);
+      // The train sits part-way across the picture according to how close the next stop is.
+      const x = arrive ? 0 : -45 + 50 * (next ? next.frac : 1);
+      const before = from == null ? null : nextStop(from, R().id);
+      const move = arrive || (from != null && stopFor(from, R().stops) !== i) ? "ride" : from == null ? "" : from === t ? "held" : "creep";
+      const now = next?.frac ? `Next: <b>${esc(next.name)}</b> in ${next.pts} pts` : `${i ? "Now at" : "Leaving"} <b>${esc(R().stops[i])}</b>`;
       return `<div class="scene${big ? " arrive" : sc.under ? " under" : ""}${typing ? " typing" : ""}"><div class="pan">
         <img class="view" src="${big ? "assets/img/px/arrive.png" : sc.img}" alt="${esc(big ? "Your train at a tiled platform under the London skyline" : sc.alt)}" width="195" height="${big ? 190 : 152}">
-        <img class="ptrain${ride ? " ride" : ""}" src="assets/img/px/train.png" alt="" width="195" height="31"></div>
-        ${arrive ? "" : `<p class="now">${i ? "Now at" : "Leaving"} <b>${esc(R().stops[i])}</b></p>`}</div>`;
+        <img class="ptrain ${move}" style="--x:${x.toFixed(1)}%;--from:${(before ? -45 + 50 * before.frac : -45).toFixed(1)}%" src="assets/img/px/train.png" alt="" width="195" height="31"></div>
+        ${arrive ? "" : `<p class="now">${now}</p>`}</div>`;
     }
     const total = () => day().answers.reduce((s, a) => s + a.pts, 0);
 
@@ -370,8 +380,9 @@ export default {
       root.querySelector(".dq").innerHTML = `
         <div class="stamp v-${v.id}">${badge(v, "big")}<b>${v.name}</b>${v.pts ? `<em>+${v.pts}</em>` : ""}</div>
         <p class="dverdict">${msg}</p>
+        <p class="moved">${moveNote(before, total())}</p>
         <div class="row"><button class="primary big" id="next">${qi === 6 ? "See where you got to" : "Next question"}</button></div>`;
-      root.querySelector(".scene").outerHTML = scene(total(), { ride: stopFor(total(), R().stops) !== stopFor(before, R().stops) });
+      root.querySelector(".scene").outerHTML = scene(total(), { from: before });
       scrollTo(0, 0);
       countUp($("tot"), before, total());
       if (getSetting("vibrate") && v.pts >= 80 && navigator.vibrate) navigator.vibrate(v.pts === 100 ? [30, 40, 60] : 30);
@@ -380,6 +391,16 @@ export default {
         render();
       };
       $("next").focus({ preventScroll: true });
+    }
+
+    // Says what the train just did, so a low score never looks like nothing happened.
+    function moveNote(before, now) {
+      const stops = R().stops, a = stopFor(before, stops), b = stopFor(now, stops), next = nextStop(now, R().id);
+      if (!next) return b > a ? `End of the line: <b>${esc(stops[b])}</b>!` : "You're already at the end of the line.";
+      const need = `<b>${next.pts} more point${next.pts === 1 ? "" : "s"}</b> to ${esc(next.name)}.`;
+      if (now === before) return `Held at a red signal. ${need}`;
+      if (b === a) return `Your train crept forward. ${need}`;
+      return `${b - a} stop${b - a > 1 ? "s" : ""} further, to <b>${esc(stops[b])}</b>. ${need}`;
     }
 
     function countUp(el, from, to) {
@@ -491,7 +512,7 @@ export default {
       const key = VERDICTS.slice().reverse().map(v => `<li>${badge(v)}<b>${v.name}</b><em>${v.pts}</em></li>`).join("");
       root.innerHTML = `
         <div class="dhead"><span>${esc(label)}</span><span><b>${t}</b> pts</span></div>
-        ${scene(t, { arrive: true, ride: true })}
+        ${scene(t, { arrive: true })}
         <section class="board" aria-label="Departure board">
           <p class="b1"><span>This train terminates at</span>${d.hard ? `<span class="hardtag">Hard mode</span>` : ""}</p>
           <p class="b2">${esc(dest)}</p>
