@@ -164,7 +164,7 @@ export default {
       if (q.type !== "line" || !isHard()) return [];
       const ids = new Set();
       for (const [date, d] of Object.entries(saved().days || {})) {
-        if (date.slice(0, 7) !== today.slice(0, 7) || date >= today || d.archive) continue;
+        if (date.slice(0, 7) !== today.slice(0, 7) || date >= today || d.archive || d.hard === undefined) continue; // hard is unset on games from before hard mode existed
         (d.answers || []).slice(0, 4).forEach((a, i) => { if (a.ok && schedule[date]?.[i]?.lines[0] === q.lines[0]) ids.add(a.station); });
       }
       return [...ids].map(id => byId[id]).filter(Boolean);
