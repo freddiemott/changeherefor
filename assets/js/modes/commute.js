@@ -14,7 +14,7 @@
 // quietest station you haven't used is always worth 100. Archive games are always normal mode.
 
 import { isHollow, esc } from "../core/ui.js";
-import { norm } from "../core/data.js";
+import { norm, ANSWER_BOX } from "../core/data.js";
 import { getSetting, setSetting } from "../core/settings.js";
 
 const SECONDS = 30;
@@ -39,10 +39,10 @@ export const MISS = { id: "miss", name: "Missed it", pts: 0, emoji: "⬛", line:
 export const BONUS = { id: "bonus", name: "Bonus", pts: 100, emoji: "✅", line: "The only station with exactly these lines." };
 const V = Object.fromEntries([...VERDICTS, MISS, BONUS].map(v => [v.id, v]));
 export const verdict = id => V[id] || MISS;
-// Badge image for a verdict (falls back to the emoji for the Q7 bonus).
-const BADGES = { tourist: 1, daytripper: 1, commuter: 1, operator: 1, beck: 1, miss: 1 };
+// Badge image for a verdict: the station mouse, drawn by tools/art/badges.py.
+const BADGES = { tourist: 1, daytripper: 1, commuter: 1, operator: 1, beck: 1, miss: 1, bonus: 1 };
 export const badge = (v, cls = "") => BADGES[v.id]
-  ? `<img class="badge ${cls}" src="assets/img/badge-${v.id}.png" alt="" width="192" height="192">`
+  ? `<img class="badge ${cls}" src="assets/img/px/badge-${v.id}.png" alt="" width="32" height="32">`
   : `<span class="badge emoji ${cls}" aria-hidden="true">${v.emoji}</span>`;
 
 // Final ranks by total (max 700). Tune once there's real play data.
@@ -115,7 +115,7 @@ const zoneText = z => z === "out" ? "outside the zones" : `zone ${z}`;
 
 export default {
   async mount(root, { data, store, mode }) {
-    const { lineById, sortLines, stations, byId, lookup, fullName } = data;
+    const { lineById, sortLines, stations, byId, lookup, fullName, nearest } = data;
     const res = await fetch("data/daily.json");
     const schedule = (await res.json()).days;
     const real = ukDate();
@@ -211,12 +211,12 @@ export default {
         <div class="jlabels"><span>${esc(stops[0])}</span><b>${esc(stops[at])}</b><span>${esc(stops[n - 1])}</span></div></div>`;
     }
     // The picture at the top: where your train has got to. arrive = the end-screen version.
-    function scene(t, { ride = false, arrive = false } = {}) {
+    function scene(t, { ride = false, arrive = false, typing = false } = {}) {
       const sc = sceneFor(t, R().id), big = arrive && ["city", "west"].includes(sc.area) && sc.under;
       const i = stopFor(t, R().stops);
-      return `<div class="scene${big ? " arrive" : sc.under ? " under" : ""}">
+      return `<div class="scene${big ? " arrive" : sc.under ? " under" : ""}${typing ? " typing" : ""}"><div class="pan">
         <img class="view" src="${big ? "assets/img/px/arrive.png" : sc.img}" alt="${esc(big ? "Your train at a tiled platform under the London skyline" : sc.alt)}" width="195" height="${big ? 190 : 152}">
-        <img class="ptrain${ride ? " ride" : ""}" src="assets/img/px/train.png" alt="" width="195" height="31">
+        <img class="ptrain${ride ? " ride" : ""}" src="assets/img/px/train.png" alt="" width="195" height="31"></div>
         ${arrive ? "" : `<p class="now">${i ? "Now at" : "Leaving"} <b>${esc(R().stops[i])}</b></p>`}</div>`;
     }
     const total = () => day().answers.reduce((s, a) => s + a.pts, 0);
@@ -259,13 +259,13 @@ export default {
       const hintBtns = HINTS.map(h => `<button type="button" data-hint="${h.id}" ${(d.hints || []).includes(h.id) ? "disabled" : ""}>${h.label} <span class="cost">−${h.cost}s</span></button>`).join("");
       root.innerHTML = `
         <div class="dhead"><span>Question <b>${qi + 1}</b> of 7</span><span><b id="tot">${total()}</b> pts</span></div>
-        ${scene(total())}
+        ${scene(total(), { typing: true })}
         <section class="panel dq">
           <div class="tbar"><i id="tbar"></i></div>
           <p class="dprompt">${prompt(q)}</p>${tag(q)}
           <div class="lbars">${lines.map(l => `<div><i class="${isHollow(l) ? "hollow" : ""}" style="--c:${l.colour}"></i>${lines.length > 1 ? `<span>${esc(l.name)}</span>` : ""}</div>`).join("")}</div>
           <form class="guess" id="form" autocomplete="off">
-            <input type="text" id="guess" list="station-list" placeholder="Type a station" aria-label="Your answer" enterkeyhint="go">
+            <input type="text" id="guess" ${ANSWER_BOX} placeholder="Type a station" aria-label="Your answer">
             <button class="primary" type="submit">Go</button>
           </form>
           <div class="fb" id="fb" aria-live="polite"></div>
@@ -273,8 +273,7 @@ export default {
           <p class="hinttext" id="hinttext">${(d.hints || []).map(h => esc(hintText(q, h))).join(" ")}</p>
           <p class="tried" id="tried">${triedList(d)}</p>
           ${tickets(q)}
-        </section>
-        <datalist id="station-list">${[...new Set(stations.map(s => s.name))].sort().map(n => `<option value="${esc(n)}">`).join("")}</datalist>`;
+        </section>`;
       $("form").onsubmit = e => { e.preventDefault(); guess($("guess").value); };
       root.querySelectorAll("[data-hint]").forEach(b => b.onclick = () => useHint(b.dataset.hint));
       $("guess").focus({ preventScroll: true });
@@ -320,8 +319,12 @@ export default {
       const matches = lookup[g];
       const shake = () => { const i = $("guess"); i.classList.remove("shake"); void i.offsetWidth; i.classList.add("shake"); i.select(); };
       if (!matches) {
-        $("fb").className = "fb bad"; $("fb").textContent = "That's not a station on the map. Pick one from the list.";
-        return shake();
+        const near = nearest(text);
+        $("fb").className = `fb ${near ? "ask" : "bad"}`;
+        $("fb").textContent = near ? `Did you mean ${near}? Press Go again.` : "That's not a station on the map. No time lost, check the spelling.";
+        shake();
+        if (near) $("guess").value = near;
+        return;
       }
       const d = day(), q = qs[d.answers.length];
       const valid = new Set(openFor(q).map(s => s.id));

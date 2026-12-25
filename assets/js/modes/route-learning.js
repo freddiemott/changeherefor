@@ -4,14 +4,14 @@
 // Routes come from data/routes.json (built by tools/build-routes.py).
 
 import { chip, swatch, shuffle, esc } from "../core/ui.js";
-import { norm } from "../core/data.js";
+import { norm, ANSWER_BOX } from "../core/data.js";
 
 const LINES = ["liberty", "lioness", "mildmay", "suffragette", "weaver", "windrush"];
 const SHAKY_GAP = 2; // a shaky line comes back after this many other cards
 
 export default {
   async mount(root, { data, store, mode }) {
-    const { lineById, byId, lookup, stations, fullName, sortLines } = data;
+    const { lineById, byId, lookup, stations, fullName, sortLines, nearest } = data;
     const res = await fetch("data/routes.json");
     if (!res.ok) throw new Error("Couldn't load the route data.");
     const { routes } = await res.json();
@@ -99,7 +99,7 @@ export default {
 
       if (c.step <= 3) {
         h += `<form class="guess" id="form" autocomplete="off">
-            <input type="text" id="guess" ${c.step > 1 ? `list="station-list"` : ""} placeholder="${c.step === 1 ? "Type the line's name" : "Type a station"}" aria-label="Your answer" enterkeyhint="go">
+            <input type="text" id="guess" ${ANSWER_BOX} placeholder="${c.step === 1 ? "Type the line's name" : "Type a station"}" aria-label="Your answer">
             <button class="primary" type="submit">Check</button>
           </form>
           <div class="fb" id="fb" aria-live="polite"></div>
@@ -109,7 +109,6 @@ export default {
       } else {
         h += `<div class="hints rl-actions"><button type="button" id="shaky">Shaky: show me again</button><button type="button" class="primary" id="got">Got it</button></div>`;
       }
-      h += `<datalist id="station-list">${[...new Set(stations.map(s => s.name))].sort().map(n => `<option value="${esc(n)}">`).join("")}</datalist>`;
       root.innerHTML = h;
 
       $("#form")?.addEventListener("submit", onGuess);
@@ -144,7 +143,12 @@ export default {
       }
 
       const matches = lookup[g];
-      if (!matches) return say("That's not a station on the map. Pick one from the list.", false);
+      if (!matches) {
+        const near = nearest(raw);
+        say(near ? `Did you mean ${esc(near)}? Press Check again.` : "That's not a station on the map. Check the spelling.", false);
+        if (near) $("#guess").value = near;
+        return;
+      }
       const hit = matches.find(s => stops.includes(s.id));
       const others = s => sortLines(s.lines).map(id => lineById[id]);
       if (!hit) return say(matches.map(s => `${esc(fullName(s))} isn't on this line. It has ${others(s).map(chip).join("")}`).join("<br>"), false);

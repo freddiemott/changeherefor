@@ -3,7 +3,7 @@
 // so every question has exactly one right answer.
 
 import { chip, swatch, crossingLines, shuffle, esc } from "../core/ui.js";
-import { norm } from "../core/data.js";
+import { norm, ANSWER_BOX } from "../core/data.js";
 
 const MAX_PER_STATION = 4;
 
@@ -17,7 +17,7 @@ const HINTS = [
 
 export default {
   mount(root, { data, store, mode }) {
-    const { lineById, sortLines, byId, lookup, groups, stations, keysFor, fullName } = data;
+    const { lineById, sortLines, byId, lookup, groups, stations, keysFor, fullName, nearest } = data;
     // Practice mode stays on zones 1–2 (inc. the 2/3 boundary): a station counts if its
     // exact set of lines is unique among those stations.
     const inner = stations.filter(s => ["1", "1/2", "2", "2/3"].includes(s.zone));
@@ -79,12 +79,11 @@ export default {
           <div class="chips" id="chips" hidden></div>
         </section>
         <form class="guess" id="form" autocomplete="off">
-          <input type="text" id="guess" list="station-list" placeholder="Type a station" aria-label="Your answer" enterkeyhint="go">
+          <input type="text" id="guess" ${ANSWER_BOX} placeholder="Type a station" aria-label="Your answer">
           <button class="primary" type="submit" id="check">Check</button>
         </form>
         <div class="fb" id="fb" aria-live="polite"></div>
         <div class="hints" id="hints"></div>
-        <datalist id="station-list">${[...new Set(stations.map(s => s.name))].sort().map(n => `<option value="${esc(n)}">`).join("")}</datalist>
         <details class="key"><summary>Line key</summary><div class="keygrid">${data.lines.map(l => `<div>${swatch(l)}${esc(l.name)}</div>`).join("")}</div></details>`;
       root.querySelector("#form").addEventListener("submit", onGuess);
     }
@@ -194,7 +193,9 @@ export default {
       if (matches) {
         fb.innerHTML = matches.map(s => `${esc(fullName(s))} has ${lines(s).map(chip).join("")}`).join("<br>");
       } else {
-        fb.textContent = "That's not a station on the map. Pick one from the list.";
+        const near = nearest($("guess").value);
+        if (near) { fb.className = "fb ask"; $("guess").value = near; }
+        fb.textContent = near ? `Did you mean ${near}? Press Go again.` : "That's not a station on the map. Check the spelling.";
       }
       const input = $("guess");
       input.classList.remove("shake"); void input.offsetWidth; input.classList.add("shake"); input.select();

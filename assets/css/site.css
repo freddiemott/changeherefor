@@ -437,7 +437,8 @@ body.px .board .b2 { font: 400 clamp(2.2rem, 10vw, 2.9rem)/1 var(--pixel); margi
 body.px .board .b3 { font: 400 1.35rem/1.1 var(--pixel); }
 .tiles { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
 .tiles li { height: 46px; display: grid; place-items: center; font: 400 1.5rem/1 var(--pixel); color: #1A1426; background: #C8CDF0; border: 3px solid #1A1426; outline: 1px solid #8A8296; }
-.tiles .t-beck, .tiles .t-bonus { background: #FFC24B; } .tiles .t-operator { background: #7FD6B4; } .tiles .t-commuter { background: #F0A39A; }
+.tiles .t-beck, .tiles .t-bonus { background: #FFC24B; } .tiles .t-operator { background: #7FD6B4; } .tiles .t-commuter { background: #FBF0B4; }
+.tiles .t-daytripper { background: #F0944A; } .tiles .t-tourist { background: #EE7487; }
 .tiles .t-miss { background: #4A3B50; color: #FFF3D6; }
 body.px .journey .train { width: 96px; top: 11px; image-rendering: pixelated; }
 body.px .endbtns button, body.px .endbtns .btn { min-height: 54px; }
@@ -448,3 +449,16 @@ body.px .endbtns.three { margin-top: 14px; }
 body.px .site-foot { background: var(--night); padding-left: 0; }
 @media (min-width: 520px) { body.px #main { box-shadow: 0 0 0 4px var(--night); } }
 @media (prefers-reduced-motion: reduce) { .scene .ptrain.ride { animation: none; } }
+
+/* Mouse badges: 32px pixel art, shown at whole multiples where there's room */
+.badge { image-rendering: pixelated; }
+.badge.big { width: 128px; height: 128px; }
+.fb.ask { color: var(--hint); font-weight: 700; }
+
+/* On phones and tablets, trim the scene while a question is up, so the train stays above the keyboard */
+.scene .pan { position: relative; }
+@media (pointer: coarse) {
+  .scene.typing { aspect-ratio: 195 / 75; }
+  .scene.typing .pan { margin-top: -22.56%; }
+  .scene.typing.under .pan { margin-top: -39.49%; }
+}
