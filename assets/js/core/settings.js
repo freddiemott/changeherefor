@@ -1,6 +1,6 @@
 // Player settings, kept on this device. Applied on every page by menu.js.
 const KEY = "changeherefor:settings";
-const DEFAULTS = { theme: "auto", vibrate: true, route: "central" };
+const DEFAULTS = { theme: "auto", vibrate: true, route: "central", hard: true };
 
 function load() {
   try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return { ...DEFAULTS }; }

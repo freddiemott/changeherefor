@@ -19,6 +19,10 @@ f.innerHTML = `
         <span class="sw${r.hollow ? " hollow" : ""}" style="--c:${r.colour};background:${r.colour}"></span>
         <span><b>${LINE_NAMES[id]}</b><br><span class="quiet">${ok ? `${r.stops[0]} → ${r.stops.at(-1)}` : `🔒 Unlocks at a ${i + 1}-day streak`}</span></span></label>`; }).join("")}
   </fieldset>
+  <fieldset><legend>Hard mode</legend>
+    <label><input type="checkbox" name="hard" ${getSetting("hard") ? "checked" : ""}> Punch my tickets</label>
+    <p class="quiet">On questions 1–4, you can't use a station on the same line twice in a month. The quietest one you have left is always worth 100. Changes apply from your next Commute.</p>
+  </fieldset>
   <fieldset><legend>Feedback</legend>
     <label><input type="checkbox" name="vibrate" ${getSetting("vibrate") ? "checked" : ""}> Vibrate on great answers and wrong guesses (Android only)</label>
   </fieldset>
@@ -29,6 +33,7 @@ f.innerHTML = `
 f.onchange = e => {
   if (e.target.name === "theme") setSetting("theme", e.target.value);
   if (e.target.name === "route") setSetting("route", e.target.value);
+  if (e.target.name === "hard") setSetting("hard", e.target.checked);
   if (e.target.name === "vibrate") setSetting("vibrate", e.target.checked);
 };
 document.getElementById("reset").onclick = () => {

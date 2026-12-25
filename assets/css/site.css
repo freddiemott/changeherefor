@@ -349,3 +349,102 @@ a.nudge span:nth-child(2) { flex: 1; }
 .settings .routeopt .sw { width: 30px; height: 10px; }
 .settings .routeopt.locked { opacity: .55; }
 .unlock { background: var(--surface); border: 1.5px solid var(--ink); border-radius: var(--radius); padding: 12px 14px; margin: 14px 0 0; }
+
+/* ---------- The pixel London look (The Commute only: body.px) ---------- */
+@font-face { font-family: "Jersey 10"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/jersey-10-latin-400-normal.woff2") format("woff2"); }
+body.px {
+  --tile: #211A2A; --surface: #2D2031; --ink: #FFF3D6; --muted: #C6B9C9; --rule: #57465C; --sign: #1A1426; --sign-fg: #FFF3D6;
+  --good: #7FD6B4; --bad: #FF9A8F; --hint: #FFC24B; --map: #2D2031; --band1: #2D2031; --band2: #261B2C; --radius: 0px;
+  --amber: #FFC24B; --night: #1A1426; --pixel: "Jersey 10", "Overpass", monospace;
+  color-scheme: dark;
+}
+body.px .wrap { max-width: 468px; }
+body.px main.wrap { padding: 0 0 40px; }
+body.px #mode-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+body.px #game { margin-top: 0 !important; }
+body.px .site-head { position: absolute; left: 0; right: 0; top: 0; padding: 6px 0; z-index: 3; pointer-events: none; }
+body.px .site-head .brand { display: none; }
+body.px .menu-btn { pointer-events: auto; width: 46px; height: 46px; background: #FFF3D6; color: var(--night); border: 3px solid var(--night); }
+body.px h2, body.px h3, body.px .dprompt, body.px .stamp b, body.px .stamp em { font-family: var(--pixel); font-weight: 400; letter-spacing: 0; }
+body.px h2 { font-size: 1.85rem; line-height: 1; }
+body.px #game > :not(.scene, .hero, .dhead, .dq) { margin-left: 16px; margin-right: 16px; }
+body.px button, body.px .btn { border-radius: 0; border: 3px solid var(--rule); }
+body.px button.primary, body.px .btn.primary {
+  font-family: var(--pixel); font-weight: 400; font-size: 1.6rem; line-height: 1; min-height: 54px; background: var(--amber); color: var(--night);
+  border: 4px solid var(--night); box-shadow: inset 0 -5px 0 #D98A2B, inset 0 3px 0 #FFE3AD; padding: 8px 18px 12px;
+}
+body.px button.primary:active { transform: translateY(2px); box-shadow: inset 0 -2px 0 #D98A2B; }
+body.px button.big { font-size: 2.1rem; min-height: 64px; width: 100%; }
+body.px input[type="text"] { border-radius: 0; background: #FFF3D6; color: var(--night); border: 3px solid var(--night); outline: 2px solid #FFF3D6; font-weight: 700; height: 54px; }
+body.px input[type="text"]:focus { border-color: var(--night); outline: 3px solid var(--amber); }
+body.px input::placeholder { color: #6B5A63; opacity: 1; }
+body.px :focus-visible { outline-color: var(--amber); border-radius: 0; }
+
+/* Start */
+.hero { position: relative; color: #1A1426; background: #4F9CC8 url("../img/px/start.png") bottom center / 100% auto no-repeat; image-rendering: pixelated; padding-bottom: 84.2%; }
+.hero-top { padding: 66px 34px 14px; text-align: center; display: grid; gap: 12px; }
+.hero .logo { font-size: clamp(68px, 21.5vw, 98px) !important; line-height: .74 !important; color: #A8283A;
+  text-shadow: 3px 3px 0 #FFF3D6, -3px -3px 0 #FFF3D6, 3px -3px 0 #FFF3D6, -3px 3px 0 #FFF3D6, 0 3px 0 #FFF3D6, 0 -3px 0 #FFF3D6, 3px 0 0 #FFF3D6, -3px 0 0 #FFF3D6, 6px 6px 0 #1A1426; }
+.hero .pitch { margin: 8px 0 0; font-size: 1.12rem; line-height: 1.32; font-weight: 800; }
+.hero #hard { font-family: var(--pixel); font-weight: 400; font-size: 1.45rem; line-height: 1; min-height: 50px; border: 4px solid #1A1426; background: #D8DCDC; color: #1A1426; }
+.hero #hard.on { background: #0A4650; color: #FFF3D6; }
+.hero button { box-shadow: 0 4px 0 #1A1426; }
+.hero .chipnote { margin: -2px auto 0; font-size: .9rem; font-weight: 700; background: #FFF3D6; color: #1A1426; padding: 5px 10px 2px; }
+.hero-soil { position: absolute; left: 16px; bottom: calc(min(100vw, 468px) * .14); width: 46%; display: grid; color: #FFC24B; font-weight: 700; font-size: .95rem; line-height: 1.25; }
+.hero-soil b { font: 400 1.85rem/1 var(--pixel); color: #FFF3D6; margin-bottom: 4px; }
+
+/* Question */
+body.px .dhead { height: 58px; margin: 0; padding: 0 16px 0 74px; align-items: center; font: 400 1.6rem/1 var(--pixel); color: var(--ink); background: var(--night); }
+.scene { position: relative; overflow: hidden; }
+.scene img { display: block; image-rendering: pixelated; }
+.scene .view { width: 100%; height: auto; }
+.scene .ptrain { position: absolute; left: -10.25%; top: 57.24%; width: 100%; height: auto; }
+.scene.under .ptrain { top: 77.63%; }
+.scene.arrive .ptrain { top: 81.58%; }
+.scene .ptrain.ride { animation: pull-in 1.3s cubic-bezier(.15,.75,.3,1); }
+@keyframes pull-in { from { transform: translateX(-100%); } }
+.scene .now { position: absolute; left: 12px; top: 10px; margin: 0; padding: 5px 10px 2px; background: var(--night); font-size: .9rem; line-height: 1.3; }
+body.px .panel { border: 3px solid var(--rule); }
+body.px .dq { border: 0; background: var(--tile); }
+body.px .tbar { height: 14px; background: var(--night); }
+body.px .tbar i { background: var(--amber); }
+body.px .tbar i.low { background: #FF7A6B; }
+body.px .dprompt { text-align: left; font-size: 1.95rem; line-height: 1; margin: 16px 16px 10px; }
+body.px .dtag { margin: 0 16px 10px; border-radius: 0; text-transform: none; letter-spacing: 0; font-size: .85rem; }
+.lbars { display: flex; gap: 10px; margin: 0 16px; }
+.lbars div { flex: 1; min-width: 0; display: grid; gap: 5px; align-content: start; font-size: .88rem; font-weight: 700; line-height: 1.2; }
+.lbars i { height: 18px; border: 3px solid #FFF3D6; background: var(--c); }
+.lbars i.hollow { background: linear-gradient(var(--c) 0 33%, #fff 33% 67%, var(--c) 67%); }
+body.px .guess { margin-top: 16px; }
+body.px .guess button.primary { box-shadow: inset 0 -5px 0 #D98A2B, inset 0 3px 0 #FFE3AD; }
+body.px .fb { margin-top: 8px; margin-bottom: 8px; font-weight: 700; }
+body.px .hintrow button { min-height: 44px; font-weight: 700; }
+.tickets { margin: 16px 16px 0; padding: 12px 14px; border: 3px dashed #8A8296; }
+.tickets h3 { display: flex; align-items: center; gap: 10px; font-size: 1.5rem !important; line-height: 1; color: var(--amber); }
+.tickets img { width: 40px; height: 40px; image-rendering: pixelated; }
+.tickets ul { list-style: none; margin: 10px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.tickets li { background: #4A3240; padding: 5px 9px 2px; font-size: .92rem; font-weight: 700; text-decoration: line-through; text-decoration-thickness: 2px; }
+.tickets p { margin: 0; font-size: .92rem; line-height: 1.4; }
+body.px .stamp b { font-size: 2.5rem; line-height: 1; }
+body.px .stamp em { font-size: 1.8rem; line-height: 1; }
+
+/* Results */
+body.px .scene + .board { margin-top: 14px; }
+body.px .board { background: var(--night); color: var(--amber); border: 4px solid var(--amber); font-family: var(--font); text-shadow: none; padding: 12px 14px 10px; }
+body.px .board .b1 { display: flex; justify-content: space-between; gap: 8px; color: var(--ink); font-weight: 700; font-size: .88rem; opacity: 1; }
+.hardtag { background: #0A4650; color: #FFF3D6; padding: 2px 7px 0; white-space: nowrap; align-self: start; }
+body.px .board .b2 { font: 400 clamp(2.2rem, 10vw, 2.9rem)/1 var(--pixel); margin: 8px 0 6px; }
+body.px .board .b3 { font: 400 1.35rem/1.1 var(--pixel); }
+.tiles { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.tiles li { height: 46px; display: grid; place-items: center; font: 400 1.5rem/1 var(--pixel); color: #1A1426; background: #C8CDF0; border: 3px solid #1A1426; outline: 1px solid #8A8296; }
+.tiles .t-beck, .tiles .t-bonus { background: #FFC24B; } .tiles .t-operator { background: #7FD6B4; } .tiles .t-commuter { background: #F0A39A; }
+.tiles .t-miss { background: #4A3B50; color: #FFF3D6; }
+body.px .journey .train { width: 96px; top: 11px; image-rendering: pixelated; }
+body.px .endbtns button, body.px .endbtns .btn { min-height: 54px; }
+body.px .endbtns { margin-top: 0; }
+body.px .endbtns:not(.three) { grid-template-columns: 1.5fr 1fr; }
+body.px .section-title .quiet { font-family: var(--font); font-size: .88rem; }
+body.px .endbtns.three { margin-top: 14px; }
+body.px .site-foot { background: var(--night); padding-left: 0; }
+@media (min-width: 520px) { body.px #main { box-shadow: 0 0 0 4px var(--night); } }
+@media (prefers-reduced-motion: reduce) { .scene .ptrain.ride { animation: none; } }

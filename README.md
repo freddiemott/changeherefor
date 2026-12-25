@@ -14,7 +14,8 @@ A quiz game about London's stations and lines. Plain HTML, CSS and JavaScript, w
 | `assets/js/core/` | Shared code: data loading, saved progress, drawing |
 | `assets/js/modes/` | One file per game, plus `registry.js` listing them all |
 | `assets/css/site.css` | All styles |
-| `assets/fonts/` | Overpass, self-hosted (SIL Open Font Licence) |
+| `assets/fonts/` | Overpass and Jersey 10, self-hosted (SIL Open Font Licence) |
+| `assets/img/px/` | Pixel scenes for The Commute, drawn by `tools/art/art3.py` |
 | `_headers` | Cloudflare caching and security headers |
 
 ## Editing station data

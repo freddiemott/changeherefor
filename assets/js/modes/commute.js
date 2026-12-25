@@ -8,10 +8,14 @@
 // 30 seconds a question. On Q1–6 a wrong station costs 5 seconds and you try again.
 // Typing something that isn't a station costs nothing. Hints cost time too.
 // Answers are only revealed on the end screen.
+//
+// Hard mode (on by default): a station you've named for a line in Q1–4 is "punched" and can't be
+// used for that line again until the 1st of the next month. What's left is re-ranked, so the
+// quietest station you haven't used is always worth 100. Archive games are always normal mode.
 
-import { crossingLines, esc } from "../core/ui.js";
+import { isHollow, esc } from "../core/ui.js";
 import { norm } from "../core/data.js";
-import { getSetting } from "../core/settings.js";
+import { getSetting, setSetting } from "../core/settings.js";
 
 const SECONDS = 30;
 const WRONG_COST = 5;
@@ -82,6 +86,23 @@ export const lineFor = (m, chosen) => unlockedLines(liveStreak(m)).includes(chos
 const COLOURS = { central: "#DC241F", jubilee: "#A0A5A9", piccadilly: "#0019A8", bakerloo: "#B26300", "hammersmith-city": "#F4A9BE", elizabeth: "#6950A1" };
 export const routeId = id => ROUTES[id] ? id : "central";
 export const route = id => ({ id: routeId(id), stops: ROUTES[routeId(id)], colour: COLOURS[routeId(id)], hollow: routeId(id) === "elizabeth" });
+// The scene at each stop. Lower case = above ground, capital = in a tunnel.
+// c country, s suburb, t high street, o new towers, e East End, y the City, w West End.
+const SCENES = {
+  central: "ccsssssstt" + "oEEYYYYWWW",
+  jubilee: "ssssostttt" + "tTTWWWWWYY",
+  piccadilly: "csSsTTTTTT" + "TTWWWWWWWW",
+  bakerloo: "ssssostttt" + "TTTWWWWWWW",
+  elizabeth: "ccsssssstt" + "ttoEYYWWWt",
+  "hammersmith-city": "tteotttt" + "WWWWWWYYYYEE",
+};
+const AREA = { c: "country", s: "suburb", t: "high", o: "towers", e: "east", y: "city", w: "west" };
+const AREA_ALT = { country: "a country station and a church", suburb: "1930s semis with the city far off", high: "a Victorian high street",
+  towers: "new tower blocks, cranes and a stadium", east: "a pub and a street market", city: "St Paul's and glass towers", west: "a theatre and shops" };
+export const sceneFor = (t, id) => {
+  const c = SCENES[routeId(id)][stopFor(t, ROUTES[routeId(id)])], area = AREA[c.toLowerCase()], under = c !== c.toLowerCase();
+  return { area, under, img: `assets/img/px/${area}${under ? "-under" : ""}.png`, alt: `Your train ${under ? "in a tunnel under" : "passing"} ${AREA_ALT[area]}` };
+};
 const FULL_JOURNEY = 560; // points needed to reach the end of the line
 export const stopFor = (t, stops = ROUTES.central) => Math.min(stops.length - 1, Math.floor(t / FULL_JOURNEY * (stops.length - 1)));
 export const destination = (t, id) => { const s = ROUTES[routeId(id)]; return s[stopFor(t, s)]; };
@@ -107,6 +128,7 @@ export default {
     const label = `Commute #${num}`;
     if (!qs) { root.innerHTML = `<section class="panel start"><h2>No Commute for ${esc(today)}.</h2></section>`; return; }
 
+    document.body.classList.add("px");
     const saved = () => store.getMode(mode.id);
     const day = () => (saved().days ||= {})[today] ||= { answers: [], qStart: null, done: false };
     const save = fn => store.updateMode(mode.id, m => fn(m));
@@ -127,20 +149,38 @@ export default {
       }
       return busiestFirst(out);
     }
+    // Hard mode. Stations already named for this line in Q1–4 of earlier Commutes this month.
+    const isHard = () => !isArchive && !!day().hard;
+    function punchedFor(q) {
+      if (q.type !== "line" || !isHard()) return [];
+      const ids = new Set();
+      for (const [date, d] of Object.entries(saved().days || {})) {
+        if (date.slice(0, 7) !== today.slice(0, 7) || date >= today || d.archive) continue;
+        (d.answers || []).slice(0, 4).forEach((a, i) => { if (a.ok && schedule[date]?.[i]?.lines[0] === q.lines[0]) ids.add(a.station); });
+      }
+      return [...ids].map(id => byId[id]).filter(Boolean);
+    }
+    // What this player can still use, busiest first. Everything (scores, hints, end screen) ranks against this.
+    function openFor(q) {
+      const all = validFor(q), used = punchedFor(q);
+      const left = all.filter(s => !used.includes(s));
+      return left.length ? left : all;
+    }
     function score(q, st) {
       if (q.type === "unique") return { v: BONUS, p: 1 };
-      const valid = validFor(q), n = valid.length;
+      const valid = openFor(q), n = valid.length;
       const i = valid.findIndex(s => s.id === st.id);
       const p = n > 1 ? i / (n - 1) : 1;
       if ((st.limited || []).some(l => q.lines.includes(l)) || i === n - 1) return { v: V.beck, p: 1 };
       return { v: p >= .8 ? V.operator : p >= .5 ? V.commuter : p >= .2 ? V.daytripper : V.tourist, p };
     }
-    const hintTarget = q => { const v = validFor(q); return v[Math.floor((v.length - 1) / 2)]; };
+    const hintTarget = q => { const v = openFor(q); return v[Math.floor((v.length - 1) / 2)]; };
     const hintText = (q, id) => {
       const s = hintTarget(q), who = q.type === "unique" ? "The station" : "One station that counts";
       return id === "zone" ? `${who} is in ${zoneText(s.zone)}.` : `${who} starts with “${s.name[0]}”.`;
     };
-    const prompt = q => q.type === "line" ? "Name a station on this line"
+    const lineTitle = l => /line$/i.test(l.name) || l.id === "dlr" ? l.name : `${l.name} line`;
+    const prompt = q => q.type === "line" ? `Name ${/^[AEIOU]/.test(lineTitle(lineById[q.lines[0]])) ? "an" : "a"} ${lineTitle(lineById[q.lines[0]])} station`
       : q.type === "cross" ? "Name a station where these lines meet"
       : "Name the one station with exactly these lines";
     const tag = q => q.type === "line" ? "" : (q.type === "cross" && q.match === "atleast")
@@ -167,24 +207,49 @@ export default {
       const from = animateFrom == null ? at : stopFor(animateFrom, stops);
       return `<div class="journey" aria-label="Your train is at ${esc(stops[at])}">
         <div class="jtrack"><svg viewBox="0 0 700 40" preserveAspectRatio="none">${track}</svg>${dots}
-        <img class="train" src="assets/img/train.png" alt="" width="300" height="82" style="--from:${pc(from)};--to:${pc(at)};--kf:${from / (n - 1)};--kt:${at / (n - 1)}"></div>
+        <img class="train" src="assets/img/px/train.png" alt="" width="195" height="31" style="--from:${pc(from)};--to:${pc(at)};--kf:${from / (n - 1)};--kt:${at / (n - 1)}"></div>
         <div class="jlabels"><span>${esc(stops[0])}</span><b>${esc(stops[at])}</b><span>${esc(stops[n - 1])}</span></div></div>`;
+    }
+    // The picture at the top: where your train has got to. arrive = the end-screen version.
+    function scene(t, { ride = false, arrive = false } = {}) {
+      const sc = sceneFor(t, R().id), big = arrive && ["city", "west"].includes(sc.area) && sc.under;
+      const i = stopFor(t, R().stops);
+      return `<div class="scene${big ? " arrive" : sc.under ? " under" : ""}">
+        <img class="view" src="${big ? "assets/img/px/arrive.png" : sc.img}" alt="${esc(big ? "Your train at a tiled platform under the London skyline" : sc.alt)}" width="195" height="${big ? 190 : 152}">
+        <img class="ptrain${ride ? " ride" : ""}" src="assets/img/px/train.png" alt="" width="195" height="31">
+        ${arrive ? "" : `<p class="now">${i ? "Now at" : "Leaving"} <b>${esc(R().stops[i])}</b></p>`}</div>`;
     }
     const total = () => day().answers.reduce((s, a) => s + a.pts, 0);
 
     function showStart() {
-      const m = saved();
-      root.innerHTML = `<section class="panel start">
-        <h2>${label}${isArchive ? ` <span class="quiet">· from the archive</span>` : ""}</h2>
-        <p style="margin:0">Seven questions, 30 seconds each. The quieter the station you name, the more it scores, and the further your train gets from ${esc(R().stops[0])} towards ${esc(R().stops.at(-1))}. <a href="settings.html">Change line</a></p>
+      const m = saved(), stops = R().stops, live = !isArchive && m.streak && m.lastDone >= addDays(today, -1);
+      root.innerHTML = `<section class="hero">
+        <div class="hero-top">
+          <h2 class="logo">Change<br>Here For…</h2>
+          <p class="pitch">7 questions. 30 seconds each.<br>The quieter the station,<br>the further you ride.</p>
+          <button class="primary big" id="go">Catch the train</button>
+          ${isArchive ? `<p class="chipnote">Archive game: normal mode, no streak.</p>`
+            : `<button id="hard" type="button" aria-pressed="${!!getSetting("hard")}"></button><p class="chipnote" id="hardnote"></p>`}
+        </div>
+        <div class="hero-soil"><b>${label}</b><span>${live ? `${m.streak}-day streak` : "The daily London station quiz"}</span></div>
+      </section>
+      <section class="panel start">
+        <h2>How it works</h2>
+        <p style="margin:0">Your train runs from ${esc(stops[0])} towards ${esc(stops.at(-1))}. <a href="settings.html">Change line</a></p>
         <ul class="howlist"><li><b>1–4</b> Name a station on the line</li><li><b>5–6</b> Name a station where the lines meet</li><li><b>7</b> Bonus: the one station with exactly these lines. One guess.</li></ul>
         <p class="quiet" style="margin:0">Wrong station? Try again, but it costs ${WRONG_COST} seconds. Hints cost time too.</p>
-        ${!isArchive && m.streak && m.lastDone >= addDays(today, -1) ? `<p class="quiet" style="margin:0">Streak: ${m.streak} day${m.streak > 1 ? "s" : ""}</p>` : ""}
         ${getSetting("route") && getSetting("route") !== "central" && lineFor(m, getSetting("route")) === "central" ? `<p class="quiet" style="margin:0">Your streak ended, so you're back on the Central line. Build it up again to unlock the others.</p>` : ""}
-        ${isArchive ? `<p class="quiet" style="margin:0">Archive games don't count towards your streak.</p>` : ""}
-        <div class="row"><button class="primary" id="go">Start</button></div></section>`;
-      $("go").onclick = () => { save(() => { Object.assign(day(), { qStart: Date.now(), penalty: 0, guesses: [], hints: [], route: lineFor(saved(), getSetting("route")) }); }); render(); };
-      $("go").focus();
+      </section>`;
+      const drawHard = () => {
+        const on = !!getSetting("hard"), b = $("hard");
+        if (!b) return;
+        b.textContent = `Hard mode: ${on ? "on" : "off"}`; b.setAttribute("aria-pressed", on); b.classList.toggle("on", on);
+        $("hardnote").textContent = on ? "Used stations stay used until the 1st." : "Use any station, as often as you like.";
+      };
+      drawHard();
+      if ($("hard")) $("hard").onclick = () => { setSetting("hard", !getSetting("hard")); drawHard(); };
+      $("go").onclick = () => { save(() => { Object.assign(day(), { qStart: Date.now(), penalty: 0, guesses: [], hints: [], hard: !isArchive && !!getSetting("hard"), route: lineFor(saved(), getSetting("route")) }); }); scrollTo(0, 0); render(); };
+      $("go").focus({ preventScroll: true });
     }
 
     function showQuestion() {
@@ -193,12 +258,12 @@ export default {
       const lines = sortLines(q.lines).map(id => lineById[id]);
       const hintBtns = HINTS.map(h => `<button type="button" data-hint="${h.id}" ${(d.hints || []).includes(h.id) ? "disabled" : ""}>${h.label} <span class="cost">−${h.cost}s</span></button>`).join("");
       root.innerHTML = `
-        <div class="dhead"><span>${label}</span><span>Question <b>${qi + 1}</b> of 7</span><span><b id="tot">${total()}</b> pts</span></div>
-        ${journeyStrip(total())}
+        <div class="dhead"><span>Question <b>${qi + 1}</b> of 7</span><span><b id="tot">${total()}</b> pts</span></div>
+        ${scene(total())}
         <section class="panel dq">
-          <p class="dprompt">${prompt(q)}</p>${tag(q)}
-          <div class="tile">${crossingLines(lines, { more: q.type === "cross" && q.match === "atleast" })}</div>
           <div class="tbar"><i id="tbar"></i></div>
+          <p class="dprompt">${prompt(q)}</p>${tag(q)}
+          <div class="lbars">${lines.map(l => `<div><i class="${isHollow(l) ? "hollow" : ""}" style="--c:${l.colour}"></i>${lines.length > 1 ? `<span>${esc(l.name)}</span>` : ""}</div>`).join("")}</div>
           <form class="guess" id="form" autocomplete="off">
             <input type="text" id="guess" list="station-list" placeholder="Type a station" aria-label="Your answer" enterkeyhint="go">
             <button class="primary" type="submit">Go</button>
@@ -207,6 +272,7 @@ export default {
           <div class="hintrow"><span class="quiet">Hints</span>${hintBtns}</div>
           <p class="hinttext" id="hinttext">${(d.hints || []).map(h => esc(hintText(q, h))).join(" ")}</p>
           <p class="tried" id="tried">${triedList(d)}</p>
+          ${tickets(q)}
         </section>
         <datalist id="station-list">${[...new Set(stations.map(s => s.name))].sort().map(n => `<option value="${esc(n)}">`).join("")}</datalist>`;
       $("form").onsubmit = e => { e.preventDefault(); guess($("guess").value); };
@@ -219,6 +285,15 @@ export default {
         if (left <= 0) answer(null);
       };
       tick(); timer = setInterval(tick, 100);
+    }
+
+    function tickets(q) {
+      if (q.type !== "line" || !isHard()) return "";
+      const used = punchedFor(q);
+      if (!used.length) return "";
+      return `<div class="tickets"><h3><img src="assets/img/px/mouse.png" alt="" width="20" height="20">Tickets already punched</h3>
+        <ul>${used.map(s => `<li>${esc(fullName(s))}</li>`).join("")}</ul>
+        <p>You've used these on this line this month. The quietest one you have left is worth 100.</p></div>`;
     }
 
     const triedList = d => (d.guesses || []).length
@@ -249,9 +324,14 @@ export default {
         return shake();
       }
       const d = day(), q = qs[d.answers.length];
-      const valid = new Set(validFor(q).map(s => s.id));
+      const valid = new Set(openFor(q).map(s => s.id));
       const hit = matches.find(s => valid.has(s.id));
       if (hit) return answer(hit);
+      const used = punchedFor(q).find(s => matches.includes(s));
+      if (used) {
+        $("fb").className = "fb bad"; $("fb").textContent = `${fullName(used)} is already punched. No time lost, try another.`;
+        return shake();
+      }
       const st = matches[0];
       if (q.type === "unique") { save(() => { d.guesses = [...(d.guesses || []), st.id]; }); return answer(null, "wrong"); }
       if ((d.guesses || []).includes(st.id)) {
@@ -280,15 +360,16 @@ export default {
       root.querySelector(".dq").innerHTML = `
         <div class="stamp v-${v.id}">${badge(v, "big")}<b>${v.name}</b>${v.pts ? `<em>+${v.pts}</em>` : ""}</div>
         <p class="dverdict">${msg}</p>
-        <div class="row"><button class="primary" id="next">${qi === 6 ? "See where you got to" : "Next question"}</button></div>`;
-      root.querySelector(".journey").outerHTML = journeyStrip(total(), before);
+        <div class="row"><button class="primary big" id="next">${qi === 6 ? "See where you got to" : "Next question"}</button></div>`;
+      root.querySelector(".scene").outerHTML = scene(total(), { ride: stopFor(total(), R().stops) !== stopFor(before, R().stops) });
+      scrollTo(0, 0);
       countUp($("tot"), before, total());
       if (getSetting("vibrate") && v.pts >= 80 && navigator.vibrate) navigator.vibrate(v.pts === 100 ? [30, 40, 60] : 30);
       $("next").onclick = () => {
         if (qi === 6) finishDay(); else save(() => Object.assign(day(), { qStart: Date.now(), penalty: 0, guesses: [], hints: [] }));
         render();
       };
-      $("next").focus();
+      $("next").focus({ preventScroll: true });
     }
 
     function countUp(el, from, to) {
@@ -304,7 +385,8 @@ export default {
         d.total = d.answers.reduce((s, a) => s + a.pts, 0);
         if (isArchive) { d.archive = true; return; }
         // Anonymous result for the daily stats: the day, score and stations named. Nothing about the player.
-        if (!d.sent) {
+        // Only the live site sends results, so test copies don't muddy the real stats.
+        if (!d.sent && /(^|\.)changeherefor\.com$/.test(location.hostname)) {
           d.sent = true;
           fetch("/api/result", { method: "POST", headers: { "content-type": "application/json" }, keepalive: true,
             body: JSON.stringify({ day: today, total: d.total, answers: d.answers.map(a => a.station), verdicts: d.answers.map(a => a.verdict) }) })
@@ -322,7 +404,7 @@ export default {
     function shareText() {
       const d = day(), t = total();
       const marks = d.answers.map(a => verdict(a.verdict).emoji).join("");
-      return `Change Here For… ${label}\n${marks}\n${rankFor(t)} · ${t} pts\nReached ${destination(t, R().id)} (${stopLabel(t, R().id)}) on the ${fullLine(R().id)}\nchangeherefor.com`;
+      return `Change Here For… ${label}${d.hard ? " · Hard mode on" : ""}\n${marks}\n${rankFor(t)} · ${t} pts\nReached ${destination(t, R().id)} (${stopLabel(t, R().id)}) on the ${fullLine(R().id)}\nchangeherefor.com`;
     }
 
     // ---------- the commute log: one column per question, quieter answers sit lower ----------
@@ -382,12 +464,12 @@ export default {
       const dest = destination(t, R().id);
       const rows = d.answers.map((a, i) => {
         const q = qs[i], v = verdict(a.verdict), st = a.station && byId[a.station];
-        const valid = validFor(q);
+        const valid = openFor(q), gone = punchedFor(q).length;
         const chips = sortLines(q.lines).map(id => `<span class="sw${lineById[id].type !== "underground" ? " hollow" : ""}" style="--c:${lineById[id].colour};background:${lineById[id].colour}"></span>`).join("");
         const tried = (a.guesses || []).map(id => `<s>${esc(fullName(byId[id]))}</s>`).join(" ");
         const reveal = q.type === "unique"
           ? `The answer: <b>${esc(fullName(valid[0]))}</b>`
-          : `${valid.length} stations counted. Busiest: <b>${esc(fullName(valid[0]))}</b>. Quietest: <b>${esc(fullName(valid[valid.length - 1]))}</b>.`;
+          : `${valid.length} stations ${gone ? `left to you (${gone} already punched)` : "counted"}. Busiest: <b>${esc(fullName(valid[0]))}</b>. Quietest: <b>${esc(fullName(valid[valid.length - 1]))}</b>.`;
         return `<li><details><summary>
             <span class="qi">${i + 1}</span>
             <span class="qa"><span class="qp">${chips} ${prompt(q)}</span>
@@ -397,22 +479,25 @@ export default {
       }).join("");
       const key = VERDICTS.slice().reverse().map(v => `<li>${badge(v)}<b>${v.name}</b><em>${v.pts}</em></li>`).join("");
       root.innerHTML = `
+        <div class="dhead"><span>${esc(label)}</span><span><b>${t}</b> pts</span></div>
+        ${scene(t, { arrive: true, ride: true })}
         <section class="board" aria-label="Departure board">
-          <p class="b1">${esc(label)} · This train terminates at</p>
+          <p class="b1"><span>This train terminates at</span>${d.hard ? `<span class="hardtag">Hard mode</span>` : ""}</p>
           <p class="b2">${esc(dest)}</p>
           <p class="b3">${esc(rankFor(t))} · ${t} pts · ${stopLabel(t, R().id)}</p>
         </section>
+        <ol class="tiles" aria-label="Points for each question">${d.answers.map(a => `<li class="t-${a.verdict}">${a.pts}</li>`).join("")}</ol>
+        <div class="endbtns">
+          <button class="primary" id="share">Share your ride</button>
+          <button id="copy">Copy result</button>
+        </div>
+        <p class="fb" id="sharefb" aria-live="polite"></p>
+        ${unlockNote(m)}
         ${journeyStrip(t)}
         <h2 class="section-title">Commute log <span class="quiet">quieter = lower</span></h2>
         <div class="panel">${commuteLog(d.answers)}</div>
         <h2 class="section-title">Your answers <span class="quiet">tap one for the answers</span></h2>
         <ol class="catch">${rows}</ol>
-        <div class="endbtns">
-          <button class="primary" id="share">Share</button>
-          <button id="copy">Copy result</button>
-        </div>
-        <p class="fb" id="sharefb"></p>
-        ${unlockNote(m)}
         <p class="quiet">${isArchive ? "Archive game: doesn't count towards your streak." : `Streak: ${m.streak || 1} · Best streak: ${m.bestStreak || 1} · Next Commute at midnight`}</p>
         <div class="endbtns three"><a class="btn" href="archive.html">Archive</a><a class="btn" href="logbook.html">Logbook</a><a class="btn" href="play.html?mode=which-station">Practice</a></div>
         ${routeNudge(d.answers)}
