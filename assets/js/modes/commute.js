@@ -1,7 +1,9 @@
 // The Commute — seven questions a day, the same for everyone, reset at midnight UK time.
 //
 // Q1–4  "Name a station on this line"            rarer (quieter) answers score more
-// Q5–6  "Name a station where these lines meet"   rarer answers score more
+// Q5    "Name a station where these lines meet"   rarer answers score more
+// Q6    from 1 Jan 2027: "Name a station on either line" (two lines that never meet) or
+//       "Name any station in Zone N"; before that, another where-they-meet question
 // Q7    "Name the one station with exactly these lines"   bonus, one guess, right or wrong
 //
 // Rarity: valid answers are ranked by 2025 entries + exits (TfL). Quieter = rarer.
@@ -142,6 +144,8 @@ export default {
       const L = q.lines;
       let out;
       if (q.type === "line") out = stations.filter(s => s.lines.includes(L[0]));
+      else if (q.type === "either") out = stations.filter(s => L.some(l => s.lines.includes(l)));
+      else if (q.type === "zone") out = stations.filter(s => s.zone.split("/").includes(q.zone));
       else {
         const has = s => L.every(l => s.lines.includes(l));
         out = q.type === "cross" && q.match === "atleast" ? stations.filter(has)
@@ -181,9 +185,12 @@ export default {
     };
     const lineTitle = l => /line$/i.test(l.name) || l.id === "dlr" ? l.name : `${l.name} line`;
     const prompt = q => q.type === "line" ? `Name ${/^[AEIOU]/.test(lineTitle(lineById[q.lines[0]])) ? "an" : "a"} ${lineTitle(lineById[q.lines[0]])} station`
+      : q.type === "either" ? "Name a station on either line"
+      : q.type === "zone" ? `Name any station in Zone ${q.zone}`
       : q.type === "cross" ? "Name a station where these lines meet"
       : "Name the one station with exactly these lines";
-    const tag = q => q.type === "line" ? "" : (q.type === "cross" && q.match === "atleast")
+    const tag = q => q.type === "line" || q.type === "zone" ? ""
+      : q.type === "either" ? `<span class="dtag only">These lines never meet</span>` : (q.type === "cross" && q.match === "atleast")
       ? `<span class="dtag more">These lines and maybe more</span>` : `<span class="dtag only">These lines only</span>`;
     const timeLeft = d => SECONDS - (Date.now() - d.qStart) / 1000 - (d.penalty || 0);
 
@@ -236,7 +243,7 @@ export default {
       <section class="panel start">
         <h2>How it works</h2>
         <p style="margin:0">Your train runs from ${esc(stops[0])} towards ${esc(stops.at(-1))}. <a href="settings.html">Change line</a></p>
-        <ul class="howlist"><li><b>1–4</b> Name a station on the line</li><li><b>5–6</b> Name a station where the lines meet</li><li><b>7</b> Bonus: the one station with exactly these lines. One guess.</li></ul>
+        <ul class="howlist"><li><b>1–4</b> Name a station on the line</li>${qs[5].type === "cross" ? "<li><b>5–6</b> Name a station where the lines meet</li>" : "<li><b>5</b> Name a station where the lines meet</li><li><b>6</b> Two lines that never meet, or a whole zone</li>"}<li><b>7</b> Bonus: the one station with exactly these lines. One guess.</li></ul>
         <p class="quiet" style="margin:0">Wrong station? Try again, but it costs ${WRONG_COST} seconds. Hints cost time too.</p>
         ${getSetting("route") && getSetting("route") !== "central" && lineFor(m, getSetting("route")) === "central" ? `<p class="quiet" style="margin:0">Your streak ended, so you're back on the Central line. Build it up again to unlock the others.</p>` : ""}
       </section>`;
@@ -256,14 +263,14 @@ export default {
       const d = day(), qi = d.answers.length, q = qs[qi];
       if (!d.qStart) save(() => Object.assign(d, { qStart: Date.now(), penalty: 0, guesses: [], hints: [] }));
       const lines = sortLines(q.lines).map(id => lineById[id]);
-      const hintBtns = HINTS.map(h => `<button type="button" data-hint="${h.id}" ${(d.hints || []).includes(h.id) ? "disabled" : ""}>${h.label} <span class="cost">−${h.cost}s</span></button>`).join("");
+      const hintBtns = HINTS.filter(h => !(q.type === "zone" && h.id === "zone")).map(h => `<button type="button" data-hint="${h.id}" ${(d.hints || []).includes(h.id) ? "disabled" : ""}>${h.label} <span class="cost">−${h.cost}s</span></button>`).join("");
       root.innerHTML = `
         <div class="dhead"><span>Question <b>${qi + 1}</b> of 7</span><span><b id="tot">${total()}</b> pts</span></div>
         ${scene(total(), { typing: true })}
         <section class="panel dq">
           <div class="tbar"><i id="tbar"></i></div>
           <p class="dprompt">${prompt(q)}</p>${tag(q)}
-          <div class="lbars">${lines.map(l => `<div><i class="${isHollow(l) ? "hollow" : ""}" style="--c:${l.colour}"></i>${lines.length > 1 ? `<span>${esc(l.name)}</span>` : ""}</div>`).join("")}</div>
+          <div class="lbars">${q.type === "zone" ? `<p class="zoneband">Zone ${q.zone}<small>Any line. Stations on the edge of the zone count.</small></p>` : ""}${lines.map(l => `<div><i class="${isHollow(l) ? "hollow" : ""}" style="--c:${l.colour}"></i>${lines.length > 1 ? `<span>${esc(l.name)}</span>` : ""}</div>`).join("")}</div>
           <form class="guess" id="form" autocomplete="off">
             <input type="text" id="guess" ${ANSWER_BOX} placeholder="Type a station" aria-label="Your answer">
             <button class="primary" type="submit">Go</button>
@@ -428,6 +435,7 @@ export default {
       answers.forEach((a, i) => {
         const q = qs[i], x = colX(i), cols = sortLines(q.lines).map(id => lineById[id]);
         const yy = a.ok ? y(a.p ?? 1, a.verdict) : top;
+        if (!cols.length) out += `<line x1="${x}" x2="${x}" y1="${top - 22}" y2="${yy}" stroke="#9AA3AC" stroke-width="10" stroke-dasharray="8 5"/>`;
         const wide = cols.length > 1, off = (cols.length - 1) * 4.5;
         cols.forEach((l, k) => {
           const lx = x - off + k * 9;
