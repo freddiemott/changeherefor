@@ -1,8 +1,11 @@
 // changeherefor.com Worker. Static files are served by Cloudflare's asset layer;
-// this only handles /api/*. Anonymous Commute results go into D1 (binding DB).
+// this only handles /api/*. Anonymous Commute results and player feedback go into D1 (binding DB).
 //
 //   POST /api/result   { day, total, answers: [stationId|null x7], verdicts: [id x7] }
 //   GET  /api/stats?key=...&day=YYYY-MM-DD   plays, scores and top answers (key = STATS_KEY secret)
+//   POST /api/feedback         { text, page }
+//   GET  /api/feedback?key=... latest messages (key = STATS_KEY)
+//   POST /api/feedback/delete  { key, id }
 //
 // Nothing about the player is stored: no IP, no ID, no cookies.
 
@@ -12,6 +15,9 @@ const init = env => ready ||= env.DB.batch([
     id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT NOT NULL, total INTEGER NOT NULL,
     answers TEXT NOT NULL, verdicts TEXT NOT NULL, created TEXT NOT NULL DEFAULT (datetime('now')))`),
   env.DB.prepare("CREATE INDEX IF NOT EXISTS results_day ON results(day)"),
+  env.DB.prepare(`CREATE TABLE IF NOT EXISTS feedback (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, text TEXT NOT NULL, page TEXT NOT NULL,
+    created TEXT NOT NULL DEFAULT (datetime('now')))`),
 ]).catch(e => { ready = null; throw e; });
 
 const ukDate = (d = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(d);
@@ -57,12 +63,48 @@ async function getStats(url, env) {
   return json({ day, plays: rows.length, buckets, answers: answers.map(top), verdicts, days });
 }
 
+// Feedback is open to anyone and we keep no IPs, so spam is held off with a hidden form field,
+// a same-site check, a length limit and a daily cap for the whole site.
+const FEEDBACK_MAX = 500, FEEDBACK_PER_DAY = 200;
+async function postFeedback(request, env, url) {
+  if (request.headers.get("origin") !== url.origin) return json({ error: "not allowed" }, 403);
+  let b;
+  try { b = await request.json(); } catch { return json({ error: "bad json" }, 400); }
+  const text = typeof b?.text === "string" ? b.text.trim() : "";
+  if (!text || text.length > FEEDBACK_MAX) return json({ error: "bad text" }, 400);
+  if (b.website) return json({ ok: true }); // the hidden field: only bots fill it in
+  const page = typeof b.page === "string" && /^[\w #-]{1,40}$/.test(b.page) ? b.page : "";
+  await init(env);
+  const { n } = await env.DB.prepare("SELECT COUNT(*) AS n FROM feedback WHERE created > datetime('now', '-1 day')").first();
+  if (n >= FEEDBACK_PER_DAY) return json({ error: "too many today" }, 429);
+  await env.DB.prepare("INSERT INTO feedback (text, page) VALUES (?, ?)").bind(text, page).run();
+  return json({ ok: true });
+}
+const allowed = (key, env) => !!env.STATS_KEY && key === env.STATS_KEY;
+async function getFeedback(url, env) {
+  if (!allowed(url.searchParams.get("key"), env)) return json({ error: "not allowed" }, 403);
+  await init(env);
+  return json({ feedback: (await env.DB.prepare("SELECT id, text, page, created FROM feedback ORDER BY id DESC LIMIT 200").all()).results });
+}
+async function deleteFeedback(request, env) {
+  let b;
+  try { b = await request.json(); } catch { return json({ error: "bad json" }, 400); }
+  if (!allowed(b?.key, env)) return json({ error: "not allowed" }, 403);
+  if (!Number.isInteger(b.id)) return json({ error: "bad id" }, 400);
+  await init(env);
+  await env.DB.prepare("DELETE FROM feedback WHERE id = ?").bind(b.id).run();
+  return json({ ok: true });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     try {
       if (url.pathname === "/api/result" && request.method === "POST") return await postResult(request, env);
       if (url.pathname === "/api/stats" && request.method === "GET") return await getStats(url, env);
+      if (url.pathname === "/api/feedback" && request.method === "POST") return await postFeedback(request, env, url);
+      if (url.pathname === "/api/feedback" && request.method === "GET") return await getFeedback(url, env);
+      if (url.pathname === "/api/feedback/delete" && request.method === "POST") return await deleteFeedback(request, env);
       if (url.pathname.startsWith("/api/")) return json({ error: "not found" }, 404);
     } catch (e) {
       console.error(e);

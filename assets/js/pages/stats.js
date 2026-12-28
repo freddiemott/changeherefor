@@ -18,12 +18,16 @@ async function show(day) {
   ]);
   if (res.status === 403) { root.innerHTML = `<p>Wrong key.</p>`; try { localStorage.removeItem(K); } catch {} return; }
   if (!res.ok) { root.innerHTML = `<p>Couldn't load the stats (${res.status}).</p>`; return; }
+  const fb = await fetch(`/api/feedback?key=${encodeURIComponent(key)}`).then(r => r.ok ? r.json() : null).catch(() => null);
   const s = await res.json(), { byId, fullName, lineById, sortLines } = data;
   const qs = sched.days[s.day] || [];
   const maxB = Math.max(1, ...s.buckets);
-  const prompt = q => !q ? "" : q.type === "line" ? "Station on" : q.type === "cross" ? (q.match === "atleast" ? "Station where these meet (+more)" : "Station with only") : "Unique bonus:";
+  const prompt = q => !q ? "" : q.type === "line" ? "Station on" : q.type === "cross" ? (q.match === "atleast" ? "Station where these meet (+more)" : "Station with only") : q.type === "either" ? "Station on either (never meet):" : q.type === "zone" ? `Any station in Zone ${q.zone}` : "Unique bonus:";
   const lines = q => q ? sortLines(q.lines).map(id => lineById[id].name).join(" + ") : "";
   root.innerHTML = `
+    <h2 class="section-title">Feedback${fb ? ` <span class="quiet">${fb.feedback.length}${fb.feedback.length === 200 ? "+" : ""}</span>` : ""}</h2>
+    ${!fb ? `<p class="quiet">Couldn't load the feedback.</p>` : fb.feedback.length ? `<ul class="fblist">${fb.feedback.map(m => `<li><p>${esc(m.text)}</p>
+      <div><span class="quiet">${new Date(m.created.replace(" ", "T") + "Z").toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}${m.page ? ` · ${esc(m.page)}` : ""}</span><button type="button" data-del="${m.id}">Delete</button></div></li>`).join("")}</ul>` : `<p class="quiet">Nothing yet.</p>`}
     <h2 class="section-title">By day</h2>
     <ol class="archive">${s.days.map(d => `<li><a href="#" data-day="${d.day}"><span class="an">#${dayNumber(d.day)}</span>
       <span>${d.day}${d.day === s.day ? " ◀" : ""}</span><span class="as"><b>${d.plays} plays</b> · avg ${d.avg} · best ${d.best}</span></a></li>`).join("") || "<li>No results yet.</li>"}</ol>
@@ -33,6 +37,11 @@ async function show(day) {
       <h3 class="section-title">Q${i + 1}. ${esc(prompt(qs[i]))} ${esc(lines(qs[i]))}</h3>
       <p class="quiet">${Object.entries(s.verdicts[i]).sort((a, b) => b[1] - a[1]).map(([v, n]) => `${verdict(v).emoji} ${verdict(v).name} ${n}`).join(" · ")}</p>
       <ul class="tierkey">${list.map(([id, n]) => `<li><span></span><b>${id === "(none)" ? "No answer" : esc(byId[id] ? fullName(byId[id]) : id)}</b><em>${n} (${Math.round(n / s.plays * 100)}%)</em></li>`).join("")}</ul>`).join("")}`;
+  root.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => {
+    if (!confirm("Delete this message?")) return;
+    const r = await fetch("/api/feedback/delete", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key, id: +b.dataset.del }) }).catch(() => null);
+    if (r?.ok) b.closest("li").remove(); else alert("Couldn't delete that. Try again.");
+  });
   root.querySelectorAll("[data-day]").forEach(a => a.onclick = e => { e.preventDefault(); show(a.dataset.day); });
 }
 show();

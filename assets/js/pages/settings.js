@@ -26,7 +26,7 @@ f.innerHTML = `
     <label><input type="checkbox" name="vibrate" ${getSetting("vibrate") ? "checked" : ""}> Vibration (Android only: iPhones don't let websites vibrate)</label>
   </fieldset>
   <fieldset><legend>Your progress</legend>
-    <p class="quiet">Your games, streak and stats are saved in this browser only. Nothing is sent anywhere.</p>
+    <p class="quiet">Your games, streak and stats are saved in this browser. When you finish a Commute, an anonymous copy of the result is sent for the daily stats. <a href="privacy.html">Privacy</a></p>
     <button type="button" id="reset">Delete my progress</button>
   </fieldset>`;
 f.onchange = e => {

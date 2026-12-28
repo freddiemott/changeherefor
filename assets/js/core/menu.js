@@ -12,6 +12,7 @@ const ITEMS = [
   ["suburb", "How to play", "how-to-play.html"],
   ["towers", "Settings", "settings.html"],
   ["west-under", "About", "about.html"],
+  ["suburb-under", "Feedback", "feedback.html"],
 ];
 
 const btn = document.getElementById("menu-btn");

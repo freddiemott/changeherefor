@@ -540,3 +540,20 @@ body.px .spk { width: 44px; height: 44px; min-height: 0; padding: 8px; border: 0
 .dhead > span:first-child { margin-right: auto; }
 .hero-spk { position: absolute; right: 12px; top: 6px; }
 body.px .hero-spk .spk { background: #FFF3D6; border: 3px solid #1A1426; width: 46px; height: 46px; padding: 6px; }
+
+/* Feedback */
+.fbform { display: grid; gap: 10px; margin-top: 18px; }
+.fbform label { font: 400 1.5rem/1 var(--pixel); }
+.fbform textarea { width: 100%; font: 700 1.05rem/1.4 var(--font); padding: 12px; border: 3px solid var(--night); border-radius: 0; outline: 2px solid #FFF3D6; background: #FFF3D6; color: var(--night); resize: vertical; }
+.fbform textarea:focus { outline: 3px solid var(--amber); }
+.fbform textarea::placeholder { color: #6B5A63; opacity: 1; }
+.fbform p { margin: 0; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.fbdone { display: flex; gap: 14px; align-items: center; padding: 14px; }
+.fbdone img { width: 64px; height: 64px; image-rendering: pixelated; }
+.fblink { display: flex; justify-content: center; margin-top: 12px; }
+.fblist { list-style: none; margin: 0; padding: 0; }
+.fblist li { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.fblist p { margin: 0 0 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fblist div { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.fblist button { min-height: 36px; padding: 4px 12px; font-size: .85rem; }
