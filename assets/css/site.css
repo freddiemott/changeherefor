@@ -386,8 +386,9 @@ body.px :focus-visible { outline-color: var(--amber); border-radius: 0; }
 .hero .logo { font-size: clamp(68px, 21.5vw, 98px) !important; line-height: .74 !important; color: #A8283A;
   text-shadow: 3px 3px 0 #FFF3D6, -3px -3px 0 #FFF3D6, 3px -3px 0 #FFF3D6, -3px 3px 0 #FFF3D6, 0 3px 0 #FFF3D6, 0 -3px 0 #FFF3D6, 3px 0 0 #FFF3D6, -3px 0 0 #FFF3D6, 6px 6px 0 #1A1426; }
 .hero .pitch { margin: 8px 0 0; font-size: 1.12rem; line-height: 1.32; font-weight: 800; }
-.hero #hard { font-family: var(--pixel); font-weight: 400; font-size: 1.45rem; line-height: 1; min-height: 50px; border: 4px solid #1A1426; background: #D8DCDC; color: #1A1426; }
-.hero #hard.on { background: #0A4650; color: #FFF3D6; }
+.hero .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.hero .modes button { font-family: var(--pixel); font-weight: 400; font-size: 1.45rem; line-height: 1; min-height: 50px; border: 4px solid #1A1426; background: #D8DCDC; color: #1A1426; }
+.hero .modes button.on { background: #0A4650; color: #FFF3D6; }
 .hero button { box-shadow: 0 4px 0 #1A1426; }
 .hero .chipnote { margin: -2px auto 0; font-size: .9rem; font-weight: 700; background: #FFF3D6; color: #1A1426; padding: 5px 10px 2px; }
 .hero-soil { position: absolute; left: 16px; bottom: calc(min(100vw, 468px) * .14); width: 46%; display: grid; color: #FFC24B; font-weight: 700; font-size: .95rem; line-height: 1.25; }
@@ -472,3 +473,15 @@ body.px .site-foot { background: var(--night); padding-left: 0; }
 
 .zoneband { flex: 1; margin: 0; padding: 10px 14px 8px; background: #FFF3D6; color: #1A1426; font: 400 1.9rem/1 var(--pixel, var(--font)); }
 .zoneband small { display: block; margin-top: 6px; font: 700 .85rem/1.3 var(--font); }
+
+/* End screen: best find and the perfect score */
+.find { display: flex; align-items: center; gap: 12px; margin: 14px 0; padding: 10px 14px; background: var(--surface); border: 4px solid var(--night); outline: 1px solid #8A8296; }
+.find .badge { width: 48px; height: 48px; image-rendering: pixelated; flex: none; }
+.find span { flex: 1; font-size: .9rem; line-height: 1.2; }
+.find b { display: block; font: 400 1.7rem/1.05 var(--pixel); }
+.find em { font: 400 1.7rem/1 var(--pixel); font-style: normal; }
+body.px .board.perfect { background: var(--amber); color: var(--night); border-color: var(--night); outline: 4px solid var(--amber); animation: glow 1.4s steps(2) 6; }
+body.px .board.perfect .b1 { color: inherit; }
+.unlock button { display: block; margin-top: 10px; }
+@keyframes glow { 50% { background: #FFF3D6; } }
+@media (prefers-reduced-motion: reduce) { body.px .board.perfect { animation: none; } }

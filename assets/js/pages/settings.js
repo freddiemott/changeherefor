@@ -17,11 +17,12 @@ f.innerHTML = `
     ${UNLOCK_ORDER.map((id, i) => { const r = route(id), ok = open.includes(id);
       return `<label class="routeopt${ok ? "" : " locked"}"><input type="radio" name="route" value="${id}" ${id === current ? "checked" : ""} ${ok ? "" : "disabled"}>
         <span class="sw${r.hollow ? " hollow" : ""}" style="--c:${r.colour};background:${r.colour}"></span>
-        <span><b>${LINE_NAMES[id]}</b><br><span class="quiet">${ok ? `${r.stops[0]} → ${r.stops.at(-1)}` : `🔒 Unlocks at a ${i + 1}-day streak`}</span></span></label>`; }).join("")}
+        <span><b>${LINE_NAMES[id]}</b><br><span class="quiet">${ok ? `${r.stops[0]} → ${r.stops.at(-2)}` : `🔒 Unlocks at a ${i + 1}-day streak`}</span></span></label>`; }).join("")}
   </fieldset>
-  <fieldset><legend>Hard mode</legend>
-    <label><input type="checkbox" name="hard" ${getSetting("hard") ? "checked" : ""}> Punch my tickets</label>
-    <p class="quiet">On questions 1–4, you can't use a station on the same line twice in a month. The quietest one you have left is always worth 100. Changes apply from your next Commute.</p>
+  <fieldset><legend>Mode</legend>
+    ${[["easy", "Easy", "40 seconds a question. No time penalties, and hints are free."], ["hard", "Hard", "30 seconds a question. Wrong stations cost 5 seconds and hints cost time. On questions 1–4 you can't use a station on the same line twice in a month, but the quietest one you have left is always worth 100."]].map(([v, l, t]) =>
+      `<label class="routeopt"><input type="radio" name="mode" value="${v}" ${getSetting("mode") === v ? "checked" : ""}><span><b>${l}</b><br><span class="quiet">${t}</span></span></label>`).join("")}
+    <p class="quiet">Changes apply from your next Commute.</p>
   </fieldset>
   <fieldset><legend>Feedback</legend>
     <label><input type="checkbox" name="vibrate" ${getSetting("vibrate") ? "checked" : ""}> Vibrate on great answers and wrong guesses (Android only)</label>
@@ -33,7 +34,7 @@ f.innerHTML = `
 f.onchange = e => {
   if (e.target.name === "theme") setSetting("theme", e.target.value);
   if (e.target.name === "route") setSetting("route", e.target.value);
-  if (e.target.name === "hard") setSetting("hard", e.target.checked);
+  if (e.target.name === "mode") setSetting("mode", e.target.value);
   if (e.target.name === "vibrate") setSetting("vibrate", e.target.checked);
 };
 document.getElementById("reset").onclick = () => {

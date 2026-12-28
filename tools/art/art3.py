@@ -167,6 +167,34 @@ def arrive():
     for x in range(0,W,6): d.line([x,144,x,186],fill=H('#d8c8b8'))
     rect(d,0,149,W,152,'#0f6b6b');rect(d,0,144,W,145,'#ffd77a');rect(d,0,185,W,189,'#8a8296');rect(d,0,185,W,185,'#ffc24b')
     hole(im,d,150,139);return im
+def arrive_gold():
+    """The arrival at night, in gold, with fireworks. Only shown for a perfect 700."""
+    im=arrive();p=im.load()
+    night=['#140f2e','#1a1426','#2c1a4a','#4a2560'];gold=['#5a3410','#8a5a1c','#d89a2c','#ffc24b','#ffe9a8']
+    # Flood the daytime sky from the top so buildings, which are gilded instead, keep their edges.
+    SKY={H(c) for c in ('#4f9cc8','#78b8d8','#a0d0e0','#c8e4e4','#fff3d6')}   # the day sky and its cloud
+    top=lambda c:c in SKY
+    seen=set();q=[(x,0) for x in range(W)]
+    while q:
+        x,y=q.pop()
+        if (x,y) in seen or not(0<=x<W and 0<=y<110) or not top(p[x,y]): continue
+        seen.add((x,y));q+=[(x+1,y),(x-1,y),(x,y+1),(x,y-1)]
+    for y in range(114):
+        for x in range(W):
+            if (x,y) in seen: t=y/110*3;i=min(2,int(t));p[x,y]=H(night[i+1] if (t-i)*16>B[y%4][x%4]+.5 else night[i])
+            else:
+                c=p[x,y];l=(c[0]*3+c[1]*6+c[2])/2550*4;i=min(3,int(l));p[x,y]=H(gold[i+1] if l-i>.5 else gold[i])
+    R=random.Random(7);import math
+    for _ in range(34):
+        x,y=R.randrange(W),R.randrange(70)
+        if (x,y) in seen: p[x,y]=H('#fff3d6')
+    for cx,cy,r,c in((62,24,17,'#ff7d8e'),(97,17,13,'#ffd77a'),(142,30,18,'#7fd6b4'),(24,58,9,'#ffd77a')):
+        for k in range(14):
+            a=k*math.tau/14
+            for d_ in range(3,r+1,2):
+                x,y=round(cx+math.cos(a)*d_),round(cy+math.sin(a)*d_+(d_/r)**2*2)
+                if (x,y) in seen: p[x,y]=H('#ffffff' if d_>=r-1 else c)
+    return im
 def home():
     im=start('day');return im
 if __name__=='__main__':
@@ -174,5 +202,5 @@ if __name__=='__main__':
     o=sys.argv[1];os.makedirs(o,exist_ok=True)
     for k in('country','suburb','high','towers','east'): scene(k,False).save(f'{o}/{k}.png')
     for k in('suburb','high','east','city','west'): scene(k,True).save(f'{o}/{k}-under.png')
-    spritetrain().save(f'{o}/train.png');arrive().save(f'{o}/arrive.png');home().save(f'{o}/start.png')
+    spritetrain().save(f'{o}/train.png');arrive().save(f'{o}/arrive.png');arrive_gold().save(f'{o}/arrive-gold.png');home().save(f'{o}/start.png')
     m=Image.new('RGBA',(20,20));[m.putpixel((i,j),H(MP[c])+(255,)) for j,r in enumerate(MOUSE) for i,c in enumerate(r) if c in MP];m.save(f'{o}/mouse.png')
