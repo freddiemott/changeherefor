@@ -24,6 +24,11 @@ const MODES = {
   easy: { name: "Easy", seconds: 40, wrong: 0, hintsCost: false, note: "40 seconds each. No penalties, free hints." },
   hard: { name: "Hard", seconds: 30, wrong: 5, hintsCost: true, note: "30 seconds each. Mistakes and hints cost time. Used stations stay used until the 1st." },
 };
+// Shown on the end screen; how-to-play.html has the same text.
+const BECK = `<p>Harry Beck (1902–1974) designed the diagram that London's network map is still based on.</p>
+<p>He was a draughtsman who drew electrical circuits for the Underground. In 1931, while out of work, he tried drawing the railway the same way: straight lines, neat angles and evenly spaced stops. His thinking was that passengers need to know where to change, not how far they've gone.</p>
+<p>It was turned down at first for being too radical. A trial of 500 copies in 1932 changed minds, and it was published properly in 1933. Today's map still credits him.</p>
+<p>So in this game, the best answer you can give is a Harry Beck.</p>`;
 export const LAUNCH = "2026-12-12"; // Commute #1
 
 // Hints point at a mid-ranked station (never the quietest), so they can't hand out a Harry Beck.
@@ -140,7 +145,8 @@ const zoneText = z => z === "out" ? "outside the zones" : `zone ${z}`;
 export default {
   async mount(root, { data, store, mode }) {
     const { lineById, sortLines, stations, byId, lookup, fullName, nearest } = data;
-    const res = await fetch("data/daily.json");
+    const [res, facts] = await Promise.all([fetch("data/daily.json"),
+      fetch("data/stops.json").then(r => r.json()).catch(() => ({}))]); // a missing fact never stops the game
     const schedule = (await res.json()).days;
     const real = ukDate();
     const asked = new URLSearchParams(location.search).get("date");
@@ -152,7 +158,7 @@ export default {
     const label = `Commute #${num}`;
     if (!qs) { root.innerHTML = `<section class="panel start"><h2>No Commute for ${esc(today)}.</h2></section>`; return; }
 
-    document.body.classList.add("px");
+    document.body.classList.add("px"); document.body.classList.remove("page"); // the game draws its own scenes
     const saved = () => store.getMode(mode.id);
     const day = () => (saved().days ||= {})[today] ||= { answers: [], qStart: null, done: false };
     const save = fn => store.updateMode(mode.id, m => fn(m));
@@ -499,6 +505,9 @@ export default {
       return "";
     }
 
+    // One line of history about the stop you reached (data/stops.json). Two stations are called Edgware Road.
+    const fact = name => { const f = facts[`${R().id}:${name}`] || facts[name]; return f ? `<p class="fact"><b>${esc(name)}</b> ${esc(f)}</p>` : ""; };
+
     // The end screen leads with the player's best answer. Q7 only counts if nothing else did.
     function bestFind(answers) {
       const ok = answers.map((a, i) => ({ ...a, i })).filter(a => a.ok && a.station);
@@ -553,6 +562,7 @@ export default {
           <p class="b1"><span>${t >= PERFECT ? "Perfect! All the way to" : t >= ARRIVED ? "You made it to" : t >= CENTRAL ? "Central London! You reached" : "Your train reached"}</span>${d.hard ? `<span class="hardtag">Hard mode</span>` : ""}</p>
           <p class="b2">${esc(dest)}</p>
           <p class="b3">${esc(rankFor(t))} · ${t} pts · ${stopLabel(t, R().id)}</p>
+          ${fact(dest)}
         </section>
         <ol class="tiles" aria-label="Points for each question">${d.answers.map(a => `<li class="t-${a.verdict}">${a.pts}</li>`).join("")}</ol>
         <div class="endbtns">
@@ -560,6 +570,7 @@ export default {
           <button id="copy">Copy result</button>
         </div>
         <p class="fb" id="sharefb" aria-live="polite"></p>
+        <details class="panel beck"><summary>${badge(V.beck)}<b>Who was Harry Beck?</b></summary>${BECK}</details>
         ${unlockNote(m)}${hardOffer(d, m)}
         ${journeyStrip(t)}
         <h2 class="section-title">Commute log <span class="quiet">quieter = lower</span></h2>

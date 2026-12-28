@@ -485,3 +485,41 @@ body.px .board.perfect .b1 { color: inherit; }
 .unlock button { display: block; margin-top: 10px; }
 @keyframes glow { 50% { background: #FFF3D6; } }
 @media (prefers-reduced-motion: reduce) { body.px .board.perfect { animation: none; } }
+
+/* Every other page: the same night palette, with its own scene along the top */
+body.px.page main.wrap { padding: 0 16px 40px; }
+body.px.page h1, body.px.page #mode-title { position: static; width: auto; height: auto; overflow: visible; clip: auto; font: 400 3rem/1 var(--pixel); letter-spacing: 0; margin: 18px 0 8px; }
+.ban { position: relative; overflow: hidden; margin: 0 -16px; aspect-ratio: 195 / 100; }
+.ban img { position: absolute; left: 0; width: 100%; height: auto; image-rendering: pixelated; }
+.ban .view { bottom: -20%; }
+.ban .btrain { bottom: 11%; left: -34%; animation: ban-in 1.6s cubic-bezier(.15,.75,.3,1); }
+.ban.under .view { bottom: 0; }
+.ban.under .btrain { bottom: 3%; }
+@keyframes ban-in { from { transform: translateX(-70%); } }
+body.px.page .panel, body.px.page .settings fieldset, body.px.page .stats div { border: 3px solid var(--rule); border-radius: 0; }
+body.px.page .settings legend { font: 400 1.6rem/1 var(--pixel); }
+body.px.page .settings input { accent-color: var(--amber); }
+body.px.page .stats dd { font: 400 2.2rem/1 var(--pixel); color: var(--amber); }
+body.px.page .bars i { background: var(--amber); border-radius: 0; }
+body.px.page .archive .an { font: 400 1.4rem/1 var(--pixel); color: var(--amber); }
+body.px.page .badge, body.px .beck .badge { image-rendering: pixelated; }
+/* Menu */
+body.px dialog.menu { border: 4px solid #FFF3D6; border-radius: 0; background: var(--night); }
+body.px .menu-head h2 { font-size: 2.6rem; }
+body.px .menu-grid a, body.px .menu-grid a.hero { padding: 0 0 8px; gap: 6px; justify-items: stretch; text-align: center; border: 3px solid var(--rule); border-radius: 0; background: var(--surface); color: var(--ink); font: 400 1.35rem/1.1 var(--pixel); }
+body.px .menu-grid a:hover { border-color: var(--amber); }
+.menu-grid i { display: block; height: 62px; background: center 72% / 100% auto no-repeat; image-rendering: pixelated; }
+.menu-grid .hero i { height: 84px; background-position: center 74%; }
+/* End screen: station fact and Harry Beck */
+body.px .board .fact { margin: 10px 0 0; padding-top: 9px; border-top: 2px dashed currentColor; font-size: .98rem; line-height: 1.35; color: #FFF3D6; }
+body.px .board.perfect .fact { color: inherit; }
+.beck { padding: 0 14px; margin-top: 14px; }
+.beck summary { display: flex; align-items: center; gap: 12px; min-height: 56px; cursor: pointer; list-style: none; }
+.beck summary::-webkit-details-marker { display: none; }
+.beck summary b { flex: 1; font: 400 1.5rem/1 var(--pixel); }
+.beck summary::after { content: "+"; font: 400 1.9rem/1 var(--pixel); color: var(--amber); }
+.beck[open] summary::after { content: "–"; }
+.beck p { margin: 0 0 12px; font-size: .98rem; }
+@media (prefers-reduced-motion: reduce) { .ban .btrain { animation: none; } }
+body.px.page #game > :not(.scene, .hero, .dhead, .dq) { margin-left: 0; margin-right: 0; }
+.menu-grid li:last-child:nth-child(even) { grid-column: 1 / -1; }

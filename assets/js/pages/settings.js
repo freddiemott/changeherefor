@@ -8,10 +8,6 @@ const open = unlockedLines(streak);
 const current = lineFor(m, getSetting("route"));
 const f = document.getElementById("settings");
 f.innerHTML = `
-  <fieldset><legend>Appearance</legend>
-    ${[["auto", "Match my device"], ["light", "Light"], ["dark", "Dark"]].map(([v, l]) =>
-      `<label><input type="radio" name="theme" value="${v}" ${getSetting("theme") === v ? "checked" : ""}> ${l}</label>`).join("")}
-  </fieldset>
   <fieldset><legend>Your line</legend>
     <p class="quiet">The line your train runs along in The Commute. A new line unlocks each day you keep your streak; miss a day and you're back to Central. You're on a ${streak}-day streak.</p>
     ${UNLOCK_ORDER.map((id, i) => { const r = route(id), ok = open.includes(id);
@@ -32,7 +28,6 @@ f.innerHTML = `
     <button type="button" id="reset">Delete my progress</button>
   </fieldset>`;
 f.onchange = e => {
-  if (e.target.name === "theme") setSetting("theme", e.target.value);
   if (e.target.name === "route") setSetting("route", e.target.value);
   if (e.target.name === "mode") setSetting("mode", e.target.value);
   if (e.target.name === "vibrate") setSetting("vibrate", e.target.checked);
