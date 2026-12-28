@@ -8,7 +8,7 @@
 //
 // Rarity: valid answers are ranked by 2025 entries + exits (TfL). Quieter = rarer.
 // Q1–6: a wrong station and you try again. Typing something that isn't a station costs nothing.
-// Answers are only revealed on the end screen.
+// The end screen gives Q7's answer and the busiest answer for Q1–6. It never names the best (quietest) one.
 //
 // Easy mode (the default): 40 seconds a question, no time penalties, hints are free.
 // Hard mode: 30 seconds. A wrong station costs 5 seconds and hints cost time. A station you've named
@@ -518,22 +518,6 @@ export default {
       return "";
     }
 
-    // What today's perfect 700 looked like. Only offered on the end screen, which already gives the answers away.
-    // A preview: nothing is saved, and it can't be shared as a score.
-    function showPerfect() {
-      const best = qs.map(q => { const v = openFor(q); return v[v.length - 1]; }), dest = destination(PERFECT, R().id);
-      root.innerHTML = `
-        <div class="dhead"><span>A perfect ride</span><span><b>${PERFECT}</b> pts</span>${speaker()}</div>
-        ${scene(PERFECT, { arrive: true })}
-        <section class="board perfect"><p class="b1"><span>Not yours yet. A perfect score goes to</span></p>
-          <p class="b2">${esc(dest)}</p><p class="b3">Harry Beck · ${PERFECT} pts · ${stopLabel(PERFECT, R().id)}</p>${fact(dest)}</section>
-        <h2 class="section-title">Today's perfect answers</h2>
-        <ol class="perfectlist">${best.map((st, i) => `<li><span>${i + 1}</span><b>${esc(fullName(st))}</b><em>100</em></li>`).join("")}</ol>
-        <button class="primary big" id="back">Back to your ride</button>`;
-      $("back").onclick = () => { showEnd(); scrollTo(0, 0); };
-      scrollTo(0, 0);
-    }
-
     // One line of history about the stop you reached (data/stops.json). Two stations are called Edgware Road.
     const fact = name => { const f = facts[`${R().id}:${name}`] || facts[name]; return f ? `<p class="fact"><b>${esc(name)}</b> ${esc(f)}</p>` : ""; };
 
@@ -583,7 +567,7 @@ export default {
         const tried = (a.guesses || []).map(id => `<s>${esc(fullName(byId[id]))}</s>`).join(" ");
         const reveal = q.type === "unique"
           ? `The answer: <b>${esc(fullName(valid[0]))}</b>`
-          : `${valid.length} stations ${gone ? `left to you (${gone} already punched)` : "counted"}. Busiest: <b>${esc(fullName(valid[0]))}</b>. Quietest: <b>${esc(fullName(valid[valid.length - 1]))}</b>.`;
+          : `${valid.length} stations ${gone ? `left to you (${gone} already punched)` : "counted"}. The busiest was <b>${esc(fullName(valid[0]))}</b>.`;
         return `<li><details><summary>
             <span class="qi">${i + 1}</span>
             <span class="qa"><span class="qp">${chips} ${prompt(q)}</span>
@@ -608,14 +592,13 @@ export default {
           <button id="copy">Copy result</button>
         </div>
         <p class="fb" id="sharefb" aria-live="polite"></p>
-        ${t < PERFECT ? `<button id="seeperfect" class="wide">See a perfect ${PERFECT}</button>` : ""}
         ${collected(d, m)}
         <details class="panel beck"><summary>${badge(V.beck)}<b>Who was Harry Beck?</b></summary>${BECK}</details>
         ${unlockNote(m)}${hardOffer(d, m)}
         ${journeyStrip(t)}
         <h2 class="section-title">Commute log <span class="quiet">quieter = lower</span></h2>
         <div class="panel">${commuteLog(d.answers)}</div>
-        <h2 class="section-title">Your answers <span class="quiet">tap one for the answers</span></h2>
+        <h2 class="section-title">Your answers <span class="quiet">tap one for more</span></h2>
         <ol class="catch">${rows}</ol>
         <p class="quiet">${isArchive ? "Archive game: doesn't count towards your streak." : `Streak: ${m.streak || 1} · Best streak: ${m.bestStreak || 1} · Next Commute at midnight`}</p>
         <div class="endbtns three"><a class="btn" href="archive.html">Archive</a><a class="btn" href="logbook.html">Logbook</a><a class="btn" href="play.html?mode=which-station">Practice</a></div>
@@ -625,7 +608,6 @@ export default {
         <ul class="tierkey">${key}<li>${badge(BONUS)}<b>Bonus (Q7)</b><em>100</em></li><li>${badge(MISS)}<b>Missed it</b><em>0</em></li></ul>
         <p class="quiet">Rarity is based on how many people used each station in 2025 (TfL entry and exit counts). Powered by TfL Open Data.</p>`;
       const copy = async () => { await navigator.clipboard.writeText(shareText()); $("sharefb").textContent = "Copied. Paste it anywhere."; };
-      if ($("seeperfect")) $("seeperfect").onclick = () => { showPerfect(); feel("perfect"); };
       if ($("tryhard")) $("tryhard").onclick = () => { setSetting("mode", "hard"); $("tryhard").parentElement.innerHTML = "<b>Hard mode is on from tomorrow.</b> You can switch back on the start screen."; };
       $("share").onclick = async () => {
         try { if (navigator.share) await navigator.share({ text: shareText() }); else await copy(); } catch { /* cancelled */ }
