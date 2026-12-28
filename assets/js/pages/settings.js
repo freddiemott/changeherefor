@@ -1,4 +1,5 @@
 import { getSetting, setSetting } from "../core/settings.js";
+import { play } from "../core/sound.js";
 import * as store from "../core/store.js";
 import { UNLOCK_ORDER, LINE_NAMES, route, unlockedLines, liveStreak, lineFor } from "../modes/commute.js";
 
@@ -20,8 +21,9 @@ f.innerHTML = `
       `<label class="routeopt"><input type="radio" name="mode" value="${v}" ${getSetting("mode") === v ? "checked" : ""}><span><b>${l}</b><br><span class="quiet">${t}</span></span></label>`).join("")}
     <p class="quiet">Changes apply from your next Commute.</p>
   </fieldset>
-  <fieldset><legend>Feedback</legend>
-    <label><input type="checkbox" name="vibrate" ${getSetting("vibrate") ? "checked" : ""}> Vibrate on great answers and wrong guesses (Android only)</label>
+  <fieldset><legend>Sound and vibration</legend>
+    <label><input type="checkbox" name="sound" ${getSetting("sound") ? "checked" : ""}> Sound effects</label>
+    <label><input type="checkbox" name="vibrate" ${getSetting("vibrate") ? "checked" : ""}> Vibration (Android only: iPhones don't let websites vibrate)</label>
   </fieldset>
   <fieldset><legend>Your progress</legend>
     <p class="quiet">Your games, streak and stats are saved in this browser only. Nothing is sent anywhere.</p>
@@ -30,6 +32,7 @@ f.innerHTML = `
 f.onchange = e => {
   if (e.target.name === "route") setSetting("route", e.target.value);
   if (e.target.name === "mode") setSetting("mode", e.target.value);
+  if (e.target.name === "sound") { setSetting("sound", e.target.checked); play("commuter"); }
   if (e.target.name === "vibrate") setSetting("vibrate", e.target.checked);
 };
 document.getElementById("reset").onclick = () => {

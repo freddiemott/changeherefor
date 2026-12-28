@@ -1,6 +1,6 @@
 // Player settings, kept on this device. Applied on every page by menu.js.
 const KEY = "changeherefor:settings";
-const DEFAULTS = { theme: "auto", vibrate: true, route: "central", mode: "easy" }; // mode replaced "hard" (on by default) in Jan 2027, so everyone starts on easy
+const DEFAULTS = { theme: "auto", vibrate: true, sound: true, route: "central", mode: "easy" }; // mode replaced "hard" (on by default) in Jan 2027, so everyone starts on easy
 
 function load() {
   try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return { ...DEFAULTS }; }

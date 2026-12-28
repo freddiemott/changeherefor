@@ -19,6 +19,7 @@
 import { isHollow, esc } from "../core/ui.js";
 import { norm, ANSWER_BOX } from "../core/data.js";
 import { getSetting, setSetting } from "../core/settings.js";
+import { play, feel } from "../core/sound.js";
 
 const MODES = {
   easy: { name: "Easy", seconds: 40, wrong: 0, hintsCost: false, note: "40 seconds each. No penalties, free hints." },
@@ -261,6 +262,12 @@ export default {
         <img class="ptrain ${move}" style="--x:${x.toFixed(1)}%;--from:${(before ? -45 + 50 * before.frac : -45).toFixed(1)}%" src="assets/img/px/train.png" alt="" width="195" height="31"></div>
         ${arrive ? "" : `<p class="now">${now}</p>`}</div>`;
     }
+    const speaker = () => `<button type="button" class="spk" id="spk" aria-pressed="${!!getSetting("sound")}" aria-label="Sound"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 6h3v4H1zM4 5h2v6H4zM6 3h2v10H6z"/>${getSetting("sound") ? '<path d="M10 6h1v4h-1zM12 4h1v8h-1z"/>' : '<path d="M10 6h1v1h-1zM11 7h1v2h-1zM12 6h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1z"/>'}</svg></button>`;
+    // One listener covers every screen, because each screen redraws the button.
+    root.addEventListener("click", e => {
+      const b = e.target.closest("#spk"); if (!b) return;
+      setSetting("sound", !getSetting("sound")); b.outerHTML = speaker(); $("spk").focus({ preventScroll: true }); play("commuter");
+    });
     const total = () => day().answers.reduce((s, a) => s + a.pts, 0);
 
     function showStart() {
@@ -273,6 +280,7 @@ export default {
           ${isArchive ? `<p class="chipnote">Archive game: easy mode, no streak.</p>`
             : `<div class="modes" role="group" aria-label="Mode">${Object.entries(MODES).map(([k, x]) => `<button type="button" data-mode="${k}">${x.name}</button>`).join("")}</div><p class="chipnote" id="modenote"></p>`}
         </div>
+        <div class="hero-spk">${speaker()}</div>
         <div class="hero-soil"><b>${label}</b><span>${live ? `${m.streak}-day streak` : "The daily London station quiz"}</span></div>
       </section>
       <section class="panel start">
@@ -288,7 +296,7 @@ export default {
       };
       drawMode();
       root.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { setSetting("mode", b.dataset.mode); drawMode(); });
-      $("go").onclick = () => { save(() => { Object.assign(day(), { qStart: Date.now(), penalty: 0, guesses: [], hints: [], hard: !isArchive && getSetting("mode") === "hard", route: lineFor(saved(), getSetting("route")) }); }); scrollTo(0, 0); render(); };
+      $("go").onclick = () => { play("depart"); save(() => { Object.assign(day(), { qStart: Date.now(), penalty: 0, guesses: [], hints: [], hard: !isArchive && getSetting("mode") === "hard", route: lineFor(saved(), getSetting("route")) }); }); scrollTo(0, 0); render(); };
       $("go").focus({ preventScroll: true });
     }
 
@@ -298,7 +306,7 @@ export default {
       const lines = sortLines(q.lines).map(id => lineById[id]);
       const hintBtns = HINTS.filter(h => !(q.type === "zone" && h.id === "zone")).map(h => `<button type="button" data-hint="${h.id}" ${(d.hints || []).includes(h.id) ? "disabled" : ""}>${h.label}${rules().hintsCost ? ` <span class="cost">−${h.cost}s</span>` : ""}</button>`).join("");
       root.innerHTML = `
-        <div class="dhead"><span>Question <b>${qi + 1}</b> of 7</span><span><b id="tot">${total()}</b> pts</span></div>
+        <div class="dhead"><span>Question <b>${qi + 1}</b> of 7</span><span><b id="tot">${total()}</b> pts</span>${speaker()}</div>
         ${scene(total(), { typing: true })}
         <section class="panel dq">
           <div class="tbar"><i id="tbar"></i></div>
@@ -317,8 +325,10 @@ export default {
       $("form").onsubmit = e => { e.preventDefault(); guess($("guess").value); };
       root.querySelectorAll("[data-hint]").forEach(b => b.onclick = () => useHint(b.dataset.hint));
       $("guess").focus({ preventScroll: true });
+      let beep = 5;
       const tick = () => {
         const left = timeLeft(d);
+        if (left > 0 && left <= beep) { play("tick"); beep = Math.ceil(left) - 1; } // last five seconds
         $("tbar").style.width = Math.max(0, left / rules().seconds * 100) + "%";
         $("tbar").classList.toggle("low", left < 8);
         if (left <= 0) answer(null);
@@ -388,7 +398,7 @@ export default {
       $("guess").value = "";
       flashCost(wrong);
       shake();
-      if (getSetting("vibrate") && navigator.vibrate) navigator.vibrate(15);
+      feel("wrong");
     }
 
     function answer(st, why = st ? "" : "time") {
@@ -409,9 +419,10 @@ export default {
       root.querySelector(".scene").outerHTML = scene(total(), { from: before });
       scrollTo(0, 0);
       countUp($("tot"), before, total());
-      if (getSetting("vibrate") && pts >= 80 && navigator.vibrate) navigator.vibrate(pts === 100 ? [30, 40, 60] : 30);
+      feel(v.id);
+      if (stopFor(total(), R().stops) > stopFor(before, R().stops)) play("ride");
       $("next").onclick = () => {
-        if (qi === 6) finishDay(); else save(() => Object.assign(day(), { qStart: Date.now(), penalty: 0, guesses: [], hints: [] }));
+        if (qi === 6) { finishDay(); feel(total() >= PERFECT ? "perfect" : "arrive"); } else save(() => Object.assign(day(), { qStart: Date.now(), penalty: 0, guesses: [], hints: [] }));
         render();
       };
       $("next").focus({ preventScroll: true });
@@ -510,7 +521,7 @@ export default {
     function showPerfect() {
       const best = qs.map(q => { const v = openFor(q); return v[v.length - 1]; }), dest = destination(PERFECT, R().id);
       root.innerHTML = `
-        <div class="dhead"><span>A perfect ride</span><span><b>${PERFECT}</b> pts</span></div>
+        <div class="dhead"><span>A perfect ride</span><span><b>${PERFECT}</b> pts</span>${speaker()}</div>
         ${scene(PERFECT, { arrive: true })}
         <section class="board perfect"><p class="b1"><span>Not yours yet. A perfect score goes to</span></p>
           <p class="b2">${esc(dest)}</p><p class="b3">Harry Beck · ${PERFECT} pts · ${stopLabel(PERFECT, R().id)}</p>${fact(dest)}</section>
@@ -571,7 +582,7 @@ export default {
       }).join("");
       const key = VERDICTS.slice().reverse().map(v => `<li>${badge(v)}<b>${v.name}</b><em>${v.from === v.to ? v.to : `${v.from}–${v.to}`}</em></li>`).join("");
       root.innerHTML = `
-        <div class="dhead"><span>${esc(label)}</span><span><b>${t}</b> pts</span></div>
+        <div class="dhead"><span>${esc(label)}</span><span><b>${t}</b> pts</span>${speaker()}</div>
         ${scene(t, { arrive: true })}
         ${bestFind(d.answers)}
         <section class="board${t >= PERFECT ? " perfect" : ""}" aria-label="Departure board">
@@ -601,7 +612,7 @@ export default {
         <ul class="tierkey">${key}<li>${badge(BONUS)}<b>Bonus (Q7)</b><em>100</em></li><li>${badge(MISS)}<b>Missed it</b><em>0</em></li></ul>
         <p class="quiet">Rarity is based on how many people used each station in 2025 (TfL entry and exit counts). Powered by TfL Open Data.</p>`;
       const copy = async () => { await navigator.clipboard.writeText(shareText()); $("sharefb").textContent = "Copied. Paste it anywhere."; };
-      if ($("seeperfect")) $("seeperfect").onclick = showPerfect;
+      if ($("seeperfect")) $("seeperfect").onclick = () => { showPerfect(); feel("perfect"); };
       if ($("tryhard")) $("tryhard").onclick = () => { setSetting("mode", "hard"); $("tryhard").parentElement.innerHTML = "<b>Hard mode is on from tomorrow.</b> You can switch back on the start screen."; };
       $("share").onclick = async () => {
         try { if (navigator.share) await navigator.share({ text: shareText() }); else await copy(); } catch { /* cancelled */ }
