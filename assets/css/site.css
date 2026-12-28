@@ -523,3 +523,11 @@ body.px .board.perfect .fact { color: inherit; }
 @media (prefers-reduced-motion: reduce) { .ban .btrain { animation: none; } }
 body.px.page #game > :not(.scene, .hero, .dhead, .dq) { margin-left: 0; margin-right: 0; }
 .menu-grid li:last-child:nth-child(even) { grid-column: 1 / -1; }
+
+/* A perfect ride, seen from the end screen */
+body.px #seeperfect { display: block; width: calc(100% - 32px); border-color: var(--amber); color: var(--amber); font: 400 1.45rem/1 var(--pixel); min-height: 50px; }
+.perfectlist { list-style: none; padding: 0; margin: 0 0 18px; }
+.perfectlist li { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; padding: 9px 0 7px; border-bottom: 1px solid var(--rule); }
+.perfectlist span { color: var(--muted); }
+.perfectlist em { font: 400 1.3rem/1.2 var(--pixel); color: var(--amber); }
+body.px #back { width: calc(100% - 32px); }
