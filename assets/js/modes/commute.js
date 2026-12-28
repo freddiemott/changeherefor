@@ -20,6 +20,7 @@ import { isHollow, esc } from "../core/ui.js";
 import { norm, ANSWER_BOX } from "../core/data.js";
 import { getSetting, setSetting } from "../core/settings.js";
 import { play, feel } from "../core/sound.js";
+import { foundIn, gained } from "../core/collection.js";
 
 const MODES = {
   easy: { name: "Easy", seconds: 40, wrong: 0, hintsCost: false, note: "40 seconds each. No penalties, free hints." },
@@ -422,7 +423,7 @@ export default {
       feel(v.id);
       if (stopFor(total(), R().stops) > stopFor(before, R().stops)) play("ride");
       $("next").onclick = () => {
-        if (qi === 6) { finishDay(); feel(total() >= PERFECT ? "perfect" : "arrive"); } else save(() => Object.assign(day(), { qStart: Date.now(), penalty: 0, guesses: [], hints: [] }));
+        if (qi === 6) { finishDay(); feel(total() >= PERFECT ? "perfect" : day().gained?.lines.length ? "complete" : "arrive"); } else save(() => Object.assign(day(), { qStart: Date.now(), penalty: 0, guesses: [], hints: [] }));
         render();
       };
       $("next").focus({ preventScroll: true });
@@ -451,6 +452,7 @@ export default {
       save(m => {
         const d = m.days[today]; d.done = true; d.finished = new Date().toISOString();
         d.total = d.answers.reduce((s, a) => s + a.pts, 0);
+        d.gained = gained(m, today, data); // what this game added to the station collection
         if (isArchive) { d.archive = true; return; }
         // Anonymous result for the daily stats: the day, score and stations named. Nothing about the player.
         // Only the live site sends results, so test copies don't muddy the real stats.
@@ -543,6 +545,15 @@ export default {
       return best ? `<p class="find">${badge(verdict(best.verdict))}<span>Your best find<b>${esc(fullName(byId[best.station]))}</b></span><em>+${best.pts}</em></p>` : "";
     }
 
+    // What today added to the station collection. Games finished before the collection existed say nothing.
+    function collected(d, m) {
+      if (!d.gained) return "";
+      const { stations: ids, lines } = d.gained, n = ids.length;
+      const gold = lines.map(l => `<div class="linedone" style="--c:${lineById[l].colour}"><img src="assets/img/px/mouse-crown.png" alt="" width="24" height="28"><p><b>${esc(lineTitle(lineById[l]))} complete!</b>You've found every station on it.</p></div>`).join("");
+      return `${gold}<a class="panel nudge got" href="logbook.html#collection"><span><b>${n ? `${n} new station${n === 1 ? "" : "s"} for your collection` : "No new stations today"}</b>
+        ${n ? `${ids.map(id => esc(fullName(byId[id]))).join(", ")}. ` : ""}You've found ${foundIn(m, byId).size} of ${stations.length}.</span><span aria-hidden="true">→</span></a>`;
+    }
+
     // Easy-mode players get offered hard mode at a 3-day streak, then once a week.
     function hardOffer(d, m) {
       const s = m.streak || 0;
@@ -598,6 +609,7 @@ export default {
         </div>
         <p class="fb" id="sharefb" aria-live="polite"></p>
         ${t < PERFECT ? `<button id="seeperfect" class="wide">See a perfect ${PERFECT}</button>` : ""}
+        ${collected(d, m)}
         <details class="panel beck"><summary>${badge(V.beck)}<b>Who was Harry Beck?</b></summary>${BECK}</details>
         ${unlockNote(m)}${hardOffer(d, m)}
         ${journeyStrip(t)}

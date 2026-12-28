@@ -63,6 +63,19 @@ def miss():
     rect(d,12,20,12,20,'#7ab0e0')
     rect(d,11,17,13,17,K);rect(d,15,17,17,17,K)  # sad brows
     return im
+def crown():
+    """The prize for finishing a line: the mouse in a crown and robe, on a clear background so the page can put the line's colour behind."""
+    im=Image.new('RGBA',(24,28),(0,0,0,0));pal=dict(MP,a='#c03040',w='#fff3d6')
+    for j,r in enumerate(MOUSE[3:]):
+        for i,c in enumerate(r):
+            if c in pal: im.putpixel((3+i,9+j),H(pal[c])+(255,))
+    d=ImageDraw.Draw(im)
+    rect(d,6,4,17,10,K);rect(d,7,7,16,9,'#ffc24b')                                   # band
+    for x in (7,11,12,16): rect(d,x,5,x,7,'#ffc24b')
+    for x in (6,11,17): rect(d,x,3,x+(x==11),4,'#ffe9a8')
+    d.point((9,8),fill=H('#c03040'));d.point((14,8),fill=H('#c03040'));rect(d,11,8,12,8,'#1f6fb0')
+    return im
 if __name__=='__main__':
     o=sys.argv[1]
     for f in(tourist,daytripper,commuter,operator,beck,bonus,miss): f().save(f'{o}/badge-{f.__name__}.png')
+    crown().save(f'{o}/mouse-crown.png')

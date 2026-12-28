@@ -1,8 +1,11 @@
 // Logbook: Commute stats from this device.
 import * as store from "../core/store.js";
+import { loadData } from "../core/data.js";
+import { drawCollection } from "./collection.js";
 import { VERDICTS, MISS, BONUS, verdict, badge, ukDate, addDays, dayNumber, rankFor, destination } from "../modes/commute.js";
 
 const root = document.getElementById("logbook");
+function drawStats() {
 const m = store.getMode("commute");
 const done = Object.entries(m.days || {}).filter(([, g]) => g.done).sort(([a], [b]) => b.localeCompare(a));
 const tot = g => g.total ?? g.answers.reduce((s, a) => s + a.pts, 0);
@@ -35,3 +38,15 @@ if (!done.length) {
       <span class="as"><b>${tot(g)} pts</b> · ${destination(tot(g), g.route)}${g.archive ? " · archive" : ""}</span></a></li>`).join("")}</ol>
     <p class="quiet">Ranks so far: ${[...new Set(totals.map(rankFor))].join(", ")}.</p>`;
 }
+}
+drawStats();
+
+const box = document.getElementById("collection-root");
+loadData().then(data => {
+  const draw = note => {
+    drawCollection(box, data, msg => { drawStats(); draw(msg); });
+    if (note) { box.querySelector("#collection").insertAdjacentHTML("afterend", `<p class="fb" role="status">${note}</p>`); box.scrollIntoView(); }
+  };
+  draw();
+  if (location.hash === "#collection") box.scrollIntoView();
+}).catch(() => { box.innerHTML = `<p class="quiet">The station collection couldn't load. Refresh the page to try again.</p>`; });

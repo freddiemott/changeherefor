@@ -42,6 +42,10 @@ const SOUNDS = {
   wrong() { note(50, 0, .12, { vol: .1 }); note(47, .1, .16, { vol: .1 }); },
   tick() { note(84, 0, .04, { vol: .06 }); },
   arrive() { run([60, 64, 67, 72], .13, .3, { type: "triangle", vol: .28 }); [60, 64, 67, 72].forEach(n => note(n, .6, .9, { type: "triangle", vol: .13 })); },
+  complete() { // a whole line collected
+    [[67, 0], [72, .12], [76, .24], [79, .36], [76, .52], [79, .64], [84, .78]].forEach(([n, t]) => { note(n, t, .24, { vol: .11 }); note(n - 12, t, .24, { type: "triangle", vol: .2 }); });
+    [72, 76, 79, 84].forEach(n => note(n, .95, 1.1, { type: "triangle", vol: .12 }));
+  },
   perfect() {
     [[72, 0], [72, .14], [72, .28], [76, .42], [74, .7], [76, .84], [79, .98], [84, 1.26]].forEach(([n, t]) => { note(n, t, .26, { vol: .11 }); note(n - 12, t, .26, { type: "triangle", vol: .2 }); });
     [72, 76, 79, 84].forEach(n => note(n, 1.4, 1.5, { type: "triangle", vol: .12 }));
@@ -55,7 +59,7 @@ export function play(name) { try { if (SOUNDS[name] && ready()) SOUNDS[name](); 
 // Buzzes. Android browsers only: iPhones don't let websites vibrate.
 const BUZZ = {
   tourist: 15, daytripper: 20, commuter: 25, operator: [30, 40, 30], beck: [30, 40, 60], bonus: [30, 40, 60],
-  wrong: 15, miss: 60, arrive: [20, 60, 20, 60, 20, 60, 40], perfect: [40, 60, 40, 60, 40, 60, 250],
+  wrong: 15, miss: 60, arrive: [20, 60, 20, 60, 20, 60, 40], complete: [30, 50, 30, 50, 30, 50, 160], perfect: [40, 60, 40, 60, 40, 60, 250],
 };
 export function buzz(name) { if (BUZZ[name] && getSetting("vibrate") && navigator.vibrate) navigator.vibrate(BUZZ[name]); }
 export const feel = name => { play(name); buzz(name); };

@@ -23,9 +23,10 @@ A quiz game about London's stations and lines. Plain HTML, CSS and JavaScript, w
 Edit `data/stations.json`, commit, and the site updates within a minute or two. Each station looks like this:
 
 ```json
-{ "id": "bank", "name": "Bank", "lines": ["central", "northern", "waterloo-city", "dlr"], "zone": "1", "linked": ["monument"] }
+{ "id": "bank", "name": "Bank", "num": 17, "lines": ["central", "northern", "waterloo-city", "dlr"], "zone": "1", "linked": ["monument"] }
 ```
 
+- `num` is the station's fixed number in players' save codes. Never change or reuse one. A new station gets the next number up.
 - `qualifier` splits two stations with the same name, e.g. Edgware Road (Bakerloo).
 - `linked` lists nearby stations with their own name that count separately.
 - `aliases` lists other accepted spellings.
