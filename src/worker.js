@@ -1,7 +1,7 @@
 // changeherefor.com Worker. Static files are served by Cloudflare's asset layer;
 // this only handles /api/*. Anonymous Commute results and player feedback go into D1 (binding DB).
 //
-//   POST /api/result   { day, total, answers: [stationId|null x7], verdicts: [id x7] }
+//   POST /api/result   { day, total, answers: [stationId|null x7], verdicts: [id x7], mode: "easy"|"hard" }
 //   GET  /api/stats?key=...&day=YYYY-MM-DD   plays, scores and top answers (key = STATS_KEY secret)
 //   POST /api/feedback         { text, page }
 //   GET  /api/feedback?key=... latest messages (key = STATS_KEY)
@@ -18,7 +18,14 @@ const init = env => ready ||= env.DB.batch([
   env.DB.prepare(`CREATE TABLE IF NOT EXISTS feedback (
     id INTEGER PRIMARY KEY AUTOINCREMENT, text TEXT NOT NULL, page TEXT NOT NULL,
     created TEXT NOT NULL DEFAULT (datetime('now')))`),
-]).catch(e => { ready = null; throw e; });
+]).then(async () => {
+  // Added 28 Dec 2026. Results from before then have no mode. The table only needs changing once.
+  const { results } = await env.DB.prepare("SELECT name FROM pragma_table_info('results')").all();
+  if (!results.some(c => c.name === "mode")) {
+    await env.DB.prepare("ALTER TABLE results ADD COLUMN mode TEXT").run()
+      .catch(e => { if (!/duplicate column/i.test(String(e))) throw e; }); // another copy got there first
+  }
+}).catch(e => { ready = null; throw e; });
 
 const ukDate = (d = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(d);
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
@@ -38,8 +45,8 @@ async function postResult(request, env) {
   if (!Array.isArray(b.answers) || b.answers.length !== 7 || !b.answers.every(a => a === null || ID.test(a))) return json({ error: "bad answers" }, 400);
   if (!Array.isArray(b.verdicts) || b.verdicts.length !== 7 || !b.verdicts.every(v => VERDICTS.has(v))) return json({ error: "bad verdicts" }, 400);
   await init(env);
-  await env.DB.prepare("INSERT INTO results (day, total, answers, verdicts) VALUES (?, ?, ?, ?)")
-    .bind(b.day, b.total, JSON.stringify(b.answers), JSON.stringify(b.verdicts)).run();
+  await env.DB.prepare("INSERT INTO results (day, total, answers, verdicts, mode) VALUES (?, ?, ?, ?, ?)")
+    .bind(b.day, b.total, JSON.stringify(b.answers), JSON.stringify(b.verdicts), b.mode === "easy" || b.mode === "hard" ? b.mode : null).run();
   return json({ ok: true });
 }
 
@@ -51,6 +58,9 @@ async function getStats(url, env) {
   ).all()).results;
   const day = url.searchParams.get("day") || days[0]?.day || ukDate();
   const rows = (await env.DB.prepare("SELECT total, answers, verdicts FROM results WHERE day = ?").bind(day).all()).results;
+  const byMode = async (where, ...args) => (await env.DB.prepare(
+    `SELECT mode, COUNT(*) AS plays, ROUND(AVG(total)) AS avg, MAX(total) AS best FROM results ${where} GROUP BY mode`).bind(...args).all()).results;
+  const modes = { day: await byMode("WHERE day = ?", day), all: await byMode("WHERE mode IS NOT NULL") };
   const buckets = Array(8).fill(0);           // 0-99, 100-199 … 700
   const answers = Array.from({ length: 7 }, () => ({}));
   const verdicts = Array.from({ length: 7 }, () => ({}));
@@ -60,7 +70,7 @@ async function getStats(url, env) {
     JSON.parse(r.verdicts).forEach((v, i) => { verdicts[i][v] = (verdicts[i][v] || 0) + 1; });
   }
   const top = o => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 10);
-  return json({ day, plays: rows.length, buckets, answers: answers.map(top), verdicts, days });
+  return json({ day, plays: rows.length, buckets, answers: answers.map(top), verdicts, days, modes });
 }
 
 // Feedback is open to anyone and we keep no IPs, so spam is held off with a hidden form field,

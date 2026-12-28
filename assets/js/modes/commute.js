@@ -457,7 +457,7 @@ export default {
         if (!d.sent && /(^|\.)changeherefor\.com$/.test(location.hostname)) {
           d.sent = true;
           fetch("/api/result", { method: "POST", headers: { "content-type": "application/json" }, keepalive: true,
-            body: JSON.stringify({ day: today, total: d.total, answers: d.answers.map(a => a.station), verdicts: d.answers.map(a => a.verdict) }) })
+            body: JSON.stringify({ day: today, total: d.total, answers: d.answers.map(a => a.station), verdicts: d.answers.map(a => a.verdict), mode: d.hard ? "hard" : "easy" }) })
             .catch(() => {});
         }
         if (m.lastDone !== today) {
