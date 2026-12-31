@@ -245,7 +245,7 @@ dialog.menu[open] { animation: drop .2s ease-out; }
 .menu-grid a { display: grid; justify-items: center; gap: 8px; padding: 18px 8px; border: 1.5px solid var(--rule); border-radius: 10px;
   text-decoration: none; font-weight: 700; font-size: .95rem; background: var(--tile); }
 .menu-grid a:hover { border-color: var(--ink); }
-.menu-grid a.hero { background: var(--ink); color: var(--tile); border-color: var(--ink); }
+.menu-grid a.lead { background: var(--ink); color: var(--tile); border-color: var(--ink); }
 .menu-grid li:first-child { grid-column: 1 / -1; }
 .menu-grid svg { width: 30px; height: 30px; }
 .menu-foot { margin: 16px 0 0; font-size: .8rem; color: var(--muted); text-align: center; }

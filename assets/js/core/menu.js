@@ -32,8 +32,8 @@ dlg.className = "menu";
 dlg.setAttribute("aria-label", "Menu");
 dlg.innerHTML = `<div class="menu-head"><div><p class="menu-kicker">Change Here For…</p><h2>Menu</h2></div>
   <button class="menu-x" type="button" aria-label="Close menu">✕</button></div>
-  <ul class="menu-grid">${ITEMS.map(([k, label, href, hero]) =>
-    `<li><a href="${href}" class="${hero ? "hero" : ""}">${icon(k)}<span>${label}</span></a></li>`).join("")}</ul>
+  <ul class="menu-grid">${ITEMS.map(([k, label, href, lead]) =>
+    `<li><a href="${href}" class="${lead ? "lead" : ""}">${icon(k)}<span>${label}</span></a></li>`).join("")}</ul>
   <p class="menu-foot">A fan-made game. Not affiliated with TfL.</p>`;
 document.body.append(dlg);
 btn?.addEventListener("click", () => dlg.showModal());
