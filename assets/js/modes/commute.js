@@ -632,6 +632,7 @@ export default {
         ${journeyStrip(t)}
         <h2 class="section-title">Commute log <span class="quiet">quieter = lower</span></h2>
         <div class="panel">${commuteLog(d.answers)}</div>
+        <aside class="tip"><img src="assets/img/px/mouse.png" alt="" width="20" height="20"><div><b>Help fund my travel card</b><p>I make this game for free, but I still have to pay for the train.</p><a class="btn primary" href="https://ko-fi.com/changeherefor" target="_blank" rel="noopener">Buy me a train ticket</a></div></aside>
         </div><div>
         <h2 class="section-title">Your answers <span class="quiet">tap one for more</span></h2>
         <ol class="catch">${rows}</ol>

@@ -676,3 +676,10 @@ body.px #game > .ecols { min-width: 0; } .ecols > div { min-width: 0; }
   .scene.typing .pan { height: calc(152px * var(--u)); margin-top: calc(-44px * var(--u)); }
   .scene.typing.under .pan { margin-top: calc(-77px * var(--u)); }
 }
+
+/* Tip card: the results screen and About */
+.tip { display: flex; align-items: center; gap: 16px; margin: 18px 0; padding: 14px 16px; background: var(--surface); border: 3px solid var(--amber); }
+.tip > img { width: 80px; height: 80px; flex: none; image-rendering: pixelated; }
+.tip b { font: 400 1.6rem/1 var(--pixel); }
+body.px .tip p { margin: 4px 0 10px; font-size: .95rem; line-height: 1.35; }
+body.px .tip .btn.primary { display: inline-flex; min-height: 48px; font-size: 1.4rem; text-decoration: none; }
