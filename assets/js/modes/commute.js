@@ -265,8 +265,8 @@ export default {
       const move = arrive || (from != null && stopFor(from, R().stops) !== i) ? "ride" : from == null ? "" : from === t ? "held" : "creep";
       const now = t >= ARRIVED ? `You made it: <b>${esc(R().stops[i])}</b>` : next?.frac ? `Next: <b>${esc(next.name)}</b> in ${next.pts} pts` : `${i ? "Now at" : "Leaving"} <b>${esc(R().stops[i])}</b>`;
       return `<div class="scene${big ? " arrive" : sc.under ? " under" : ""}${typing ? " typing" : ""}"><div class="pan">
-        <img class="view" src="${big ? `assets/img/px/arrive${gold ? "-gold" : ""}.png` : sc.img}" alt="${esc(gold ? "Fireworks over a golden London skyline as your train arrives" : big ? "Your train at a tiled platform under the London skyline" : sc.alt)}" width="195" height="${big ? 190 : 152}">
-        <img class="ptrain ${move}" style="--x:${x.toFixed(1)}%;--from:${(before ? -45 + 50 * before.frac : -45).toFixed(1)}%" src="assets/img/px/train.png" alt="" width="195" height="31"></div>
+        <picture><source media="(min-width: 700px)" srcset="${(big ? `assets/img/px/arrive${gold ? "-gold" : ""}.png` : sc.img).replace("/px/", "/px/wide/")}"><img class="view" src="${big ? `assets/img/px/arrive${gold ? "-gold" : ""}.png` : sc.img}" alt="${esc(gold ? "Fireworks over a golden London skyline as your train arrives" : big ? "Your train at a tiled platform under the London skyline" : sc.alt)}" width="195" height="${big ? 190 : 152}"></picture>
+        <picture class="ptrain ${move}" style="--x:${x.toFixed(1)}%;--from:${(before ? -45 + 50 * before.frac : -45).toFixed(1)}%"><source media="(min-width: 700px)" srcset="assets/img/px/wide/train.png"><img src="assets/img/px/train.png" alt="" width="195" height="31"></picture></div>
         ${arrive ? "" : `<p class="now">${now}</p>`}</div>`;
     }
     const speaker = () => `<button type="button" class="spk" id="spk" aria-pressed="${!!getSetting("sound")}" aria-label="Sound"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 6h3v4H1zM4 5h2v6H4zM6 3h2v10H6z"/>${getSetting("sound") ? '<path d="M10 6h1v4h-1zM12 4h1v8h-1z"/>' : '<path d="M10 6h1v1h-1zM11 7h1v2h-1zM12 6h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1z"/>'}</svg></button>`;
@@ -282,8 +282,8 @@ export default {
       const newYear = !isArchive && today.endsWith("-01-01"); // New Year's Day only: night sky and fireworks
       root.innerHTML = `<section class="hero${newYear ? " newyear" : ""}">
         <div class="hero-top">
-          <h2 class="logo">Change<br>Here For…</h2>
-          <p class="pitch">7 questions a day.<br>The quieter the station,<br>the further you ride.</p>
+          <h2 class="logo">Change <br>Here For…</h2>
+          <p class="pitch">7 questions a day. <br>The quieter the station, <br>the further you ride.</p>
           <button class="primary big" id="go">Catch the train</button>
           ${isArchive ? `<p class="chipnote">Archive game: easy mode, no streak.</p>`
             : `<div class="modes" role="group" aria-label="Mode">${Object.entries(MODES).map(([k, x]) => `<button type="button" data-mode="${k}">${x.name}</button>`).join("")}</div><p class="chipnote" id="modenote"></p>`}
@@ -318,8 +318,10 @@ export default {
         ${scene(total(), { typing: true })}
         <section class="panel dq">
           <div class="tbar"><i id="tbar"></i></div>
+          <div class="qcols"><div>
           <p class="dprompt">${prompt(q)}</p>${tag(q)}
           <div class="lbars">${q.type === "zone" ? `<p class="zoneband">Zone ${q.zone}<small>Any line. Stations on the edge of the zone count.</small></p>` : ""}${lines.map(l => `<div><i class="${isHollow(l) ? "hollow" : ""}" style="--c:${l.colour}"></i>${lines.length > 1 ? `<span>${esc(l.name)}</span>` : ""}</div>`).join("")}</div>
+          </div><div>
           <form class="guess" id="form" autocomplete="off">
             <input type="text" id="guess" ${ANSWER_BOX} placeholder="Type a station" aria-label="Your answer">
             <button class="primary" type="submit">Go</button>
@@ -329,6 +331,7 @@ export default {
           <p class="hinttext" id="hinttext">${(d.hints || []).map(h => esc(hintText(q, h))).join(" ")}</p>
           <p class="tried" id="tried">${triedList(d)}</p>
           ${tickets(q)}
+          </div></div>
         </section>`;
       $("form").onsubmit = e => { e.preventDefault(); guess($("guess").value); };
       root.querySelectorAll("[data-hint]").forEach(b => b.onclick = () => useHint(b.dataset.hint));
@@ -455,6 +458,28 @@ export default {
       requestAnimationFrame(step);
     }
 
+    // "You beat X% of players today". Works on everyone's anonymous results for the day, easy and hard together.
+    // Needs 5 other players, or one person would swing it wildly. Never says you came last.
+    const OTHERS = 5;
+    let sending = Promise.resolve();
+    const compares = () => !isArchive && (location.hostname === "localhost" || /(^|\.)changeherefor\.com$/.test(location.hostname));
+    async function showBeat(t) {
+      const el = $("beat"); if (!el || !compares()) return;
+      try {
+        await sending; // so your own result is in the count
+        const res = await fetch(`/api/rank?day=${today}&total=${t}`);
+        if (!res.ok) return;
+        const { plays, below, avg } = await res.json(), others = plays - 1;
+        if (!el.isConnected || others < 1) return;
+        const pct = others >= OTHERS ? Math.floor(below / others * 100) : 0;
+        el.innerHTML = pct >= 100 ? `<b>Top score so far!</b> You beat all ${others} other players today.`
+          : pct ? `<b>You beat ${pct}% of players today</b> ${others} others have finished so far. Average score: ${avg}.`
+          : others >= OTHERS ? `<b>${plays} players today</b> The average score so far is ${avg}.`
+          : `<b>You're one of the first today</b> Come back later to see how your score compares.`;
+        el.hidden = false;
+      } catch { /* offline: the end screen works without it */ }
+    }
+
     function finishDay() {
       save(m => {
         const d = m.days[today]; d.done = true; d.finished = new Date().toISOString();
@@ -465,7 +490,7 @@ export default {
         // Only the live site sends results, so test copies don't muddy the real stats.
         if (!d.sent && /(^|\.)changeherefor\.com$/.test(location.hostname)) {
           d.sent = true;
-          fetch("/api/result", { method: "POST", headers: { "content-type": "application/json" }, keepalive: true,
+          sending = fetch("/api/result", { method: "POST", headers: { "content-type": "application/json" }, keepalive: true,
             body: JSON.stringify({ day: today, total: d.total, answers: d.answers.map(a => a.station), verdicts: d.answers.map(a => a.verdict), mode: d.hard ? "hard" : "easy" }) })
             .catch(() => {});
         }
@@ -552,15 +577,15 @@ export default {
       return `<div class="unlock"><b>${s} days in a row. Ready for hard mode?</b> 30 seconds each, mistakes cost time, and stations can only be used once a month. <button type="button" id="tryhard">Turn on hard mode</button></div>`;
     }
 
-    // Link to Route Learning. If today had an Overground line, point at that line,
+    // Link to Line Practice. If today had an Overground line, point at that line,
     // preferring one the player scored nothing on.
     const OVERGROUND = ["liberty", "lioness", "mildmay", "suffragette", "weaver", "windrush"];
     function routeNudge(answers) {
       const og = qs.map((q, i) => ({ i, ids: q.lines.filter(id => OVERGROUND.includes(id)) })).filter(x => x.ids.length);
       const pick = (og.find(x => !answers[x.i]?.pts) || og[0])?.ids[0];
       const l = pick && lineById[pick];
-      const href = "play.html?mode=route-learning" + (l ? `&line=${pick}` : "");
-      const text = l ? `Today had the <b>${esc(l.name)}</b>. Learn where it goes in Route Learning.` : "Shaky on the Overground? Learn the lines in Route Learning.";
+      const href = "play.html?mode=line-practice" + (l ? `&line=${pick}` : "");
+      const text = l ? `Today had the <b>${esc(l.name)}</b>. Can you name every station on it?` : "Can you name every station on a line? Try Line Practice.";
       return `<a class="panel nudge" href="${href}"><span class="sw hollow" style="--c:${l ? l.colour : "#9AA3AC"}"></span><span>${text}</span><span aria-hidden="true">→</span></a>`;
     }
 
@@ -586,6 +611,8 @@ export default {
       root.innerHTML = `
         <div class="dhead"><span>${esc(label)}</span><span><b>${t}</b> pts</span>${speaker()}</div>
         ${scene(t, { arrive: true })}
+        <div class="ecols"><div>
+        <p class="beat" id="beat" role="status" hidden></p>
         ${bestFind(d.answers)}
         <section class="board${t >= PERFECT ? " perfect" : ""}" aria-label="Departure board">
           <p class="b1"><span>${t >= PERFECT ? "Perfect! All the way to" : t >= ARRIVED ? "You made it to" : t >= CENTRAL ? "Central London! You reached" : "Your train reached"}</span>${d.hard ? `<span class="hardtag">Hard mode</span>` : ""}</p>
@@ -605,6 +632,7 @@ export default {
         ${journeyStrip(t)}
         <h2 class="section-title">Commute log <span class="quiet">quieter = lower</span></h2>
         <div class="panel">${commuteLog(d.answers)}</div>
+        </div><div>
         <h2 class="section-title">Your answers <span class="quiet">tap one for more</span></h2>
         <ol class="catch">${rows}</ol>
         <p class="quiet">${isArchive ? "Archive game: doesn't count towards your streak." : `Streak: ${m.streak || 1} · Best streak: ${m.bestStreak || 1} · Next Commute at midnight`}</p>
@@ -613,7 +641,9 @@ export default {
         <a class="btn fblink" href="feedback.html?from=${encodeURIComponent(label)}">Send feedback</a>
         <h2 class="section-title">How answers score</h2>
         <ul class="tierkey">${key}<li>${badge(BONUS)}<b>Bonus (Q7)</b><em>100</em></li><li>${badge(MISS)}<b>Missed it</b><em>0</em></li></ul>
-        <p class="quiet">Rarity is based on how many people used each station in 2025 (TfL entry and exit counts). Powered by TfL Open Data.</p>`;
+        <p class="quiet">Rarity is based on how many people used each station in 2025 (TfL entry and exit counts). Powered by TfL Open Data.</p>
+        </div></div>`;
+      showBeat(t);
       const copy = async () => { await navigator.clipboard.writeText(shareText()); $("sharefb").textContent = "Copied. Paste it anywhere."; };
       if ($("tryhard")) $("tryhard").onclick = () => { setSetting("mode", "hard"); $("tryhard").parentElement.innerHTML = "<b>Hard mode is on from tomorrow.</b> You can switch back on the start screen."; };
       $("share").onclick = async () => {

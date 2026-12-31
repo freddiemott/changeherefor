@@ -163,27 +163,7 @@ input[type="text"]:focus { outline: none; border-color: var(--ink); }
 .tag.g { color: var(--good); } .tag.h { color: var(--hint); } .tag.r { color: var(--bad); }
 
 /* Route Learning */
-.rl-band { height: 34px; margin: 18px 16px 0; border-radius: 4px; background: linear-gradient(var(--c) 0 32%, #fff 32% 68%, var(--c) 68%); }
-.rl-meta { padding: 10px 16px 0; justify-content: flex-start; }
-.rl-steps { margin: 0; padding: 12px 16px 16px 38px; display: grid; gap: 12px; }
-.rl-steps li.done { color: var(--muted); }
-.rl-steps li.done b { font-weight: 600; }
-.rl-out { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .pill.mine { border-color: var(--good); color: var(--good); }
-.rl-line { margin-top: 8px; }
-.rl-route { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 6px solid var(--c); }
-.rl-route li { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; font-size: .95rem; color: var(--ink); }
-.rl-route li.end { font-weight: 800; }
-.rl-route li.mine { color: var(--good); font-weight: 700; }
-.rl-sw { display: inline-flex; gap: 3px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-.rl-sw .sw { width: 16px; height: 7px; }
-.rl-split { margin: 6px 0 4px; font-size: .85rem; font-weight: 700; color: var(--muted); }
-.rl-branch { margin: 0 0 8px 14px; }
-.rl-towards { margin: 4px 0; font-size: .85rem; font-weight: 700; }
-.rl-actions { margin-top: 14px; }
-.rl-pick { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.rl-pick button { width: 100%; justify-content: flex-start; gap: 10px; font-weight: 600; }
-.rl-pick button span:nth-child(2) { flex: 1; text-align: left; }
 
 details.key { margin-top: 18px; font-size: .92rem; }
 details.key summary { cursor: pointer; color: var(--muted); font-weight: 600; }
@@ -399,9 +379,11 @@ body.px :focus-visible { outline-color: var(--amber); border-radius: 0; }
 /* Question */
 body.px .dhead { height: 58px; margin: 0; padding: 0 16px 0 74px; align-items: center; font: 400 1.6rem/1 var(--pixel); color: var(--ink); background: var(--night); }
 .scene { position: relative; overflow: hidden; }
+.scene img, .scene picture, .ban picture { display: block; }
+.scene .ptrain img { width: 100%; height: auto; }
 .scene img { display: block; image-rendering: pixelated; }
 .scene .view { width: 100%; height: auto; }
-.scene .ptrain { position: absolute; left: -10.25%; top: 57.24%; width: 100%; height: auto; }
+.scene .ptrain { display: block; position: absolute; left: -10.25%; top: 57.24%; width: 100%; height: auto; }
 .scene.under .ptrain { top: 77.63%; }
 .scene.arrive .ptrain { top: 81.58%; }
 .scene .ptrain { transform: translateX(var(--x, 0)); }
@@ -579,3 +561,118 @@ body.px .hero-spk .spk { background: #FFF3D6; border: 3px solid #1A1426; width: 
 .csave form { padding: 12px 0; border-top: 1px solid var(--rule); }
 .csave label { font: 400 1.35rem/1 var(--pixel); }
 a.nudge.got span:nth-child(2) { flex: none; }
+
+/* Line Practice */
+.lp-lede { margin: 0 0 16px !important; }
+.lp-pick { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+body.px .lp-pick button { width: 100%; min-height: 72px; padding: 12px 14px; display: grid; gap: 10px; grid-template-columns: 1fr; justify-content: stretch; text-align: left; background: var(--surface); color: var(--ink); }
+body.px .lp-pick button:hover { border-color: var(--amber); }
+body.px .lp-pick button.full { border-color: var(--amber); }
+.lp-n { display: flex; align-items: center; gap: 10px; }
+.lp-n .sw { width: 26px; height: 12px; outline: 1px solid #8A8296; }
+.lp-n b { flex: 1; font: 400 1.5rem/1 var(--pixel); }
+.lp-n em, .lp-head em { font: 400 1.25rem/1 var(--pixel); color: var(--amber); }
+.lp-top { position: sticky; top: 0; z-index: 2; background: var(--tile); padding: 10px 0 2px; }
+.lp-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.lp-head b { flex: 1; font: 400 1.9rem/1 var(--pixel); }
+body.px .lp-head button { width: 46px; height: 46px; padding: 0; font-size: 1.3rem; flex: none; }
+.lp-top .cbar.big { margin-bottom: 0; }
+body.px .lp-top .guess { margin-top: 12px; }
+.lp-top [hidden], .lp-tools [hidden] { display: none; }
+.lp-line section { margin: 0 0 22px; break-inside: avoid-column; }
+.lp-where { display: flex; justify-content: space-between; gap: 10px; margin: 0 0 8px; font-size: .92rem; color: var(--muted); }
+.lp-where b { color: var(--ink); }
+.lp-where em { font: 400 1.15rem/1.2 var(--pixel); white-space: nowrap; margin-left: auto; }
+.lp-line ol { list-style: none; margin: 0; padding: 0; }
+.lp-line ol + .lp-where { margin: 8px 0 0; }
+.lp-line li { position: relative; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 5px 0 5px 42px; break-inside: avoid; font-weight: 700; line-height: 1.2; }
+/* the line itself, edged in cream so the black and dark blue lines show up on the dark page */
+.lp-line li::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 8px; background: var(--c); border: solid #FFF3D6; border-width: 0 2px; box-sizing: content-box; }
+.lp-line.hollow li::before { background: linear-gradient(90deg, var(--c) 0 33%, #fff 33% 67%, var(--c) 67%); }
+.lp-line li:first-child::before { top: 50%; } .lp-line li:last-child::before { bottom: 50%; }
+.lp-line li:only-child::before { display: none; }
+.lp-line li::after { content: ""; position: absolute; left: 7px; top: calc(50% - 9px); width: 12px; height: 12px; border: 3px solid var(--night); background: #6B5A72; outline: 2px solid #FFF3D6; outline-offset: -1px; }
+.lp-line li.got::after { background: #FFF3D6; }
+.lp-line li > span:first-child { flex: 1; }
+.lp-line .blank > span { height: 28px; padding: 5px 9px 0; border: 2px dashed var(--rule); }
+.lp-line .blank .cl1 { border-color: var(--amber); color: var(--amber); }
+.lp-line .told { color: var(--hint); font-style: italic; }
+.lp-sw { display: flex; gap: 4px; } .lp-sw .sw { width: 16px; height: 9px; outline: 1px solid #8A8296; }
+.lp-line .just > span:first-child { animation: lp-in .9s steps(4); }
+@keyframes lp-in { from { background: var(--amber); color: var(--night); } }
+.lp-tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 24px; }
+.lp-tools button { flex: 1 1 130px; min-height: 48px; }
+@media (prefers-reduced-motion: reduce) { .lp-line .just > span:first-child { animation: none; } }
+
+/* "You beat X% of players today" */
+.beat { margin: 14px 0; padding: 11px 14px 9px; background: #0A4650; color: #FFF3D6; border: 4px solid var(--night); outline: 1px solid #8A8296; font-size: .95rem; line-height: 1.35; }
+.beat b { display: block; font: 400 1.8rem/1 var(--pixel); color: var(--amber); margin-bottom: 4px; }
+.beat[hidden] { display: none; }
+body.px #game > .ecols { min-width: 0; } .ecols > div { min-width: 0; }
+
+/* ---------- Computers and tablets: the art runs the full width of the screen ----------
+   --u is how many screen pixels one art pixel takes up. Whole numbers only, so it stays crisp. */
+@media (min-width: 700px) {
+  body.px { --u: 2; --side: max(24px, calc(50% - 540px)); overflow-x: clip; }
+  body.px .wrap, body.px main.wrap { max-width: none; }
+  body.px #main { box-shadow: none; }
+  body.px .site-head { padding: 6px 0; }
+  body.px .site-foot .wrap { max-width: 1128px; padding: 0 24px; }
+  body.px #game > :not(.scene, .hero, .dhead, .dq) { max-width: 1080px; margin-left: auto; margin-right: auto; }
+  body.px #game > .start { max-width: 720px; margin-top: 24px; }
+
+  .hero { min-height: 100vh; min-height: 100svh; padding-bottom: calc(172px * var(--u)); background-image: url("../img/px/wide/start.png"); background-size: calc(2145px * var(--u)) auto; }
+  .hero.newyear { background-image: url("../img/px/wide/start-newyear.png"); }
+  .hero-top { max-width: 760px; margin: 0 auto; padding: 40px 24px 14px; justify-items: center; }
+  .hero .logo br, .hero .pitch br:first-of-type { display: none; }
+  .hero .logo { font-size: clamp(84px, 12.5vw, 118px) !important; white-space: nowrap; }
+  .hero .pitch { font-size: 1.2rem; }
+  .hero .pitch br { display: none; }
+  .hero-top > button, .hero .modes { width: 100%; max-width: 440px; }
+  .hero-soil { left: calc(50% - 88px * var(--u)); bottom: calc(27px * var(--u)); width: calc(95px * var(--u)); }
+
+  .scene { height: calc(152px * var(--u)); }
+  .scene.arrive { --u: 2; height: 380px; }
+  .scene .pan { width: calc(195px * var(--u)); height: 100%; margin: 0 auto; }
+  .scene .view { position: absolute; left: 50%; bottom: 0; width: calc(2145px * var(--u)); max-width: none; height: auto; transform: translateX(-50%); }
+  .scene .ptrain { height: calc(31px * var(--u)); }
+  .scene .ptrain img { position: absolute; right: 0; top: 0; width: calc(1040px * var(--u)); max-width: none; height: auto; }
+  .scene .ptrain.ride { animation-name: pull-in-wide; }
+  .scene .now { left: var(--side); top: 14px; font-size: 1rem; }
+  body.px .dhead { padding: 0 var(--side) 0 max(74px, var(--side)); font-size: 1.8rem; }
+
+  body.px .dq > .qcols { max-width: 1080px; margin: 0 auto; padding: 10px 8px 0; }
+  .dq { max-width: none; }
+  .dq > .stamp, .dq > .dverdict, .dq > .moved, .dq > .row { max-width: 560px; margin-left: auto; margin-right: auto; }
+  body.px .dq > .row { padding: 0 16px; }
+
+  /* every other page */
+  body.px.page main.wrap { max-width: 1128px; padding: 0 24px 56px; }
+  body.px.page main.wrap:has(.prose, .settings, .fbform) { max-width: 768px; }
+  body.px.page:has(.prose, .settings, .fbform) .site-foot .wrap { max-width: 768px; }
+  .ban { width: 100vw; margin: 0 0 0 calc(50% - 50vw); aspect-ratio: auto; height: calc(100px * var(--u)); }
+  .ban .view { left: 50%; bottom: calc(-20px * var(--u)); width: calc(2145px * var(--u)); max-width: none; transform: translateX(-50%); }
+  .ban .btrain { left: auto; right: calc(50% - 31px * var(--u)); width: calc(1040px * var(--u)); max-width: none; }
+  .ban.under .view { bottom: 0; }
+  @keyframes ban-in { from { transform: translateX(-20%); } }
+  @keyframes pull-in-wide { from { transform: translateX(-160%); } }
+  .prose { max-width: none; }
+  .clines, .archive { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; align-items: start; }
+  .trophies { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  body.px.page .stats { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .lp-line { columns: 2; column-gap: 40px; } .lp-line section { break-inside: auto; }
+  dialog.menu { width: min(620px, calc(100vw - 24px)); } .menu-grid { grid-template-columns: repeat(3, 1fr); }
+  .lp-top .guess, .lp-tools { max-width: 720px; }
+}
+@media (min-width: 900px) {
+  body.px .dq > .qcols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  .ecols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; align-items: start; }
+  .ecols > div:last-child { padding-top: 6px; }
+}
+@media (min-width: 1100px) { .lp-line { columns: 3; } }
+@media (min-width: 1200px) and (min-height: 960px) { body.px { --u: 3; } }
+@media (min-width: 700px) and (pointer: coarse) { /* tablets: trim the scene while typing, above the keyboard */
+  .scene.typing { aspect-ratio: auto; height: calc(75px * var(--u)); }
+  .scene.typing .pan { height: calc(152px * var(--u)); margin-top: calc(-44px * var(--u)); }
+  .scene.typing.under .pan { margin-top: calc(-77px * var(--u)); }
+}

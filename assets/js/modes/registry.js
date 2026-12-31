@@ -19,13 +19,13 @@ export const MODES = [
     load: () => import("./which-station.js"),
   },
   {
-    id: "route-learning",
-    title: "Route Learning",
-    blurb: "Flash cards for the Overground: name the line, its ends and some stops, then see the whole route.",
+    id: "line-practice",
+    title: "Line Practice",
+    blurb: "Pick a line and name every station on it. It fills in as you go. No timer.",
     status: "live",
-    load: () => import("./route-learning.js"),
+    load: () => import("./line-practice.js"),
   },
 ];
 
-const ALIASES = { daily: "commute" };
+const ALIASES = { daily: "commute", "route-learning": "line-practice" };
 export const findMode = id => MODES.find(m => m.id === (ALIASES[id] || id));

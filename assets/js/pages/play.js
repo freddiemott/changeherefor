@@ -15,8 +15,6 @@ function fail(msg) {
 (async () => {
   if (!mode) return fail("That game doesn't exist.");
   title.textContent = mode.title;
-  const ban = document.getElementById("ban");
-  if (ban && mode.id === "route-learning") ban.src = "assets/img/px/east.png";
   if (mode.id !== "commute") document.title = `${mode.title} · Change Here For…`;
   if (mode.status !== "live") return fail(`${mode.title} is coming soon.`);
   try {

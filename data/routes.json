@@ -1,236 +1,860 @@
 {
- "version": 1,
- "source": "TfL Open Data, Line Route Sequence (outbound), checked 13 Dec 2026",
- "routes": {
+ "version": 2,
+ "lines": {
+  "bakerloo": [
+   {
+    "stops": [
+     "harrow-and-wealdstone",
+     "kenton",
+     "south-kenton",
+     "north-wembley",
+     "wembley-central",
+     "stonebridge-park",
+     "harlesden",
+     "willesden-junction",
+     "kensal-green",
+     "queens-park",
+     "kilburn-park",
+     "maida-vale",
+     "warwick-avenue",
+     "paddington",
+     "edgware-road-bakerloo",
+     "marylebone",
+     "baker-street",
+     "regents-park",
+     "oxford-circus",
+     "piccadilly-circus",
+     "charing-cross",
+     "embankment",
+     "waterloo",
+     "lambeth-north",
+     "elephant-and-castle"
+    ]
+   }
+  ],
+  "central": [
+   {
+    "stops": [
+     "epping",
+     "theydon-bois",
+     "debden",
+     "loughton",
+     "buckhurst-hill",
+     "woodford",
+     "south-woodford",
+     "snaresbrook",
+     "leytonstone",
+     "leyton",
+     "stratford",
+     "mile-end",
+     "bethnal-green-central",
+     "liverpool-street",
+     "bank",
+     "st-pauls",
+     "chancery-lane",
+     "holborn",
+     "tottenham-court-road",
+     "oxford-circus",
+     "bond-street",
+     "marble-arch",
+     "lancaster-gate",
+     "queensway",
+     "notting-hill-gate",
+     "holland-park",
+     "shepherds-bush",
+     "white-city",
+     "east-acton",
+     "north-acton",
+     "hanger-lane",
+     "perivale",
+     "greenford",
+     "northolt",
+     "south-ruislip",
+     "ruislip-gardens",
+     "west-ruislip"
+    ]
+   },
+   {
+    "stops": [
+     "roding-valley",
+     "chigwell",
+     "grange-hill",
+     "hainault",
+     "fairlop",
+     "barkingside",
+     "newbury-park",
+     "gants-hill",
+     "redbridge",
+     "wanstead"
+    ],
+    "from": "woodford",
+    "to": "leytonstone"
+   },
+   {
+    "stops": [
+     "west-acton",
+     "ealing-broadway"
+    ],
+    "from": "north-acton"
+   }
+  ],
+  "circle": [
+   {
+    "stops": [
+     "hammersmith-circle-hc",
+     "goldhawk-road",
+     "shepherds-bush-market",
+     "wood-lane",
+     "latimer-road",
+     "ladbroke-grove",
+     "westbourne-park",
+     "royal-oak",
+     "paddington",
+     "edgware-road-circle-district-hc",
+     "baker-street",
+     "great-portland-street",
+     "euston-square",
+     "kings-cross-st-pancras",
+     "farringdon",
+     "barbican",
+     "moorgate",
+     "liverpool-street",
+     "aldgate",
+     "tower-hill",
+     "monument",
+     "cannon-street",
+     "mansion-house",
+     "blackfriars",
+     "temple",
+     "embankment",
+     "westminster",
+     "st-jamess-park",
+     "victoria",
+     "sloane-square",
+     "south-kensington",
+     "gloucester-road",
+     "high-street-kensington",
+     "notting-hill-gate",
+     "bayswater"
+    ],
+    "to": "paddington"
+   }
+  ],
+  "district": [
+   {
+    "stops": [
+     "upminster",
+     "upminster-bridge",
+     "hornchurch",
+     "elm-park",
+     "dagenham-east",
+     "dagenham-heathway",
+     "becontree",
+     "upney",
+     "barking",
+     "east-ham",
+     "upton-park",
+     "plaistow",
+     "west-ham",
+     "bromley-by-bow",
+     "bow-road",
+     "mile-end",
+     "stepney-green",
+     "whitechapel",
+     "aldgate-east",
+     "tower-hill",
+     "monument",
+     "cannon-street",
+     "mansion-house",
+     "blackfriars",
+     "temple",
+     "embankment",
+     "westminster",
+     "st-jamess-park",
+     "victoria",
+     "sloane-square",
+     "south-kensington",
+     "gloucester-road",
+     "earls-court",
+     "west-kensington",
+     "barons-court",
+     "hammersmith-district-piccadilly",
+     "ravenscourt-park",
+     "stamford-brook",
+     "turnham-green",
+     "chiswick-park",
+     "acton-town",
+     "ealing-common",
+     "ealing-broadway"
+    ]
+   },
+   {
+    "stops": [
+     "gunnersbury",
+     "kew-gardens",
+     "richmond"
+    ],
+    "from": "turnham-green"
+   },
+   {
+    "stops": [
+     "west-brompton",
+     "fulham-broadway",
+     "parsons-green",
+     "putney-bridge",
+     "east-putney",
+     "southfields",
+     "wimbledon-park",
+     "wimbledon"
+    ],
+    "from": "earls-court"
+   },
+   {
+    "stops": [
+     "high-street-kensington",
+     "notting-hill-gate",
+     "bayswater",
+     "paddington",
+     "edgware-road-circle-district-hc"
+    ],
+    "from": "earls-court"
+   },
+   {
+    "stops": [
+     "kensington-olympia"
+    ],
+    "from": "earls-court"
+   }
+  ],
+  "hammersmith-city": [
+   {
+    "stops": [
+     "hammersmith-circle-hc",
+     "goldhawk-road",
+     "shepherds-bush-market",
+     "wood-lane",
+     "latimer-road",
+     "ladbroke-grove",
+     "westbourne-park",
+     "royal-oak",
+     "paddington",
+     "edgware-road-circle-district-hc",
+     "baker-street",
+     "great-portland-street",
+     "euston-square",
+     "kings-cross-st-pancras",
+     "farringdon",
+     "barbican",
+     "moorgate",
+     "liverpool-street",
+     "aldgate-east",
+     "whitechapel",
+     "stepney-green",
+     "mile-end",
+     "bow-road",
+     "bromley-by-bow",
+     "west-ham",
+     "plaistow",
+     "upton-park",
+     "east-ham",
+     "barking"
+    ]
+   }
+  ],
+  "jubilee": [
+   {
+    "stops": [
+     "stanmore",
+     "canons-park",
+     "queensbury",
+     "kingsbury",
+     "wembley-park",
+     "neasden",
+     "dollis-hill",
+     "willesden-green",
+     "kilburn",
+     "west-hampstead",
+     "finchley-road",
+     "swiss-cottage",
+     "st-johns-wood",
+     "baker-street",
+     "bond-street",
+     "green-park",
+     "westminster",
+     "waterloo",
+     "southwark",
+     "london-bridge",
+     "bermondsey",
+     "canada-water",
+     "canary-wharf",
+     "north-greenwich",
+     "canning-town",
+     "west-ham",
+     "stratford"
+    ]
+   }
+  ],
+  "metropolitan": [
+   {
+    "stops": [
+     "aldgate",
+     "liverpool-street",
+     "moorgate",
+     "barbican",
+     "farringdon",
+     "kings-cross-st-pancras",
+     "euston-square",
+     "great-portland-street",
+     "baker-street",
+     "finchley-road",
+     "wembley-park",
+     "preston-road",
+     "northwick-park",
+     "harrow-on-the-hill",
+     "north-harrow",
+     "pinner",
+     "northwood-hills",
+     "northwood",
+     "moor-park",
+     "rickmansworth",
+     "chorleywood",
+     "chalfont-and-latimer",
+     "amersham"
+    ]
+   },
+   {
+    "stops": [
+     "west-harrow",
+     "rayners-lane",
+     "eastcote",
+     "ruislip-manor",
+     "ruislip",
+     "ickenham",
+     "hillingdon",
+     "uxbridge"
+    ],
+    "from": "harrow-on-the-hill"
+   },
+   {
+    "stops": [
+     "croxley",
+     "watford"
+    ],
+    "from": "moor-park"
+   },
+   {
+    "stops": [
+     "chesham"
+    ],
+    "from": "chalfont-and-latimer"
+   }
+  ],
+  "northern": [
+   {
+    "stops": [
+     "high-barnet",
+     "totteridge-and-whetstone",
+     "woodside-park",
+     "west-finchley",
+     "finchley-central",
+     "east-finchley",
+     "highgate",
+     "archway",
+     "tufnell-park",
+     "kentish-town",
+     "camden-town",
+     "euston",
+     "kings-cross-st-pancras",
+     "angel",
+     "old-street",
+     "moorgate",
+     "bank",
+     "london-bridge",
+     "borough",
+     "elephant-and-castle",
+     "kennington",
+     "oval",
+     "stockwell",
+     "clapham-north",
+     "clapham-common",
+     "clapham-south",
+     "balham",
+     "tooting-bec",
+     "tooting-broadway",
+     "colliers-wood",
+     "south-wimbledon",
+     "morden"
+    ]
+   },
+   {
+    "stops": [
+     "mill-hill-east"
+    ],
+    "from": "finchley-central"
+   },
+   {
+    "stops": [
+     "chalk-farm",
+     "belsize-park",
+     "hampstead",
+     "golders-green",
+     "brent-cross",
+     "hendon-central",
+     "colindale",
+     "burnt-oak",
+     "edgware"
+    ],
+    "from": "camden-town"
+   },
+   {
+    "stops": [
+     "mornington-crescent"
+    ],
+    "from": "camden-town",
+    "to": "euston"
+   },
+   {
+    "stops": [
+     "warren-street",
+     "goodge-street",
+     "tottenham-court-road",
+     "leicester-square",
+     "charing-cross",
+     "embankment",
+     "waterloo"
+    ],
+    "from": "euston",
+    "to": "kennington"
+   },
+   {
+    "stops": [
+     "nine-elms",
+     "battersea-power-station"
+    ],
+    "from": "kennington"
+   }
+  ],
+  "piccadilly": [
+   {
+    "stops": [
+     "cockfosters",
+     "oakwood",
+     "southgate",
+     "arnos-grove",
+     "bounds-green",
+     "wood-green",
+     "turnpike-lane",
+     "manor-house",
+     "finsbury-park",
+     "arsenal",
+     "holloway-road",
+     "caledonian-road",
+     "kings-cross-st-pancras",
+     "russell-square",
+     "holborn",
+     "covent-garden",
+     "leicester-square",
+     "piccadilly-circus",
+     "green-park",
+     "hyde-park-corner",
+     "knightsbridge",
+     "south-kensington",
+     "gloucester-road",
+     "earls-court",
+     "barons-court",
+     "hammersmith-district-piccadilly",
+     "turnham-green",
+     "acton-town",
+     "south-ealing",
+     "northfields",
+     "boston-manor",
+     "osterley",
+     "hounslow-east",
+     "hounslow-central",
+     "hounslow-west",
+     "hatton-cross",
+     "heathrow-terminals-2-and-3",
+     "heathrow-terminal-5"
+    ]
+   },
+   {
+    "stops": [
+     "ealing-common",
+     "north-ealing",
+     "park-royal",
+     "alperton",
+     "sudbury-town",
+     "sudbury-hill",
+     "south-harrow",
+     "rayners-lane",
+     "eastcote",
+     "ruislip-manor",
+     "ruislip",
+     "ickenham",
+     "hillingdon",
+     "uxbridge"
+    ],
+    "from": "acton-town"
+   },
+   {
+    "stops": [
+     "heathrow-terminal-4"
+    ],
+    "from": "hatton-cross",
+    "to": "heathrow-terminals-2-and-3"
+   }
+  ],
+  "victoria": [
+   {
+    "stops": [
+     "walthamstow-central",
+     "blackhorse-road",
+     "tottenham-hale",
+     "seven-sisters",
+     "finsbury-park",
+     "highbury-and-islington",
+     "kings-cross-st-pancras",
+     "euston",
+     "warren-street",
+     "oxford-circus",
+     "green-park",
+     "victoria",
+     "pimlico",
+     "vauxhall",
+     "stockwell",
+     "brixton"
+    ]
+   }
+  ],
+  "waterloo-city": [
+   {
+    "stops": [
+     "bank",
+     "waterloo"
+    ]
+   }
+  ],
+  "elizabeth": [
+   {
+    "stops": [
+     "shenfield",
+     "brentwood",
+     "harold-wood",
+     "gidea-park",
+     "romford",
+     "chadwell-heath",
+     "goodmayes",
+     "seven-kings",
+     "ilford",
+     "manor-park",
+     "forest-gate",
+     "maryland",
+     "stratford",
+     "whitechapel",
+     "liverpool-street",
+     "farringdon",
+     "tottenham-court-road",
+     "bond-street",
+     "paddington",
+     "acton-main-line",
+     "ealing-broadway",
+     "west-ealing",
+     "hanwell",
+     "southall",
+     "hayes-and-harlington",
+     "west-drayton",
+     "iver",
+     "langley",
+     "slough",
+     "burnham",
+     "taplow",
+     "maidenhead",
+     "twyford",
+     "reading"
+    ]
+   },
+   {
+    "stops": [
+     "canary-wharf",
+     "custom-house",
+     "woolwich",
+     "abbey-wood"
+    ],
+    "from": "whitechapel"
+   },
+   {
+    "stops": [
+     "heathrow-terminals-2-and-3",
+     "heathrow-terminal-4"
+    ],
+    "from": "hayes-and-harlington"
+   },
+   {
+    "stops": [
+     "heathrow-terminal-5"
+    ],
+    "from": "heathrow-terminals-2-and-3"
+   }
+  ],
+  "dlr": [
+   {
+    "stops": [
+     "stratford-international",
+     "stratford",
+     "stratford-high-street",
+     "abbey-road",
+     "west-ham",
+     "star-lane",
+     "canning-town",
+     "west-silvertown",
+     "pontoon-dock",
+     "london-city-airport",
+     "king-george-v",
+     "woolwich-arsenal"
+    ]
+   },
+   {
+    "stops": [
+     "pudding-mill-lane",
+     "bow-church",
+     "devons-road",
+     "langdon-park",
+     "all-saints",
+     "poplar",
+     "west-india-quay",
+     "canary-wharf",
+     "heron-quays",
+     "south-quay",
+     "crossharbour",
+     "mudchute",
+     "island-gardens",
+     "cutty-sark-for-maritime-greenwich",
+     "greenwich",
+     "deptford-bridge",
+     "elverson-road",
+     "lewisham"
+    ],
+    "from": "stratford"
+   },
+   {
+    "stops": [
+     "blackwall",
+     "east-india"
+    ],
+    "from": "poplar",
+    "to": "canning-town"
+   },
+   {
+    "stops": [
+     "bank",
+     "shadwell",
+     "limehouse",
+     "westferry"
+    ],
+    "to": "poplar"
+   },
+   {
+    "stops": [
+     "tower-gateway"
+    ],
+    "to": "shadwell"
+   },
+   {
+    "stops": [
+     "royal-victoria",
+     "custom-house",
+     "prince-regent",
+     "royal-albert",
+     "beckton-park",
+     "cyprus",
+     "gallions-reach",
+     "beckton"
+    ],
+    "from": "canning-town"
+   }
+  ],
   "liberty": [
-   [
-    "romford",
-    "emerson-park",
-    "upminster"
-   ]
+   {
+    "stops": [
+     "romford",
+     "emerson-park",
+     "upminster"
+    ]
+   }
   ],
   "lioness": [
-   [
-    "euston",
-    "south-hampstead",
-    "kilburn-high-road",
-    "queens-park",
-    "kensal-green",
-    "willesden-junction",
-    "harlesden",
-    "stonebridge-park",
-    "wembley-central",
-    "north-wembley",
-    "south-kenton",
-    "kenton",
-    "harrow-and-wealdstone",
-    "headstone-lane",
-    "hatch-end",
-    "carpenders-park",
-    "bushey",
-    "watford-high-street",
-    "watford-junction"
-   ]
+   {
+    "stops": [
+     "euston",
+     "south-hampstead",
+     "kilburn-high-road",
+     "queens-park",
+     "kensal-green",
+     "willesden-junction",
+     "harlesden",
+     "stonebridge-park",
+     "wembley-central",
+     "north-wembley",
+     "south-kenton",
+     "kenton",
+     "harrow-and-wealdstone",
+     "headstone-lane",
+     "hatch-end",
+     "carpenders-park",
+     "bushey",
+     "watford-high-street",
+     "watford-junction"
+    ]
+   }
   ],
   "mildmay": [
-   [
-    "stratford",
-    "hackney-wick",
-    "homerton",
-    "hackney-central",
-    "dalston-kingsland",
-    "canonbury",
-    "highbury-and-islington",
-    "caledonian-road-and-barnsbury",
-    "camden-road",
-    "kentish-town-west",
-    "gospel-oak",
-    "hampstead-heath",
-    "finchley-road-and-frognal",
-    "west-hampstead",
-    "brondesbury",
-    "brondesbury-park",
-    "kensal-rise",
-    "willesden-junction",
-    "acton-central",
-    "south-acton",
-    "gunnersbury",
-    "kew-gardens",
-    "richmond"
-   ],
-   [
-    "stratford",
-    "hackney-wick",
-    "homerton",
-    "hackney-central",
-    "dalston-kingsland",
-    "canonbury",
-    "highbury-and-islington",
-    "caledonian-road-and-barnsbury",
-    "camden-road",
-    "kentish-town-west",
-    "gospel-oak",
-    "hampstead-heath",
-    "finchley-road-and-frognal",
-    "west-hampstead",
-    "brondesbury",
-    "brondesbury-park",
-    "kensal-rise",
-    "willesden-junction",
-    "shepherds-bush",
-    "kensington-olympia",
-    "west-brompton",
-    "imperial-wharf",
-    "clapham-junction"
-   ]
+   {
+    "stops": [
+     "stratford",
+     "hackney-wick",
+     "homerton",
+     "hackney-central",
+     "dalston-kingsland",
+     "canonbury",
+     "highbury-and-islington",
+     "caledonian-road-and-barnsbury",
+     "camden-road",
+     "kentish-town-west",
+     "gospel-oak",
+     "hampstead-heath",
+     "finchley-road-and-frognal",
+     "west-hampstead",
+     "brondesbury",
+     "brondesbury-park",
+     "kensal-rise",
+     "willesden-junction",
+     "acton-central",
+     "south-acton",
+     "gunnersbury",
+     "kew-gardens",
+     "richmond"
+    ]
+   },
+   {
+    "stops": [
+     "shepherds-bush",
+     "kensington-olympia",
+     "west-brompton",
+     "imperial-wharf",
+     "clapham-junction"
+    ],
+    "from": "willesden-junction"
+   }
   ],
   "suffragette": [
-   [
-    "gospel-oak",
-    "upper-holloway",
-    "crouch-hill",
-    "harringay-green-lanes",
-    "south-tottenham",
-    "blackhorse-road",
-    "walthamstow-queens-road",
-    "leyton-midland-road",
-    "leytonstone-high-road",
-    "wanstead-park",
-    "woodgrange-park",
-    "barking",
-    "barking-riverside"
-   ]
+   {
+    "stops": [
+     "gospel-oak",
+     "upper-holloway",
+     "crouch-hill",
+     "harringay-green-lanes",
+     "south-tottenham",
+     "blackhorse-road",
+     "walthamstow-queens-road",
+     "leyton-midland-road",
+     "leytonstone-high-road",
+     "wanstead-park",
+     "woodgrange-park",
+     "barking",
+     "barking-riverside"
+    ]
+   }
   ],
   "weaver": [
-   [
-    "liverpool-street",
-    "bethnal-green-weaver",
-    "cambridge-heath",
-    "london-fields",
-    "hackney-downs",
-    "clapton",
-    "st-james-street",
-    "walthamstow-central",
-    "wood-street",
-    "highams-park",
-    "chingford"
-   ],
-   [
-    "liverpool-street",
-    "bethnal-green-weaver",
-    "cambridge-heath",
-    "london-fields",
-    "hackney-downs",
-    "rectory-road",
-    "stoke-newington",
-    "stamford-hill",
-    "seven-sisters",
-    "bruce-grove",
-    "white-hart-lane",
-    "silver-street",
-    "edmonton-green",
-    "bush-hill-park",
-    "enfield-town"
-   ],
-   [
-    "liverpool-street",
-    "bethnal-green-weaver",
-    "cambridge-heath",
-    "london-fields",
-    "hackney-downs",
-    "rectory-road",
-    "stoke-newington",
-    "stamford-hill",
-    "seven-sisters",
-    "bruce-grove",
-    "white-hart-lane",
-    "silver-street",
-    "edmonton-green",
-    "southbury",
-    "turkey-street",
-    "theobalds-grove",
-    "cheshunt"
-   ]
+   {
+    "stops": [
+     "liverpool-street",
+     "bethnal-green-weaver",
+     "cambridge-heath",
+     "london-fields",
+     "hackney-downs",
+     "rectory-road",
+     "stoke-newington",
+     "stamford-hill",
+     "seven-sisters",
+     "bruce-grove",
+     "white-hart-lane",
+     "silver-street",
+     "edmonton-green",
+     "southbury",
+     "turkey-street",
+     "theobalds-grove",
+     "cheshunt"
+    ]
+   },
+   {
+    "stops": [
+     "bush-hill-park",
+     "enfield-town"
+    ],
+    "from": "edmonton-green"
+   },
+   {
+    "stops": [
+     "clapton",
+     "st-james-street",
+     "walthamstow-central",
+     "wood-street",
+     "highams-park",
+     "chingford"
+    ],
+    "from": "hackney-downs"
+   }
   ],
   "windrush": [
-   [
-    "highbury-and-islington",
-    "canonbury",
-    "dalston-junction",
-    "haggerston",
-    "hoxton",
-    "shoreditch-high-street",
-    "whitechapel",
-    "shadwell",
-    "wapping",
-    "rotherhithe",
-    "canada-water",
-    "surrey-quays",
-    "new-cross"
-   ],
-   [
-    "highbury-and-islington",
-    "canonbury",
-    "dalston-junction",
-    "haggerston",
-    "hoxton",
-    "shoreditch-high-street",
-    "whitechapel",
-    "shadwell",
-    "wapping",
-    "rotherhithe",
-    "canada-water",
-    "surrey-quays",
-    "new-cross-gate",
-    "brockley",
-    "honor-oak-park",
-    "forest-hill",
-    "sydenham",
-    "crystal-palace"
-   ],
-   [
-    "highbury-and-islington",
-    "canonbury",
-    "dalston-junction",
-    "haggerston",
-    "hoxton",
-    "shoreditch-high-street",
-    "whitechapel",
-    "shadwell",
-    "wapping",
-    "rotherhithe",
-    "canada-water",
-    "surrey-quays",
-    "new-cross-gate",
-    "brockley",
-    "honor-oak-park",
-    "forest-hill",
-    "sydenham",
-    "penge-west",
-    "anerley",
-    "norwood-junction",
-    "west-croydon"
-   ],
-   [
-    "highbury-and-islington",
-    "canonbury",
-    "dalston-junction",
-    "haggerston",
-    "hoxton",
-    "shoreditch-high-street",
-    "whitechapel",
-    "shadwell",
-    "wapping",
-    "rotherhithe",
-    "canada-water",
-    "surrey-quays",
-    "queens-road-peckham",
-    "peckham-rye",
-    "denmark-hill",
-    "clapham-high-street",
-    "wandsworth-road",
-    "clapham-junction"
-   ]
+   {
+    "stops": [
+     "highbury-and-islington",
+     "canonbury",
+     "dalston-junction",
+     "haggerston",
+     "hoxton",
+     "shoreditch-high-street",
+     "whitechapel",
+     "shadwell",
+     "wapping",
+     "rotherhithe",
+     "canada-water",
+     "surrey-quays",
+     "new-cross-gate",
+     "brockley",
+     "honor-oak-park",
+     "forest-hill",
+     "sydenham",
+     "penge-west",
+     "anerley",
+     "norwood-junction",
+     "west-croydon"
+    ]
+   },
+   {
+    "stops": [
+     "new-cross"
+    ],
+    "from": "surrey-quays"
+   },
+   {
+    "stops": [
+     "crystal-palace"
+    ],
+    "from": "sydenham"
+   },
+   {
+    "stops": [
+     "queens-road-peckham",
+     "peckham-rye",
+     "denmark-hill",
+     "clapham-high-street",
+     "wandsworth-road",
+     "clapham-junction"
+    ],
+    "from": "surrey-quays"
+   }
   ]
  }
 }

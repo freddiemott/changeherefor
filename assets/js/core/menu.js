@@ -15,8 +15,8 @@ const I = {
 };
 const ITEMS = [
   ["commute", "The Commute", "index.html", true],
-  ["practice", "Practice", "play.html?mode=which-station"],
-  ["routes", "Route Learning", "play.html?mode=route-learning"],
+  ["practice", "Which Station?", "play.html?mode=which-station"],
+  ["routes", "Line Practice", "play.html?mode=line-practice"],
   ["archive", "Archive", "archive.html"],
   ["logbook", "Logbook", "logbook.html"],
   ["how", "How to play", "how-to-play.html"],

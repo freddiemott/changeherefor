@@ -2,6 +2,7 @@
 // this only handles /api/*. Anonymous Commute results and player feedback go into D1 (binding DB).
 //
 //   POST /api/result   { day, total, answers: [stationId|null x7], verdicts: [id x7], mode: "easy"|"hard" }
+//   GET  /api/rank?day=YYYY-MM-DD&total=N    how a score compares with everyone who finished that day
 //   GET  /api/stats?key=...&day=YYYY-MM-DD   plays, scores and top answers (key = STATS_KEY secret)
 //   POST /api/feedback         { text, page }
 //   GET  /api/feedback?key=... latest messages (key = STATS_KEY)
@@ -48,6 +49,16 @@ async function postResult(request, env) {
   await env.DB.prepare("INSERT INTO results (day, total, answers, verdicts, mode) VALUES (?, ?, ?, ?, ?)")
     .bind(b.day, b.total, JSON.stringify(b.answers), JSON.stringify(b.verdicts), b.mode === "easy" || b.mode === "hard" ? b.mode : null).run();
   return json({ ok: true });
+}
+
+// Open to anyone, so it only ever gives counts and an average. Today and yesterday only, like results.
+async function getRank(url, env) {
+  const day = url.searchParams.get("day"), total = Number(url.searchParams.get("total") || NaN);
+  if (day !== ukDate() && day !== ukDate(new Date(Date.now() - 864e5))) return json({ error: "wrong day" }, 400);
+  if (!Number.isInteger(total) || total < 0 || total > 700) return json({ error: "bad total" }, 400);
+  await init(env);
+  const r = await env.DB.prepare("SELECT COUNT(*) AS plays, COALESCE(SUM(total < ?), 0) AS below, ROUND(AVG(total)) AS avg FROM results WHERE day = ?").bind(total, day).first();
+  return json({ plays: r.plays, below: r.below, avg: r.avg });
 }
 
 async function getStats(url, env) {
@@ -111,6 +122,7 @@ export default {
     const url = new URL(request.url);
     try {
       if (url.pathname === "/api/result" && request.method === "POST") return await postResult(request, env);
+      if (url.pathname === "/api/rank" && request.method === "GET") return await getRank(url, env);
       if (url.pathname === "/api/stats" && request.method === "GET") return await getStats(url, env);
       if (url.pathname === "/api/feedback" && request.method === "POST") return await postFeedback(request, env, url);
       if (url.pathname === "/api/feedback" && request.method === "GET") return await getFeedback(url, env);
