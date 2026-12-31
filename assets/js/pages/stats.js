@@ -9,15 +9,38 @@ const fromHash = new URLSearchParams(location.hash.slice(1)).get("key");
 if (fromHash) { try { localStorage.setItem(K, fromHash); } catch {} history.replaceState(null, "", location.pathname + location.search); }
 let key; try { key = fromHash || localStorage.getItem(K); } catch { key = fromHash; }
 
+// Each browser needs the key once, so ask for it rather than expecting a special link.
+function askKey(msg = "") {
+  root.innerHTML = `<form class="fbform" id="keyform"><label for="key">Your stats key</label>
+    <input type="password" id="key" autocomplete="current-password" autocapitalize="off" spellcheck="false">
+    ${msg ? `<p class="fb bad" role="alert">${msg}</p>` : ""}<p class="quiet">It's remembered in this browser, so you only need it once on each device.</p>
+    <button class="primary" type="submit">Show my stats</button></form>`;
+  root.querySelector("#keyform").onsubmit = e => {
+    e.preventDefault();
+    key = root.querySelector("#key").value.trim(); if (!key) return;
+    try { localStorage.setItem(K, key); } catch {}
+    show();
+  };
+}
+
 async function show(day) {
-  if (!key) { root.innerHTML = `<p>Open this page as <code>stats.html#key=YOUR_KEY</code>.</p>`; return; }
+  try { await load(day); }
+  catch (e) {
+    console.error(e);
+    root.innerHTML = `<p>The stats couldn't load. Check your connection and try again.</p><p class="quiet">${esc(e.message || e)}</p><button type="button" class="primary" id="retry">Try again</button>`;
+    root.querySelector("#retry").onclick = () => show(day);
+  }
+}
+
+async function load(day) {
+  if (!key) return askKey();
   root.innerHTML = `<p class="quiet">Loading…</p>`;
   const [res, data, sched] = await Promise.all([
     fetch(`/api/stats?key=${encodeURIComponent(key)}${day ? `&day=${day}` : ""}`),
     loadData(), fetch("data/daily.json").then(r => r.json()),
   ]);
-  if (res.status === 403) { root.innerHTML = `<p>Wrong key.</p>`; try { localStorage.removeItem(K); } catch {} return; }
-  if (!res.ok) { root.innerHTML = `<p>Couldn't load the stats (${res.status}).</p>`; return; }
+  if (res.status === 403) { key = null; try { localStorage.removeItem(K); } catch {} return askKey("That key isn't right. Check for typos and capital letters."); }
+  if (!res.ok) throw new Error(`The server answered with error ${res.status}.`);
   const fb = await fetch(`/api/feedback?key=${encodeURIComponent(key)}`).then(r => r.ok ? r.json() : null).catch(() => null);
   const s = await res.json(), { byId, fullName, lineById, sortLines } = data;
   const qs = sched.days[s.day] || [];
