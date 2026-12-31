@@ -226,6 +226,12 @@ export default {
       ? `<span class="dtag more">These lines and maybe more</span>` : `<span class="dtag only">These lines only</span>`;
     const timeLeft = d => rules().seconds - (Date.now() - d.qStart) / 1000 - (d.penalty || 0);
 
+    // Phones keep tabs open for days. Coming back after midnight loads the new Commute, unless a game is part-way through.
+    if (!asked) document.addEventListener("visibilitychange", () => {
+      const d = day();
+      if (!document.hidden && ukDate() !== real && (d.done || (!d.answers.length && !d.qStart))) location.reload();
+    });
+
     // ---------- screens ----------
     function render() {
       clearInterval(timer);
@@ -273,7 +279,8 @@ export default {
 
     function showStart() {
       const m = saved(), stops = R().stops, live = !isArchive && m.streak && m.lastDone >= addDays(today, -1);
-      root.innerHTML = `<section class="hero">
+      const newYear = !isArchive && today.endsWith("-01-01"); // New Year's Day only: night sky and fireworks
+      root.innerHTML = `<section class="hero${newYear ? " newyear" : ""}">
         <div class="hero-top">
           <h2 class="logo">Change<br>Here For…</h2>
           <p class="pitch">7 questions a day.<br>The quieter the station,<br>the further you ride.</p>
@@ -282,7 +289,7 @@ export default {
             : `<div class="modes" role="group" aria-label="Mode">${Object.entries(MODES).map(([k, x]) => `<button type="button" data-mode="${k}">${x.name}</button>`).join("")}</div><p class="chipnote" id="modenote"></p>`}
         </div>
         <div class="hero-spk">${speaker()}</div>
-        <div class="hero-soil"><b>${label}</b><span>${live ? `${m.streak}-day streak` : "The daily London station quiz"}</span></div>
+        <div class="hero-soil"><b>${label}</b><span>${live ? `${m.streak}-day streak` : newYear ? `Happy New Year ${today.slice(0, 4)}` : "The daily London station quiz"}</span></div>
       </section>
       <section class="panel start">
         <h2>How it works</h2>

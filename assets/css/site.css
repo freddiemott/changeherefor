@@ -382,6 +382,8 @@ body.px :focus-visible { outline-color: var(--amber); border-radius: 0; }
 
 /* Start */
 .hero { position: relative; color: #1A1426; background: #4F9CC8 url("../img/px/start.png") bottom center / 100% auto no-repeat; image-rendering: pixelated; padding-bottom: 84.2%; }
+.hero.newyear { background-color: #140F2E; background-image: url("../img/px/start-newyear.png"); }
+.hero.newyear .pitch { color: #FFF3D6; text-shadow: 0 2px 0 #140F2E, 0 0 6px #140F2E; }
 .hero-top { padding: 66px 34px 14px; text-align: center; display: grid; gap: 12px; }
 .hero .logo { font-size: clamp(68px, 21.5vw, 98px) !important; line-height: .74 !important; color: #A8283A;
   text-shadow: 3px 3px 0 #FFF3D6, -3px -3px 0 #FFF3D6, 3px -3px 0 #FFF3D6, -3px 3px 0 #FFF3D6, 0 3px 0 #FFF3D6, 0 -3px 0 #FFF3D6, 3px 0 0 #FFF3D6, -3px 0 0 #FFF3D6, 6px 6px 0 #1A1426; }
